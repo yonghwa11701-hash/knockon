@@ -68,8 +68,8 @@ def unreturned_cites(cites, df):
 def exists(sid: str) -> bool:
     return int(database().query("MATCH (n {sid: $s}) RETURN count(n) AS k", {"s": sid})["k"].iloc[0]) > 0
 
-def review(path: Path) -> None:
-    run = json.loads(path.read_text())
+def prepare_review(run: dict) -> str:
+    """Re-run the evidence, attach deterministic checks and prepare the independent review."""
     packs = []
     for f in run["findings"]:
         n, rows, df = evidence(f.get("evidence_query", ""))
@@ -81,29 +81,45 @@ def review(path: Path) -> None:
                       "record": f["record"], "cites": f["cites"], "missing_ids": missing, "unreturned_cites": absent,
                       "evidence_query": f.get("evidence_query"), "evidence_rows": n, "expected": f.get("expected"),
                       "expected_matches_rerun": f["review"]["expected_ok"], "evidence_sample": rows[:6000]})
+    return ("You are a sceptical compliance reviewer. For each finding below, decide if the evidence query result supports it. "
+              "Unsupported if: a cite is absent from the full result, an id is missing from the graph, the query returns 0 rows or errors, or the summary claims more than "
+              "the rows show. Reason in one sentence, naming the ids or counts you checked.\n\n" + json.dumps(packs, indent=1))
+
+def review(path: Path) -> None:
+    run = json.loads(path.read_text())
+    prompt = prepare_review(run)
     schema = {"type": "object", "required": ["reviews"], "properties": {"reviews": {"type": "array", "items": {"type": "object",
               "required": ["id", "supported", "reason"], "properties": {"id": {"type": "string"}, "supported": {"type": "boolean"},
               "reason": {"type": "string"}}}}}}
-    prompt = ("You are a sceptical compliance reviewer. For each finding below, decide if the evidence query result supports it. "
-              "Unsupported if: a cite is absent from the full result, an id is missing from the graph, the query returns 0 rows or errors, or the summary claims more than "
-              "the rows show. Reason in one sentence, naming the ids or counts you checked.\n\n" + json.dumps(packs, indent=1))
     r = subprocess.run(["claude", "-p", prompt, "--tools", "", "--output-format", "json", "--json-schema", json.dumps(schema),
                         "--strict-mcp-config", "--setting-sources", "project", "--model", "sonnet"],
                        cwd=path.parent, capture_output=True, text=True, timeout=600)
-    out = json.loads(r.stdout or "{}").get("structured_output") or {}
-    verdicts = {v["id"]: v for v in out.get("reviews", [])}
+    result = json.loads(r.stdout or "{}")
+    if r.returncode or result.get("is_error"):
+        raise RuntimeError(f"Reviewer failed: {result.get('result') or r.stderr or 'no result'}")
+    apply_reviews(run, result.get("structured_output") or {})
+    path.write_text(json.dumps(run, indent=2, default=str))
+    print(run["log"][-1])
+
+def apply_reviews(run: dict, out: dict) -> None:
+    """Require one verdict per finding and enforce the checks from prepare_review."""
+    reviews = out.get("reviews", [])
+    verdicts = {v["id"]: v for v in reviews}
+    if (len(verdicts) != len(reviews) or len(verdicts) != len(run["findings"])
+            or set(verdicts) != {f["sid"] for f in run["findings"]}
+            or any(not isinstance(v.get("supported"), bool) or not isinstance(v.get("reason"), str)
+                   or not v["reason"].strip() for v in reviews)):
+        raise ValueError("Incomplete or invalid reviewer response. No verdicts saved.")
     for f in run["findings"]:
-        v = verdicts.get(f["sid"], {})
+        v = verdicts[f["sid"]]
         absent = f["review"]["unreturned_cites"]
         hard_fail = absent or f["review"]["missing_cites"] or not f["review"]["evidence_rows"] or f["review"]["expected_ok"] is False
-        f["review"]["supported"] = bool(v.get("supported")) and not hard_fail
-        f["review"]["reason"] = v.get("reason", "reviewer gave no verdict") + (" (failed hard checks)" if hard_fail and v.get("supported") else "")
+        f["review"]["supported"] = v["supported"] and not hard_fail
+        f["review"]["reason"] = v["reason"] + (" (failed hard checks)" if hard_fail and v.get("supported") else "")
         if absent and f["review"]["evidence_rows"]:
             f["review"]["reason"] = "Evidence did not return cited IDs: " + ", ".join(absent)
     ok = sum(f["review"]["supported"] for f in run["findings"])
     run.setdefault("log", []).append(f"reviewer: {ok} of {len(run['findings'])} findings supported by re-run evidence")
-    path.write_text(json.dumps(run, indent=2, default=str))
-    print(run["log"][-1])
 
 if __name__ == "__main__":
     review(Path(sys.argv[1]))

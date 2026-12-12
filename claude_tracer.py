@@ -63,23 +63,32 @@ def run(incident: str, model: str = "opus") -> Path:
            "--strict-mcp-config", "--setting-sources", "project", "--max-turns", "60", "--model", model]
     r = subprocess.run(cmd, cwd=SANDBOX, capture_output=True, text=True, timeout=1500)
     out = json.loads(r.stdout or "{}")
+    if r.returncode or out.get("is_error"):
+        raise RuntimeError(f"Tracer failed: {out.get('result') or r.stderr or 'no result'}")
     res = out.get("structured_output") or {}
     if not res and isinstance(out.get("result"), str):
         m = re.search(r"\{.*\}", out["result"], re.S); res = json.loads(m.group(0)) if m else {}
-    findings = [{"sid": f"act:knockon-{int(t0)}-{i}", "step": f["step_code"], "record": f["record_sid"], "cites": f["cites"],
-                 "evidence_query": f.get("evidence_query"), "expected": f.get("expected"),
-                 "props": {"sid": f"act:knockon-{int(t0)}-{i}", "name": f["summary"][:80], "kind": f["kind"], "summary": f["summary"],
-                           "outcome": f["outcome"], "confidence": f["confidence"], "severity": f["severity"],
-                           "review_status": "pending_review", "at": time.strftime("%Y-%m-%dT%H:%M:%S")}}
-                for i, f in enumerate(res.get("findings", []))]
+    if not isinstance(res.get("findings"), list):
+        raise RuntimeError("Tracer returned no structured findings. No replay was saved.")
+    findings = format_findings(res, t0)
     p = HERE / "runs" / f"run-{time.strftime('%H%M%S')}-{os.getpid()}.json"
     p.write_text(json.dumps({"incident": incident, "answer": res.get("verdict", ""), "counts": res.get("counts"),
                              "affected_lot_codes": res.get("affected_lot_codes", []), "not_confirmed": res.get("not_confirmed", []),
                              "findings": findings, "engine": "claude -p (no API key)", "seconds": round(time.time() - t0),
                              "turns": out.get("num_turns"), "cost_usd": out.get("total_cost_usd"),
                              "log": [f"{len(findings)} findings in {round(time.time()-t0)} s, {out.get('num_turns')} turns"],
-                             "raw_error": None if res else (r.stderr[-1500:] or out)}, indent=2, default=str))
+                             "raw_error": None}, indent=2, default=str))
     return p
+
+def format_findings(res: dict, t0: float) -> list:
+    """Convert a structured tracer response into the review and replay format."""
+    findings = [{"sid": f"act:knockon-{int(t0)}-{i}", "step": f["step_code"], "record": f["record_sid"], "cites": f["cites"],
+                 "evidence_query": f.get("evidence_query"), "expected": f.get("expected"),
+                 "props": {"sid": f"act:knockon-{int(t0)}-{i}", "name": f["summary"][:80], "kind": f["kind"], "summary": f["summary"],
+                           "outcome": f["outcome"], "confidence": f["confidence"], "severity": f["severity"],
+                           "review_status": "pending_review", "at": time.strftime("%Y-%m-%dT%H:%M:%S")}}
+                for i, f in enumerate(res.get("findings", []))]
+    return findings
 
 if __name__ == "__main__":
     print(run(" ".join(sys.argv[1:]) or "Our ethylene supplier reported a converter upset in May 2026. Which of our products, customers and duties are affected?"))
