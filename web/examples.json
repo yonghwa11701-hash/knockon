@@ -1,0 +1,1195 @@
+{
+  "vacuum": {
+    "incident": "We lost vacuum on a drying column at Westhaven in mid-August 2026. What did it affect?",
+    "answer": "The vacuum loss on drying column C-425 at Westhaven (AL-WH-260810-01, 10–11 Aug 2026) produced 3 wet glycol lots. All 3 failed the water test and were still released under concession. They went out in 26 deliveries to 23 customers at 24 sites in 15 countries. One customer complaint about water content (CP-2601) is still open, and so are the non-conformance, the CAPA and a repeat audit finding on lot release.",
+    "not_confirmed": [
+      "The records contradict each other on the pressure limit. The alarm report says the high limit is 0.36 bar, but the C-425 pressure sensor (PI-1701) stores limit_high 1.3. I could not confirm which value is correct.",
+      "I found no export declarations for the 26 shipments, even though some went to non-EU countries (Egypt, Turkey, Norway, UK). An empty result can't tell me whether none were needed or they are missing.",
+      "I could not tell whether customers other than Tessaro Fibres were told about the concession release. The graph has no notification records.",
+      "Only Tessaro gave its own incoming water limit (0.10 %, in complaint CP-2601). I can't say which other customers' incoming specs these lots breach.",
+      "The incident-process 'notify authority' item (WI-0002892) is closed. The graph doesn't record whether a notification was actually sent or judged unnecessary.",
+      "The only link from the alarm to lots is AFFECTED (3 lots). Other lots made through Westhaven drying on 10–11 Aug passed water, but I could not check exact hourly timing against the alarm window.",
+      "Upstream ethylene oxide lots (EO-WH-20260809, EO-WH-20260810, EO-WH-20260811) were not affected by the drying step, and I did not investigate them further."
+    ],
+    "findings": [
+      {
+        "sid": "act:knockon-1797086729-0",
+        "step": "inc_investigate",
+        "record": "alarm:WH-2608-vacuum",
+        "cites": [
+          "alarm:WH-2608-vacuum",
+          "equip:WH:C-425",
+          "wo:vac425",
+          "equip:WH:P-VAC-425"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})-[:ON_SENSOR]->(s:Sensor)<-[:HAS_SENSOR]-(e:Equipment) MATCH (a)-[:RESOLVED_BY]->(wo:WorkOrder)-[:ON_EQUIPMENT]->(pe:Equipment) RETURN a.code, a.cause, a.started_at, a.ended_at, a.peak, s.limit_high, e.sid, wo.sid, wo.code, wo.name, wo.status, pe.sid",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086729-0",
+          "name": "Alarm AL-WH-260810-01 on column C-425 ran from 2026-08-10T14:20 to 2026-08-11T03",
+          "kind": "cause",
+          "summary": "Alarm AL-WH-260810-01 on column C-425 ran from 2026-08-10T14:20 to 2026-08-11T03:05 and peaked at 0.52. Recorded cause: 'Vacuum pump seal leak, standby pump slow to hold'. It was resolved by WO-VAC-425 'Replace mechanical seal P-VAC-425' (status done) on equipment P-VAC-425.",
+          "outcome": "Root cause identified and repaired",
+          "confidence": 0.9,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "1 row returned showing AL-WH-260810-01 on equip:WH:C-425, 14:20 to 03:05, peak 0.52, the quoted cause, and WO-VAC-425 'done' on equip:WH:P-VAC-425, all as stated."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086729-1",
+        "step": "qr_review",
+        "record": "alarm:WH-2608-vacuum",
+        "cites": [
+          "alarm:WH-2608-vacuum",
+          "lot:TEGTG-WH-2608-0084",
+          "lot:DEGTG-WH-2608-0252",
+          "lot:MEGAG-WH-2608-0168",
+          "result:TEGTG-WH-2608-0084:2",
+          "result:DEGTG-WH-2608-0252:2",
+          "result:MEGAG-WH-2608-0168:2"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})-[:AFFECTED]->(l:Lot)-[:HAS_RESULT]->(r:LabResult) WHERE r.parameter = 'Water' RETURN a.code, a.peak, l.sid, l.code, l.produced_on, l.status, l.concession, r.sid, r.value, r.unit, r.status",
+        "expected": "3 rows",
+        "props": {
+          "sid": "act:knockon-1797086729-1",
+          "name": "3 lots are linked to the alarm: TEGTG-WH-2608-0084, DEGTG-WH-2608-0252 and MEGAG",
+          "kind": "affected_lots",
+          "summary": "3 lots are linked to the alarm: TEGTG-WH-2608-0084, DEGTG-WH-2608-0252 and MEGAG-WH-2608-0168. Each failed its Water release test (0.1181, 0.1151 and 0.2185 wt %) and each has status 'released under concession' (concession=True).",
+          "outcome": "Off-spec product released",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 3,
+          "missing_cites": [],
+          "expected": "3 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "3 rows show TEGTG-0084 (0.1181), DEGTG-0252 (0.1151) and MEGAG-0168 (0.2185), each with Water status fail, status 'released under concession' and concession=True."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086729-2",
+        "step": "cc_trace",
+        "record": "alarm:WH-2608-vacuum",
+        "cites": [
+          "alarm:WH-2608-vacuum"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})-[:AFFECTED]->(l:Lot) OPTIONAL MATCH (d:Lot)-[:CONSUMED*1..4]->(l) RETURN count(DISTINCT l) AS lots, count(DISTINCT d) AS downstream_lots",
+        "expected": "lots=3",
+        "props": {
+          "sid": "act:knockon-1797086729-2",
+          "name": "No downstream lots consumed any of the 3 affected lots (searched up to 4 CONSUME",
+          "kind": "genealogy",
+          "summary": "No downstream lots consumed any of the 3 affected lots (searched up to 4 CONSUMED hops), so the exposure is limited to these 3 lots.",
+          "outcome": "No downstream lots",
+          "confidence": 0.85,
+          "severity": "low",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "lots=3",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The count row shows lots=3 and downstream_lots=0 across CONSUMED*1..4, which backs the claim that no downstream lots consumed them."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086729-3",
+        "step": "cc_trace",
+        "record": "alarm:WH-2608-vacuum",
+        "cites": [
+          "alarm:WH-2608-vacuum",
+          "lot:TEGTG-WH-2608-0084",
+          "lot:DEGTG-WH-2608-0252",
+          "lot:MEGAG-WH-2608-0168",
+          "ship:10749",
+          "ship:10202",
+          "customer:tessaro"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})-[:AFFECTED]->(l:Lot)<-[:CARRIES_LOT]-(s:Shipment)-[:DELIVERED_TO]->(cs:CustomerSite)-[:IN_COUNTRY]->(c:Country) MATCH (s)-[:FULFILS]->(ol:OrderLine)<-[:HAS_LINE]-(so:SalesOrder)-[:PLACED_BY]->(cu:Customer) RETURN l.code, s.sid, s.code, s.shipped_on, s.quantity, so.code, cu.sid, cu.name, cs.sid, c.name",
+        "expected": "26 rows",
+        "props": {
+          "sid": "act:knockon-1797086729-3",
+          "name": "26 shipments carried the 3 affected lots. Each one is listed with its sales orde",
+          "kind": "customer_exposure",
+          "summary": "26 shipments carried the 3 affected lots. Each one is listed with its sales order, customer, delivery site and country.",
+          "outcome": "Customers to be notified",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 26,
+          "missing_cites": [],
+          "expected": "26 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "26 rows are returned (9 TEGTG, 9 DEGTG, 8 MEGAG), each with sales order, customer, site and country, and the cited ship:10749, ship:10202 and customer:tessaro all appear."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086729-4",
+        "step": "cc_trace",
+        "record": "alarm:WH-2608-vacuum",
+        "cites": [
+          "alarm:WH-2608-vacuum"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})-[:AFFECTED]->(l:Lot)<-[:CARRIES_LOT]-(s:Shipment)-[:DELIVERED_TO]->(cs:CustomerSite)-[:IN_COUNTRY]->(c:Country) MATCH (s)-[:FULFILS]->(:OrderLine)<-[:HAS_LINE]-(so:SalesOrder)-[:PLACED_BY]->(cu:Customer) RETURN count(DISTINCT s) AS shipments, count(DISTINCT so) AS orders, count(DISTINCT cu) AS customers, count(DISTINCT cs) AS sites, count(DISTINCT c) AS countries, count(DISTINCT l) AS lots",
+        "expected": "shipments=26",
+        "props": {
+          "sid": "act:knockon-1797086729-4",
+          "name": "The affected lots reached 26 shipments on 26 sales orders, going to 23 customers",
+          "kind": "customer_exposure_counts",
+          "summary": "The affected lots reached 26 shipments on 26 sales orders, going to 23 customers at 24 sites in 15 countries.",
+          "outcome": "Exposure sized",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "shipments=26",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The count row gives shipments=26, orders=26, customers=23, sites=24, countries=15, lots=3, which matches the finding exactly."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086729-5",
+        "step": "cc_investigate",
+        "record": "complaint:1",
+        "cites": [
+          "complaint:1",
+          "customer:tessaro",
+          "ship:10749",
+          "lot:DEGTG-WH-2608-0252",
+          "wi:14418"
+        ],
+        "evidence_query": "MATCH (cp:Complaint {sid:'complaint:1'})-[:ABOUT_SHIPMENT]->(s:Shipment)-[:CARRIES_LOT]->(l:Lot) MATCH (cp)-[:FROM_CUSTOMER]->(cu:Customer) MATCH (wi:WorkItem)-[:ABOUT]->(cp) MATCH (wi)-[:INSTANCE_OF]->(ps:ProcessStep) WHERE ps.code = 'cc_investigate' RETURN cp.code, cp.status, cp.received_on, cu.sid, cu.name, s.sid, s.code, l.code, wi.sid, wi.code, wi.status",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086729-5",
+          "name": "Complaint CP-2601 from Tessaro Fibres, received 2026-10-01, is open. It concerns",
+          "kind": "open_complaint",
+          "summary": "Complaint CP-2601 from Tessaro Fibres, received 2026-10-01, is open. It concerns delivery DL-810749, which carried DEGTG-WH-2608-0252. The root-cause investigation work item WI-0014418 is still open.",
+          "outcome": "Customer complaint unresolved",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "1 row shows CP-2601 open, received 2026-10-01, from customer:tessaro, about DL-810749 carrying DEGTG-WH-2608-0252, with WI-0014418 (cc_investigate) open."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086729-6",
+        "step": "qr_release",
+        "record": "dev:1",
+        "cites": [
+          "dev:1",
+          "lot:MEGAG-WH-2608-0168",
+          "wi:14407",
+          "wi:11587"
+        ],
+        "evidence_query": "MATCH (d:Deviation {sid:'dev:1'})-[:ON_LOT]->(l:Lot) MATCH (wi:WorkItem)-[:ABOUT]->(l) MATCH (wi)-[:INSTANCE_OF]->(ps:ProcessStep) WHERE ps.code = 'qr_release' RETURN d.code, d.severity, d.status, l.sid, l.code, l.status, wi.sid, wi.code, wi.status, wi.closed_at",
+        "expected": "2 rows",
+        "props": {
+          "sid": "act:knockon-1797086729-6",
+          "name": "Major deviation DEV-26001 on lot MEGAG-WH-2608-0168 is still open. Even so, the ",
+          "kind": "release_on_open_deviation",
+          "summary": "Major deviation DEV-26001 on lot MEGAG-WH-2608-0168 is still open. Even so, the lot is 'released under concession', and both of its release/CoA work items (WI-0014407 and WI-0011587) are marked done.",
+          "outcome": "Lot released with an open deviation",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 2,
+          "missing_cites": [],
+          "expected": "2 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "2 rows show DEV-26001 major and open on MEGAG-WH-2608-0168 (status 'released under concession'), with qr_release items WI-0014407 and WI-0011587 both done."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086729-7",
+        "step": "cc_capa",
+        "record": "nc:2608-vacuum",
+        "cites": [
+          "nc:2608-vacuum",
+          "capa:2608-vacuum",
+          "alarm:WH-2608-vacuum"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})<-[:CAUSED_BY]-(d:Deviation)<-[:RAISED_FROM]-(nc:NonConformance)<-[:ADDRESSES]-(capa:CAPA) RETURN nc.sid, nc.code, nc.status, nc.root_cause, capa.sid, capa.code, capa.name, capa.status, capa.due, count(DISTINCT d) AS deviations",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086729-7",
+          "name": "Non-conformance NC-2026-031 is open and was raised from 3 deviations caused by t",
+          "kind": "open_nc_capa",
+          "summary": "Non-conformance NC-2026-031 is open and was raised from 3 deviations caused by the alarm. Root cause recorded: 'Vacuum loss on drying column C-425; lots released under concession without quality manager signature'. CAPA-2026-017, an interlock on lot release plus a divert to the off-spec tank, is open and due 2026-12-20.",
+          "outcome": "CAPA due in 8 days",
+          "confidence": 0.95,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "1 row shows NC-2026-031 open with the quoted root cause, deviations=3, and CAPA-2026-017 open and due 2026-12-20 with the interlock and divert wording."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086729-8",
+        "step": "qr_release",
+        "record": "finding:F-2025-031",
+        "cites": [
+          "finding:F-2025-031",
+          "rem:F-2025-031",
+          "ctl:lot_release",
+          "req:iso9001_nc",
+          "reg:iso9001",
+          "capa:2608-vacuum"
+        ],
+        "evidence_query": "MATCH (capa:CAPA {sid:'capa:2608-vacuum'})-[:RELATES_TO]->(f:AuditFinding)-[:AGAINST]->(ct:Control) MATCH (ra:RemediationAction)-[:ADDRESSES]->(f) MATCH (rq:Requirement)-[:SATISFIED_BY]->(ct) MATCH (rg:Regulation)-[:HAS_REQUIREMENT]->(rq) RETURN f.sid, f.code, f.severity, f.status, ra.sid, ra.code, ra.status, ra.due, ct.sid, ct.code, ct.effectiveness, rq.sid, rg.sid",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086729-8",
+          "name": "CAPA-2026-017 relates to audit finding F-2025-031 (severity high, open). That fi",
+          "kind": "repeat_audit_finding",
+          "summary": "CAPA-2026-017 relates to audit finding F-2025-031 (severity high, open). That finding is raised against control lot_release, which is rated 'effective' and satisfies requirement iso9001_nc under regulation iso9001. Its remediation REM-F-2025-031 is overdue; it was due 2026-03-31.",
+          "outcome": "Control failure on lot release; remediation overdue",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "1 row shows F-2025-031 (high, open) against lot_release (effective), requirement iso9001_nc under reg:iso9001, and REM-F-2025-031 overdue with due 2026-03-31."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086729-9",
+        "step": "qr_review",
+        "record": "lot:MEGFG-WH-2608-0587",
+        "cites": [
+          "lot:MEGFG-WH-2608-0587",
+          "lot:MEGFG-WH-2608-0588",
+          "result:MEGFG-WH-2608-0587:2",
+          "result:MEGFG-WH-2608-0588:2"
+        ],
+        "evidence_query": "MATCH (l:Lot)-[:HAS_RESULT]->(r:LabResult) WHERE l.sid IN ['lot:MEGFG-WH-2608-0587','lot:MEGFG-WH-2608-0588'] AND r.parameter = 'Water' RETURN l.sid, l.code, l.produced_on, l.status, r.sid, r.value, r.status",
+        "expected": "2 rows",
+        "props": {
+          "sid": "act:knockon-1797086729-9",
+          "name": "Two fibre-grade lots, MEGFG-WH-2608-0587 (produced 2026-08-10) and MEGFG-WH-2608",
+          "kind": "scope_exclusion",
+          "summary": "Two fibre-grade lots, MEGFG-WH-2608-0587 (produced 2026-08-10) and MEGFG-WH-2608-0588 (produced 2026-08-11), were made in the same window. Both passed Water (0.0186 and 0.019 wt %) and are released, so the test results do not show them as affected.",
+          "outcome": "Not affected",
+          "confidence": 0.75,
+          "severity": "low",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:48"
+        },
+        "review": {
+          "evidence_rows": 2,
+          "missing_cites": [],
+          "expected": "2 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "2 rows show MEGFG-0587 (produced 08-10, Water 0.0186, pass) and MEGFG-0588 (produced 08-11, Water 0.019, pass), both with status released."
+        }
+      }
+    ],
+    "seconds": 139,
+    "turns": 29
+  },
+  "eudr": {
+    "incident": "Are any of our EU shipments exposed under the EU deforestation regulation?",
+    "answer": "Yes. Teesmouth AE3/AE7 ethoxylates made from Riau Oleo Industries' palm fatty alcohol went to the EU in 919 shipments (2025-12-30 to 2026-11-19) with no EUDR due diligence statement. That supply chain includes 4 high-risk plantations with no geolocation on file.",
+    "not_confirmed": [
+      "Which plantation supplied which raw lot: the graph only links lots to the Dumai fatty alcohol plant, so each Riau raw lot can only be called 'possibly from a high-risk plot', not proven. Riau cooperatives 1-2 are low risk with geolocation on file.",
+      "The EUDR start date: I used 2025-12-30, the first date the regulation applied to large operators. The graph has no applicability date. The Malaysian statements start on 2026-01-07, which fits that reading. If the further delay to 2026-12-30 applies, these shipments may not legally be in scope yet.",
+      "Whether AE3/AE7 ethoxylates (surfactants) fall under the EUDR product list (Annex I) at all. The graph doesn't hold customs (HS) codes. The requirement req:eudr_dd says 'palm-derived products', so I treated them as in scope.",
+      "Who is the EU operator: lots ship from Teesmouth (GB). The graph doesn't show whether Norvane or the EU customer is the importer who must file the statement.",
+      "Shipments before 2025-12-30 and shipments to non-EU countries (GB, TR, CH, AE, MA, NO, EG) carrying the same lots are counted as out of scope, not as cleared.",
+      "8 complaints exist on exposed shipments (e.g. CP-2690, CP-2700), but their texts are about logistics or invoicing. None is about deforestation.",
+      "No export declarations exist for the exposed EU shipments. No genealogy goes further downstream from the AE lots (0 lots consume them).",
+      "Malaysian (Selangor) palm alcohol: all 23 raw lots received since 2025-12-30 have statements tracing to low-risk plantations with geolocation on file. I found no exposure there."
+    ],
+    "findings": [
+      {
+        "sid": "act:knockon-1797086731-0",
+        "step": "sq_due_diligence",
+        "record": "ssite:oleo_id:1",
+        "cites": [
+          "ssite:oleo_id:1",
+          "plantation:oleo_id:2",
+          "plantation:oleo_id:3",
+          "plantation:oleo_id:4",
+          "plantation:oleo_id:5"
+        ],
+        "evidence_query": "MATCH (m:SupplierSite {sid:'ssite:oleo_id:1'})-[:SOURCES_FROM]->(p:SupplierSite) WHERE p.deforestation_risk = 'high' AND p.geolocation_on_file = false RETURN m.sid, m.name, p.sid, p.name, p.deforestation_risk, p.geolocation_on_file",
+        "expected": "4 rows",
+        "props": {
+          "sid": "act:knockon-1797086731-0",
+          "name": "Pelalawan palm oil mill (ssite:oleo_id:1) sources from 4 plantations (Riau small",
+          "kind": "supply_chain_risk",
+          "summary": "Pelalawan palm oil mill (ssite:oleo_id:1) sources from 4 plantations (Riau smallholder cooperatives 3-6) rated deforestation_risk high with geolocation_on_file False.",
+          "outcome": "EUDR plot-geolocation requirement not met for this origin",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:49:05"
+        },
+        "review": {
+          "evidence_rows": 4,
+          "missing_cites": [],
+          "expected": "4 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The query returned 4 rows, for plantation:oleo_id:2 to 5. All are high deforestation risk with geolocation False, and all are sourced by ssite:oleo_id:1, which matches the 4 cited plantations."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086731-1",
+        "step": "sq_due_diligence",
+        "record": "ssite:oleo_id:0",
+        "cites": [
+          "supplier:oleo_id",
+          "ssite:oleo_id:0",
+          "ssite:oleo_id:1"
+        ],
+        "evidence_query": "MATCH (sup:Supplier)-[:HAS_SITE]->(s:SupplierSite {sid:'ssite:oleo_id:0'})-[:SOURCES_FROM]->(m:SupplierSite) RETURN sup.sid, sup.name, sup.approved, sup.risk_tier, s.sid, s.name, m.sid, m.name",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086731-1",
+          "name": "Supplier Riau Oleo Industries (supplier:oleo_id, approved True, risk_tier high) ",
+          "kind": "supply_chain_link",
+          "summary": "Supplier Riau Oleo Industries (supplier:oleo_id, approved True, risk_tier high) ships from the Dumai fatty alcohol plant (ssite:oleo_id:0), which sources from the Pelalawan palm oil mill (ssite:oleo_id:1).",
+          "outcome": "The high-risk plantations sit upstream of an approved supplier",
+          "confidence": 0.95,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:49:05"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The single row links supplier:oleo_id (approved True, tier high) to ssite:oleo_id:0, which sources from ssite:oleo_id:1, and every claim in the finding matches it."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086731-2",
+        "step": "sq_due_diligence",
+        "record": "ssite:oleo_id:0",
+        "cites": [
+          "ssite:oleo_id:0"
+        ],
+        "evidence_query": "MATCH (s:SupplierSite {sid:'ssite:oleo_id:0'})<-[:SHIPPED_FROM]-(r:RawMaterialLot) WHERE r.received_on >= '2025-12-30' OPTIONAL MATCH (d:DueDiligenceStatement)-[:COVERS]->(r) WITH r, count(d) AS n WHERE n = 0 RETURN count(DISTINCT r) AS raws_without_dds, min(r.received_on) AS first_received, max(r.received_on) AS last_received",
+        "expected": "raws_without_dds=23",
+        "props": {
+          "sid": "act:knockon-1797086731-2",
+          "name": "23 raw material lots shipped from the Dumai fatty alcohol plant and received bet",
+          "kind": "missing_due_diligence_statement",
+          "summary": "23 raw material lots shipped from the Dumai fatty alcohol plant and received between 2026-01-08 and 2026-11-17 have no DueDiligenceStatement covering them.",
+          "outcome": "No EUDR statement filed for palm input used in EU-bound product",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:49:05"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "raws_without_dds=23",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The row shows raws_without_dds=23, first_received 2026-01-08 and last_received 2026-11-17, all matching the finding for ssite:oleo_id:0."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086731-3",
+        "step": "cc_trace",
+        "record": "ssite:oleo_id:0",
+        "cites": [
+          "ssite:oleo_id:0"
+        ],
+        "evidence_query": "MATCH (s:SupplierSite {sid:'ssite:oleo_id:0'})<-[:SHIPPED_FROM]-(r:RawMaterialLot)<-[:CONSUMED]-(l:Lot)<-[:CARRIES_LOT]-(sh:Shipment)-[:DELIVERED_TO]->(cs:CustomerSite)-[:IN_COUNTRY]->(c:Country) WHERE c.eu_member = true AND sh.shipped_on >= '2025-12-30' MATCH (cu:Customer)-[:HAS_SITE]->(cs) RETURN count(DISTINCT sh) AS shipments, count(DISTINCT l) AS lots, count(DISTINCT cs) AS sites, count(DISTINCT cu) AS customers, count(DISTINCT c) AS countries, min(sh.shipped_on) AS first_shipped, max(sh.shipped_on) AS last_shipped",
+        "expected": "shipments=919",
+        "props": {
+          "sid": "act:knockon-1797086731-3",
+          "name": "919 shipments to EU-member countries, shipped 2025-12-30 to 2026-11-19, carried ",
+          "kind": "eu_shipment_exposure",
+          "summary": "919 shipments to EU-member countries, shipped 2025-12-30 to 2026-11-19, carried 548 lots that consumed Dumai palm alcohol. They went to 164 customer sites of 132 customers in 13 EU countries.",
+          "outcome": "EU placings without due diligence; recall, notification or retroactive DDS assessment needed",
+          "confidence": 0.85,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:49:05"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "shipments=919",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The row gives 919 shipments, 548 lots, 164 sites, 132 customers, 13 countries, and shipped dates 2025-12-30 to 2026-11-19, all matching the finding."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086731-4",
+        "step": "sq_due_diligence",
+        "record": "finding:F-2026-021",
+        "cites": [
+          "finding:F-2026-021",
+          "ctl:eudr_geoloc",
+          "audit:IA-2026-02",
+          "rem:F-2026-021"
+        ],
+        "evidence_query": "MATCH (af:AuditFinding {sid:'finding:F-2026-021'})-[:AGAINST]->(ct:Control) MATCH (af)-[:RAISED_IN]->(a:Audit) MATCH (ra:RemediationAction)-[:ADDRESSES]->(af) RETURN af.sid, af.severity, af.status, af.text, ct.sid, ct.effectiveness, a.sid, a.date, ra.sid, ra.status, ra.due",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086731-4",
+          "name": "Audit finding F-2026-021 (high, open) was raised in audit IA-2026-02 on 2026-04-",
+          "kind": "open_audit_finding",
+          "summary": "Audit finding F-2026-021 (high, open) was raised in audit IA-2026-02 on 2026-04-22 against ctl:eudr_geoloc: 'Geolocation missing for plantations behind one fatty alcohol refinery.' Its remediation rem:F-2026-021 is overdue (due 2026-09-30). The control is still rated effective.",
+          "outcome": "Known gap not closed; control effectiveness rating contradicts the open high finding",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:49:05"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The row for finding:F-2026-021 shows high severity, open status and the quoted text. It is raised in audit:IA-2026-02 on 2026-04-22 against ctl:eudr_geoloc, which is rated effective. rem:F-2026-021 is overdue with a due date of 2026-09-30."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086731-5",
+        "step": "sq_due_diligence",
+        "record": "wi:15262",
+        "cites": [
+          "wi:15262",
+          "wi:15261",
+          "ssite:oleo_id:0"
+        ],
+        "evidence_query": "MATCH (w:WorkItem)-[:ABOUT]->(s:SupplierSite {sid:'ssite:oleo_id:0'}) MATCH (w)-[:INSTANCE_OF]->(ps:ProcessStep) MATCH (w)-[:ASSIGNED_TO]->(e:Employee) RETURN w.sid, w.code, ps.code, w.status, w.opened_at, w.closed_at, e.sid",
+        "expected": "2 rows",
+        "props": {
+          "sid": "act:knockon-1797086731-5",
+          "name": "Due diligence work item WI-0015262 on the Dumai fatty alcohol plant is open (ope",
+          "kind": "open_work_item",
+          "summary": "Due diligence work item WI-0015262 on the Dumai fatty alcohol plant is open (opened 2026-12-05T22:48:16). The sq_assess item WI-0015261 is done (closed 2026-12-05T06:36:12).",
+          "outcome": "Due diligence for this origin still in progress after shipments were made",
+          "confidence": 0.9,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:49:05"
+        },
+        "review": {
+          "evidence_rows": 2,
+          "missing_cites": [],
+          "expected": "2 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The query returned 2 rows. wi:15262 (sq_due_diligence) is open, opened 2026-12-05T22:48:16. wi:15261 (sq_assess) is done, closed 2026-12-05T06:36:12."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086731-6",
+        "step": "tc_release",
+        "record": "ssite:oleo_id:0",
+        "cites": [
+          "ssite:oleo_id:0"
+        ],
+        "evidence_query": "MATCH (s:SupplierSite {sid:'ssite:oleo_id:0'})<-[:SHIPPED_FROM]-(r:RawMaterialLot)<-[:CONSUMED]-(l:Lot) WHERE l.status = 'released' AND NOT (l)<-[:CARRIES_LOT]-(:Shipment) RETURN count(DISTINCT l) AS released_unshipped_lots, count(DISTINCT r) AS raws, max(l.produced_on) AS latest_produced",
+        "expected": "released_unshipped_lots=515",
+        "props": {
+          "sid": "act:knockon-1797086731-6",
+          "name": "515 released lots that consumed Dumai palm alcohol (from all 49 Dumai raw lots, ",
+          "kind": "stock_hold",
+          "summary": "515 released lots that consumed Dumai palm alcohol (from all 49 Dumai raw lots, latest produced 2026-11-30) have no shipment yet.",
+          "outcome": "Block EU placing of this stock until due diligence is done",
+          "confidence": 0.85,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:49:05"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "released_unshipped_lots=515",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The row shows released_unshipped_lots=515 across 49 raw lots, with latest produced date 2026-11-30, matching the finding."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086731-7",
+        "step": "sq_due_diligence",
+        "record": "rawlot:1990",
+        "cites": [
+          "rawlot:1990",
+          "ssite:oleo_id:0",
+          "plant:TM"
+        ],
+        "evidence_query": "MATCH (r:RawMaterialLot {sid:'rawlot:1990'})-[:SHIPPED_FROM]->(s:SupplierSite) MATCH (r)-[:RECEIVED_AT]->(p:Plant) OPTIONAL MATCH (d:DueDiligenceStatement)-[:COVERS]->(r) RETURN r.sid, r.code, r.status, r.received_on, s.sid, p.sid, count(d) AS dds",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086731-7",
+          "name": "Raw lot RM-01990 from the Dumai fatty alcohol plant was received at Teesmouth (p",
+          "kind": "raw_lot_hold",
+          "summary": "Raw lot RM-01990 from the Dumai fatty alcohol plant was received at Teesmouth (plant:TM) on 2026-11-17. It is in stock and no due diligence statement covers it (dds=0).",
+          "outcome": "Quarantine before use in EU-bound production",
+          "confidence": 0.9,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:49:05"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The row shows rawlot:1990 (RM-01990), in stock, received 2026-11-17 at plant:TM, shipped from ssite:oleo_id:0, with dds=0. The name \"Teesmouth\" is not in the rows, but that is a minor label for plant:TM."
+        }
+      }
+    ],
+    "seconds": 213,
+    "turns": 30
+  },
+  "exports": {
+    "incident": "Check our export compliance for Schedule 3 chemicals in 2026.",
+    "answer": "Not compliant in 2026: 5 triethanolamine (TEA-99, CWC Schedule 3) shipments to Marisco Chemie Distribution (sites in Turkey, Switzerland and Denmark) left Teesmouth while their end-user certificates were still pending. The certificate tasks are still open, the high-severity audit finding F-2026-051 is still open, and its fix was due on 2026-10-31.",
+    "not_confirmed": [
+      "Whether any destination is a non-party to the CWC: the Country nodes don't record party status. The Egypt flag comes from outside knowledge (Egypt has not joined the CWC). Under req:cwc_export that would make those exports prohibited outright, whatever their certificate status.",
+      "Whether the certificates for the 5 Marisco shipments arrived later: the graph still shows them as 'pending', with no date and no document.",
+      "Whether anyone approved releasing those shipments: tc_release has no work items, so there is no record of who released them or why.",
+      "Whether these breaches were reported to the authorities (UK national authority for the CWC, or HMRC): no work item or record links to such a report.",
+      "The 'sla_breached' flag is False on all 5 open tc_enduser items, even though they have been open for months against a 72-hour SLA. The flag looks unreliable, so I didn't use it.",
+      "Whether Marisco's Turkish or Swiss sites passed this TEA on to other countries: the graph has no record of onward shipments."
+    ],
+    "findings": [
+      {
+        "sid": "act:knockon-1797086733-0",
+        "step": "tc_screen",
+        "record": "grade:tea_99",
+        "cites": [
+          "grade:tea_99",
+          "sub:tea"
+        ],
+        "evidence_query": "MATCH (sh:Shipment)-[:CARRIES_LOT]->(l:Lot)-[:OF_GRADE]->(g:ProductGrade {sid:'grade:tea_99'})-[:IS_SUBSTANCE]->(s:Substance {sid:'sub:tea'}) WHERE sh.shipped_on >= '2026-01-01' AND sh.shipped_on < '2027-01-01' OPTIONAL MATCH (e:ExportDeclaration)-[:FOR_SHIPMENT]->(sh) RETURN s.cwc_schedule AS schedule, count(DISTINCT sh) AS shipments, count(DISTINCT e) AS declarations",
+        "expected": "shipments=767",
+        "props": {
+          "sid": "act:knockon-1797086733-0",
+          "name": "Triethanolamine (CWC schedule 3) as grade TEA-99 went out on 767 shipments in 20",
+          "kind": "coverage",
+          "summary": "Triethanolamine (CWC schedule 3) as grade TEA-99 went out on 767 shipments in 2026, and each has an export declaration (767 declarations). No Schedule 3 shipment is missing a declaration.",
+          "outcome": "Declaration coverage is complete. The gap is in the end-user certificate step, not in filing the declarations.",
+          "confidence": 0.95,
+          "severity": "low",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:27"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "shipments=767",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The query returned 1 row with schedule 3, 767 shipments and 767 declarations, which matches the claim of full coverage for TEA-99 in 2026."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086733-1",
+        "step": "tc_enduser",
+        "record": "export:7257",
+        "cites": [
+          "export:7257",
+          "export:8112",
+          "export:8949",
+          "export:7881",
+          "export:8856",
+          "ship:7257",
+          "ship:8112",
+          "ship:8949",
+          "ship:7881",
+          "ship:8856",
+          "plant:TM",
+          "csite:marisco:0",
+          "csite:marisco:1",
+          "csite:marisco:2"
+        ],
+        "evidence_query": "MATCH (e:ExportDeclaration)-[:FOR_SHIPMENT]->(sh:Shipment)-[:CARRIES_LOT]->(l:Lot)-[:OF_GRADE]->(g:ProductGrade) WHERE e.sid IN ['export:8856','export:7881','export:8949','export:7257','export:8112'] MATCH (sh)-[:SHIPPED_FROM]->(p:Plant) MATCH (sh)-[:DELIVERED_TO]->(cs:CustomerSite)-[:IN_COUNTRY]->(c:Country) RETURN e.sid, e.enduser_certificate, e.declared_on, sh.sid, sh.code, sh.shipped_on, g.code, p.sid, cs.sid, c.code, c.eu_member",
+        "expected": "5 rows",
+        "props": {
+          "sid": "act:knockon-1797086733-1",
+          "name": "Five TEA-99 shipments left plant:TM between 2026-03-13 and 2026-06-18 with the e",
+          "kind": "regulatory_breach",
+          "summary": "Five TEA-99 shipments left plant:TM between 2026-03-13 and 2026-06-18 with the end-user certificate still pending: DL-807257 and DL-808112 to Turkey, DL-808949 to Switzerland, and DL-807881 and DL-808856 to Denmark. Each was declared on the day it shipped.",
+          "outcome": "This breaches req:cwc_export: exports other than to non-party states need an end-user certificate. Get the certificates now and assess whether a voluntary disclosure is needed.",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:27"
+        },
+        "review": {
+          "evidence_rows": 5,
+          "missing_cites": [],
+          "expected": "5 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "All 5 rows (export:7257, 8112, 8949, 7881, 8856) show pending certificates, plant:TM, TEA-99, and declared_on equal to shipped_on. The countries are TR, TR, CH, DK, DK and the dates run from 2026-03-13 to 2026-06-18, as claimed."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086733-2",
+        "step": "tc_enduser",
+        "record": "customer:marisco",
+        "cites": [
+          "customer:marisco",
+          "csite:marisco:0",
+          "csite:marisco:1",
+          "csite:marisco:2",
+          "emp:key_account_mgr:0:144480720"
+        ],
+        "evidence_query": "MATCH (e:ExportDeclaration)-[:FOR_SHIPMENT]->(sh:Shipment)-[:DELIVERED_TO]->(cs:CustomerSite)-[:IN_COUNTRY]->(c:Country) WHERE e.enduser_certificate = 'pending' MATCH (cu:Customer)-[:HAS_SITE]->(cs) MATCH (cu)-[:MANAGED_BY]->(emp:Employee) RETURN e.sid, sh.code, cs.sid, c.code, cu.sid, cu.name, cu.country, cu.size, emp.sid, emp.name",
+        "expected": "5 rows",
+        "props": {
+          "sid": "act:knockon-1797086733-2",
+          "name": "All 5 pending-certificate declarations belong to one customer, Marisco Chemie Di",
+          "kind": "customer_exposure",
+          "summary": "All 5 pending-certificate declarations belong to one customer, Marisco Chemie Distribution (TR, key account, managed by Grace Ueda). They cover its sites csite:marisco:0 (TR), csite:marisco:1 (CH) and csite:marisco:2 (DK).",
+          "outcome": "Put Marisco on hold for TEA until the outstanding certificates arrive, and tell the account manager.",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:27"
+        },
+        "review": {
+          "evidence_rows": 5,
+          "missing_cites": [],
+          "expected": "5 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The query covers every pending declaration. It returned 5 rows, all for customer:marisco (TR, key, Grace Ueda), across csite:marisco:0, :1 and :2."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086733-3",
+        "step": "tc_enduser",
+        "record": "wi:10795",
+        "cites": [
+          "wi:10795",
+          "wi:10797",
+          "wi:10799",
+          "wi:10801",
+          "wi:10803",
+          "export:7257",
+          "export:7881",
+          "export:8112",
+          "export:8856",
+          "export:8949"
+        ],
+        "evidence_query": "MATCH (w:WorkItem)-[:ABOUT]->(e:ExportDeclaration) MATCH (w)-[:INSTANCE_OF]->(ps:ProcessStep {sid:'step:tc_enduser'}) WHERE e.sid IN ['export:8856','export:7881','export:8949','export:7257','export:8112'] RETURN w.sid, w.code, w.status, w.opened_at, w.closed_at, ps.code, ps.sla_hours, e.sid",
+        "expected": "5 rows",
+        "props": {
+          "sid": "act:knockon-1797086733-3",
+          "name": "The 5 tc_enduser work items for these declarations (WI-0010795, WI-0010797, WI-0",
+          "kind": "open_work_item",
+          "summary": "The 5 tc_enduser work items for these declarations (WI-0010795, WI-0010797, WI-0010799, WI-0010801, WI-0010803) are still open, with no close date. They were opened between 2026-03-13 and 2026-06-18, and the step's SLA is 72 hours.",
+          "outcome": "The certificate checks were never finished. Escalate the five items and close them once the certificates are on file.",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:27"
+        },
+        "review": {
+          "evidence_rows": 5,
+          "missing_cites": [],
+          "expected": "5 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The 5 rows (wi:10795, 10797, 10799, 10801, 10803) are all open with empty closed_at, step tc_enduser and sla_hours 72. Their opened_at values run from 2026-03-13 to 2026-06-18."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086733-4",
+        "step": "tc_enduser",
+        "record": "finding:F-2026-051",
+        "cites": [
+          "finding:F-2026-051",
+          "audit:IA-2026-05",
+          "rem:F-2026-051",
+          "ctl:enduser_check"
+        ],
+        "evidence_query": "MATCH (af:AuditFinding)-[:AGAINST]->(c:Control {sid:'ctl:enduser_check'}) OPTIONAL MATCH (af)-[:RAISED_IN]->(a:Audit) OPTIONAL MATCH (ra:RemediationAction)-[:ADDRESSES]->(af) RETURN af.sid, af.severity, af.status, af.text, a.sid, a.date, ra.sid, ra.status, ra.due, c.sid",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086733-4",
+          "name": "Audit finding F-2026-051 (high severity, open), raised in audit IA-2026-05 on 20",
+          "kind": "audit_finding",
+          "summary": "Audit finding F-2026-051 (high severity, open), raised in audit IA-2026-05 on 2026-07-09, says triethanolamine shipments to a distributor left Teesmouth with the end-user certificate still pending. Its remediation rem:F-2026-051 is in progress with a due date of 2026-10-31.",
+          "outcome": "The remediation is past its 2026-10-31 due date (today is 2026-12-12). Escalate to the control owner and re-test ctl:enduser_check.",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:27"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The single row shows finding:F-2026-051 (high, open) in audit:IA-2026-05 dated 2026-07-09, with rem:F-2026-051 in_progress and due 2026-10-31. The text mentions Teesmouth and the pending certificate."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086733-5",
+        "step": "tc_release",
+        "record": "step:tc_release",
+        "cites": [
+          "step:tc_release"
+        ],
+        "evidence_query": "MATCH (ps:ProcessStep {sid:'step:tc_release'}) OPTIONAL MATCH (c:Control)-[:APPLIES_TO]->(ps) OPTIONAL MATCH (w:WorkItem)-[:INSTANCE_OF]->(ps) RETURN ps.sid, ps.name, count(DISTINCT c) AS controls, count(DISTINCT w) AS work_items",
+        "expected": "controls=0",
+        "props": {
+          "sid": "act:knockon-1797086733-5",
+          "name": "Process step tc_release ('Release export') has 0 controls applied to it and 0 wo",
+          "kind": "control_gap",
+          "summary": "Process step tc_release ('Release export') has 0 controls applied to it and 0 work items recorded. Nothing in the graph stops a shipment from being released while tc_enduser is still open.",
+          "outcome": "Add a blocking control on tc_release that requires a received end-user certificate before any Schedule 3 shipment goes out.",
+          "confidence": 0.85,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:27"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "controls=0",
+          "expected_ok": true,
+          "supported": false,
+          "reason": "The row confirms step:tc_release has 0 controls and 0 work items. The claim that nothing in the graph stops release while tc_enduser is open goes beyond that, because the query only checks controls on this one step (ctl:enduser_check exists elsewhere)."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086733-6",
+        "step": "cc_trace",
+        "record": "lot:TEA99-TM-2601-0111",
+        "cites": [
+          "lot:TEA99-TM-2601-0111",
+          "lot:TEA99-TM-2603-0122",
+          "lot:TEA99-TM-2603-0126",
+          "lot:TEA99-TM-2604-0137",
+          "lot:TEA99-TM-2604-0139",
+          "so:5745",
+          "so:6250",
+          "so:6441",
+          "so:7017",
+          "so:7090",
+          "plant:TM"
+        ],
+        "evidence_query": "MATCH (e:ExportDeclaration)-[:FOR_SHIPMENT]->(sh:Shipment)-[:CARRIES_LOT]->(l:Lot) WHERE e.enduser_certificate = 'pending' MATCH (l)-[:MADE_AT]->(p:Plant) OPTIONAL MATCH (sh)-[:FULFILS]->(ol:OrderLine)<-[:HAS_LINE]-(so:SalesOrder) OPTIONAL MATCH (inv:Invoice)-[:BILLS]->(sh) RETURN sh.code, sh.quantity, l.sid, l.code, l.status, p.sid, so.sid, so.code, so.status, inv.code, inv.status, inv.amount",
+        "expected": "5 rows",
+        "props": {
+          "sid": "act:knockon-1797086733-6",
+          "name": "The 5 shipments carried 5 released TEA-99 lots made at plant:TM: TEA99-TM-2601-0",
+          "kind": "affected_lots",
+          "summary": "The 5 shipments carried 5 released TEA-99 lots made at plant:TM: TEA99-TM-2601-0111, -2603-0122, -2603-0126, -2604-0137 and -2604-0139. Sales orders SO-105745, SO-106250, SO-106441, SO-107017 and SO-107090 are delivered, and their invoices are paid.",
+          "outcome": "The goods have been delivered and paid for, so they can't be stopped. The fix is the paperwork, not a recall. Keep these lots and orders in the case file.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:27"
+        },
+        "review": {
+          "evidence_rows": 5,
+          "missing_cites": [],
+          "expected": "5 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The 5 rows show the 5 named lots, all released and made at plant:TM. They link to SO-105745, 106250, 106441, 107017 and 107090, all delivered, with invoices INV-907257, 907881, 908112, 908856 and 908949 all paid."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086733-7",
+        "step": "tc_screen",
+        "record": "export:6508",
+        "cites": [
+          "export:6508",
+          "export:6867",
+          "export:7436",
+          "export:9282",
+          "export:9829",
+          "export:10558",
+          "export:10849",
+          "export:11426",
+          "customer:c298",
+          "customer:c268",
+          "customer:c383",
+          "reg:cwc"
+        ],
+        "evidence_query": "MATCH (e:ExportDeclaration)-[:FOR_SHIPMENT]->(sh:Shipment)-[:DELIVERED_TO]->(cs:CustomerSite)-[:IN_COUNTRY]->(c:Country) WHERE e.destination = 'EG' AND sh.shipped_on >= '2026-01-01' MATCH (cu:Customer)-[:HAS_SITE]->(cs) MATCH (e)-[:UNDER]->(r:Regulation) RETURN e.sid, e.enduser_certificate, r.sid, sh.sid, sh.code, sh.shipped_on, c.name, c.region, cu.sid",
+        "expected": "8 rows",
+        "props": {
+          "sid": "act:knockon-1797086733-7",
+          "name": "Eight 2026 TEA declarations under reg:cwc name Egypt (EG) as the destination. Al",
+          "kind": "destination_review",
+          "summary": "Eight 2026 TEA declarations under reg:cwc name Egypt (EG) as the destination. All have the end-user certificate 'received'. They went to customers c298, c268 and c383 between 2026-01-29 and 2026-11-07.",
+          "outcome": "req:cwc_export bans exports to states not party to the Convention. The graph doesn't record which countries are parties, but Egypt is not a CWC state party in the real world. Trade compliance should check these destinations right away.",
+          "confidence": 0.5,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:27"
+        },
+        "review": {
+          "evidence_rows": 8,
+          "missing_cites": [],
+          "expected": "8 rows",
+          "expected_ok": true,
+          "supported": false,
+          "reason": "The 8 rows match on Egypt, 'received', reg:cwc, customers c298, c268 and c383, and dates from 2026-01-29 to 2026-11-07. The query has no substance or grade filter and returns no substance column, so nothing shows that these are TEA declarations."
+        }
+      }
+    ],
+    "seconds": 114,
+    "turns": 25
+  },
+  "outage": {
+    "incident": "Was there any deferred maintenance that led to an outage this year, and what did it cost us?",
+    "answer": "Yes. The thrust-bearing inspection on Teesmouth recycle gas compressor K-210 (a safety-critical, criticality A machine) was deferred three times for production priority without reliability engineer approval. On 2026-09-14 the compressor tripped, causing a Tier 2 safety incident, flaring above the permit limit, 51 delayed sales orders for 19 customers and €575,000 in on-time delivery (OTIF) penalties.",
+    "not_confirmed": [
+      "Lost production or repair cost: the graph has no cost field on work orders or incidents. No lots are linked to the alarm through AFFECTED, and no EO lots were recorded at op:TM:EO:reaction between 14 and 19 Sep. That fits an outage but does not prove the size of the loss.",
+      "Fines or regulator follow-up for the flare exceedance or the Tier 2 incident: none are recorded.",
+      "Emission report ER-TM-FLARE-2026-09 shows submitted_on 2026-09-11, three days before the incident. The timing of the authority notification is therefore unclear, although inc_notify work item WI-0002896 was closed on 2026-09-14.",
+      "Whether the six complainants' penalties are included in the €575,000: four of the six complaint shipments are not among the 65 shipments on the delayed orders.",
+      "The €4.49M billed on the 65 shipments is revenue tied up in the delay, not a confirmed loss."
+    ],
+    "findings": [
+      {
+        "sid": "act:knockon-1797086735-0",
+        "step": "maint_schedule",
+        "record": "wo:k210:2",
+        "cites": [
+          "wo:k210:0",
+          "wo:k210:1",
+          "wo:k210:2",
+          "equip:TM:K-210"
+        ],
+        "evidence_query": "MATCH (w:WorkOrder)-[:ON_EQUIPMENT]->(e:Equipment {sid:'equip:TM:K-210'}) WHERE w.sid IN ['wo:k210:0','wo:k210:1','wo:k210:2'] RETURN w.sid, w.code, w.planned_on, w.deferred, w.status, w.deferral_reason, e.tag, e.criticality, e.safety_critical",
+        "expected": "3 rows",
+        "props": {
+          "sid": "act:knockon-1797086735-0",
+          "name": "Three thrust-bearing inspection work orders on K-210 (criticality A, safety_crit",
+          "kind": "deferred_maintenance",
+          "summary": "Three thrust-bearing inspection work orders on K-210 (criticality A, safety_critical true) were deferred: WO-K210-1 (2026-06-02, deferred), WO-K210-2 (2026-07-14, deferred) and WO-K210-3 (2026-08-25, overdue). The reason on all three is 'Production priority, no reliability engineer approval'.",
+          "outcome": "Deferral of safety-critical maintenance without the required approval",
+          "confidence": 0.97,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:06"
+        },
+        "review": {
+          "evidence_rows": 3,
+          "missing_cites": [],
+          "expected": "3 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The query returned 3 rows (wo:k210:0, :1, :2) matching the codes, dates, deferred/overdue statuses, the shared deferral reason, and K-210 with criticality A and safety_critical True."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086735-1",
+        "step": "inc_investigate",
+        "record": "alarm:TM-2609-k210",
+        "cites": [
+          "alarm:TM-2609-k210",
+          "wo:k210:2"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:TM-2609-k210'})-[:CAUSED_BY]->(w:WorkOrder) RETURN a.sid, a.code, a.name, a.cause, a.started_at, a.ended_at, a.priority, w.sid, w.code, w.deferred, w.deferral_reason, w.status, w.planned_on",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086735-1",
+          "name": "Emergency alarm AL-TM-260914-02 (high vibration trip on K-210, 2026-09-14T02:41 ",
+          "kind": "outage_cause",
+          "summary": "Emergency alarm AL-TM-260914-02 (high vibration trip on K-210, 2026-09-14T02:41 to 2026-09-19T18:00) is linked as CAUSED_BY the overdue work order WO-K210-3. The recorded cause is 'Thrust bearing failure; inspection work order deferred twice'.",
+          "outcome": "The outage is directly linked to the deferred work order",
+          "confidence": 0.97,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:06"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The single row links alarm:TM-2609-k210 (AL-TM-260914-02, emergency, 2026-09-14T02:41 to 2026-09-19T18:00) via CAUSED_BY to wo:k210:2 (WO-K210-3, overdue), and the cause text matches."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086735-2",
+        "step": "inc_notify",
+        "record": "incident:k210",
+        "cites": [
+          "incident:k210",
+          "ereport:TM:flare:2026-09",
+          "pcond:TM:flare",
+          "permit:TM",
+          "op:TM:EO:reaction"
+        ],
+        "evidence_query": "MATCH (i:SafetyIncident {sid:'incident:k210'}) OPTIONAL MATCH (i)-[:LED_TO]->(r:EmissionReport) OPTIONAL MATCH (r)-[:AGAINST_CONDITION]->(pc:PermitCondition) OPTIONAL MATCH (p:Permit)-[:HAS_CONDITION]->(pc) OPTIONAL MATCH (i)-[:AT_OPERATION]->(u:UnitOperation) RETURN i.sid, i.code, i.occurred_on, i.pse_tier, i.status, r.sid, r.code, r.month, r.measured, r.limit_value, r.exceedance, r.notified_late, r.submitted_on, pc.sid, pc.metric, pc.notify_within_hours, p.sid, p.code, u.sid, u.name",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086735-2",
+          "name": "Safety incident INC-TM-K210 (Tier 2, status open, 2026-09-14, at the Teesmouth E",
+          "kind": "safety_environment",
+          "summary": "Safety incident INC-TM-K210 (Tier 2, status open, 2026-09-14, at the Teesmouth EO reaction unit) is linked to emission report ER-TM-FLARE-2026-09. That report shows smoke-free hours of 3.2 against a limit of 2.0 (exceedance true) under permit condition pcond:TM:flare of permit EP-TM-2019-02 (24-hour notification).",
+          "outcome": "Open Tier 2 incident and a flare permit exceedance",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:06"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The one row ties incident:k210 (Tier 2, open, 2026-09-14) to ereport:TM:flare:2026-09 (3.2 against a limit of 2.0, exceedance True), pcond:TM:flare (24 hours), permit:TM (EP-TM-2019-02) and op:TM:EO:reaction; the report's submitted_on of 2026-09-11 predates the incident, which is odd but not something the finding claims."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086735-3",
+        "step": "cc_trace",
+        "record": "alarm:TM-2609-k210",
+        "cites": [
+          "alarm:TM-2609-k210"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:TM-2609-k210'})<-[:DELAYED_BY]-(so:SalesOrder) RETURN count(DISTINCT so) AS orders, sum(so.otif_penalty_eur) AS penalty_eur, min(so.ordered_on), max(so.ordered_on)",
+        "expected": "orders=51",
+        "props": {
+          "sid": "act:knockon-1797086735-3",
+          "name": "51 sales orders (ordered 2026-09-12 to 2026-09-30) were DELAYED_BY the K-210 tri",
+          "kind": "financial_cost",
+          "summary": "51 sales orders (ordered 2026-09-12 to 2026-09-30) were DELAYED_BY the K-210 trip. Their OTIF penalties add up to €575,000.",
+          "outcome": "€575,000 in OTIF penalties",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:06"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "orders=51",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The query returned orders=51, penalty_eur=575000.0 and an order-date range of 2026-09-12 to 2026-09-30, all matching the claim."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086735-4",
+        "step": "cc_trace",
+        "record": "alarm:TM-2609-k210",
+        "cites": [
+          "alarm:TM-2609-k210"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:TM-2609-k210'})<-[:DELAYED_BY]-(so:SalesOrder)-[:PLACED_BY]->(c:Customer) RETURN count(DISTINCT c) AS customers, count(DISTINCT so) AS orders, sum(so.otif_penalty_eur) AS penalty_eur",
+        "expected": "customers=19",
+        "props": {
+          "sid": "act:knockon-1797086735-4",
+          "name": "The 51 delayed sales orders were placed by 19 distinct customers.",
+          "kind": "customer_impact",
+          "summary": "The 51 delayed sales orders were placed by 19 distinct customers.",
+          "outcome": "19 customers affected",
+          "confidence": 0.95,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:06"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "customers=19",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The query returned customers=19 over the same 51 orders and €575,000, matching the claim."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086735-5",
+        "step": "cc_trace",
+        "record": "alarm:TM-2609-k210",
+        "cites": [
+          "alarm:TM-2609-k210"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:TM-2609-k210'})<-[:DELAYED_BY]-(so:SalesOrder)-[:HAS_LINE]->(:OrderLine)<-[:FULFILS]-(s:Shipment) OPTIONAL MATCH (s)-[:DELIVERED_TO]->(cs:CustomerSite) RETURN count(DISTINCT s) AS shipments, count(DISTINCT CASE WHEN s.late THEN s END) AS late_shipments, count(DISTINCT cs) AS sites, count(DISTINCT cs.country) AS countries",
+        "expected": "shipments=65",
+        "props": {
+          "sid": "act:knockon-1797086735-5",
+          "name": "The delayed orders were fulfilled by 65 shipments, 54 of them flagged late. They",
+          "kind": "shipment_impact",
+          "summary": "The delayed orders were fulfilled by 65 shipments, 54 of them flagged late. They went to 35 customer sites in 16 countries.",
+          "outcome": "65 shipments, 54 late",
+          "confidence": 0.93,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:06"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "shipments=65",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The query returned shipments=65, late_shipments=54, sites=35 and countries=16, matching every number in the finding."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086735-6",
+        "step": "cc_trace",
+        "record": "alarm:TM-2609-k210",
+        "cites": [
+          "complaint:170",
+          "complaint:171",
+          "complaint:172",
+          "complaint:173",
+          "complaint:174",
+          "complaint:175"
+        ],
+        "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:TM-2609-k210'})<-[:TRACED_TO]-(c:Complaint) OPTIONAL MATCH (c)-[:FROM_CUSTOMER]->(cu:Customer) OPTIONAL MATCH (c)-[:ABOUT_SHIPMENT]->(s:Shipment) RETURN c.sid, c.code, c.status, c.received_on, cu.sid, cu.name, s.sid, s.code, s.late, s.shipped_on",
+        "expected": "6 rows",
+        "props": {
+          "sid": "act:knockon-1797086735-6",
+          "name": "Six complaints are traced to the K-210 alarm: CP-2770 to CP-2775, all open and a",
+          "kind": "complaints",
+          "summary": "Six complaints are traced to the K-210 alarm: CP-2770 to CP-2775, all open and all received 2026-10-06. Each is about a late shipment, for Oakhurst Personal Care, Haldane Cosmetics, Velmar Agro Formulations, Kestrel Personal Care, Pendle Energy Chemicals and Stanmore Chemicals Trading.",
+          "outcome": "6 open complaints",
+          "confidence": 0.95,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:06"
+        },
+        "review": {
+          "evidence_rows": 6,
+          "missing_cites": [],
+          "expected": "6 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "Six rows (complaint:170 to 175, CP-2770 to CP-2775) are all open, received 2026-10-06, linked to late shipments (s.late True), and the six customer names match; some shipments shipped after the complaint date, but the finding doesn't claim otherwise."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086735-7",
+        "step": "maint_schedule",
+        "record": "finding:F-2025-071",
+        "cites": [
+          "finding:F-2025-071",
+          "ctl:psv_inspection",
+          "rem:F-2025-071"
+        ],
+        "evidence_query": "MATCH (af:AuditFinding {sid:'finding:F-2025-071'})-[:AGAINST]->(c:Control) OPTIONAL MATCH (ra:RemediationAction)-[:ADDRESSES]->(af) RETURN af.sid, af.code, af.severity, af.status, af.text, c.sid, ra.sid, ra.code, ra.due, ra.status",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086735-7",
+          "name": "High-severity audit finding F-2025-071 is still open against the control ctl:psv",
+          "kind": "audit_finding",
+          "summary": "High-severity audit finding F-2025-071 is still open against the control ctl:psv_inspection. It reads 'Safety-critical work orders at Teesmouth deferred without reliability engineer approval'. Its remediation REM-F-2025-071 was due 2026-02-28 and is still in_progress, so it was past due when K-210 tripped.",
+          "outcome": "The known control gap was not fixed before the incident",
+          "confidence": 0.93,
+          "severity": "high",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:06"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The one row shows finding:F-2025-071 (high, open, matching text) against ctl:psv_inspection, with rem:F-2025-071 due 2026-02-28 and in_progress, which is before the 2026-09-14 trip."
+        }
+      },
+      {
+        "sid": "act:knockon-1797086735-8",
+        "step": "maint_schedule",
+        "record": "wi:1289",
+        "cites": [
+          "wi:1289",
+          "wo:k210:2"
+        ],
+        "evidence_query": "MATCH (wi:WorkItem {sid:'wi:1289'})-[:ABOUT]->(w:WorkOrder {sid:'wo:k210:2'}) MATCH (wi)-[:INSTANCE_OF]->(ps:ProcessStep) RETURN wi.sid, wi.code, wi.status, wi.opened_at, wi.closed_at, w.code, ps.code",
+        "expected": "1 rows",
+        "props": {
+          "sid": "act:knockon-1797086735-8",
+          "name": "Work item WI-0001289 (schedule WO-K210-3, maint_schedule) has been blocked since",
+          "kind": "open_work_item",
+          "summary": "Work item WI-0001289 (schedule WO-K210-3, maint_schedule) has been blocked since 2026-08-25T08:00 and was never closed.",
+          "outcome": "Stale blocked work item on the overdue inspection",
+          "confidence": 0.95,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "at": "2026-12-12T14:47:06"
+        },
+        "review": {
+          "evidence_rows": 1,
+          "missing_cites": [],
+          "expected": "1 rows",
+          "expected_ok": true,
+          "supported": true,
+          "reason": "The one row shows wi:1289 (WI-0001289) is blocked, opened 2026-08-25T08:00:00 with an empty closed_at, is ABOUT WO-K210-3, and is an instance of step maint_schedule."
+        }
+      }
+    ],
+    "seconds": 90,
+    "turns": 21
+  }
+}

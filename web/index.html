@@ -1,243 +1,111 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Knock-on · incident tracer</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  :root { --ink:#1b2230; --soft:#5b6472; --line:#d9dbe0; --paper:#f6f5f1; --card:#ffffff; --accent:#d9480f; --ok:#2f7d4f; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; color:var(--ink); background:var(--paper); }
-  header { display:flex; align-items:stretch; border-bottom:1px solid var(--line); background:var(--card); }
-  .brand { padding:14px 22px; border-right:1px solid var(--line); min-width:250px; }
-  .brand b { font-size:22px; letter-spacing:-.3px; display:block; }
-  .brand span { color:var(--soft); font-size:13px; }
-  .tile { padding:12px 20px; border-right:1px solid var(--line); }
-  .tile small { color:var(--soft); font-size:12px; display:block; }
-  .tile strong { font-size:24px; font-weight:600; }
-  .tile em { font-style:normal; color:var(--soft); font-size:12px; display:block; }
-  .tile.hot strong { color:var(--accent); }
-  main { display:grid; grid-template-columns: 1fr 420px; height: calc(100vh - 74px); }
-  #stage { position:relative; padding:18px 22px; overflow:hidden; }
-  .toggle { display:inline-flex; border:1px solid var(--ink); border-radius:6px; overflow:hidden; }
-  .toggle button { border:0; background:var(--card); padding:8px 14px; font:inherit; cursor:pointer; }
-  .toggle button.on { background:var(--ink); color:#fff; }
-  .legend { display:inline-flex; gap:16px; margin-left:18px; color:var(--soft); font-size:13px; vertical-align:middle; }
-  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-  svg { width:100%; height:calc(100% - 110px); display:block; }
-  .colhead { font-size:12px; fill:var(--soft); text-transform:uppercase; letter-spacing:.06em; }
-  .colnum { font-size:22px; font-weight:600; fill:var(--ink); }
-  .colnum.hot { fill:var(--accent); }
-  .caption { color:var(--soft); font-size:13px; margin-top:6px; }
-  aside { border-left:1px solid var(--line); background:var(--card); overflow-y:auto; padding:18px 20px; }
-  h2 { font-size:19px; margin:0 0 4px; }
-  .sub { color:var(--soft); font-size:13px; margin-bottom:14px; }
-  .incident { border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:16px; }
-  .incident p { margin:6px 0 12px; }
-  .btn { font:inherit; padding:8px 14px; border-radius:6px; cursor:pointer; border:1px solid var(--ink); background:var(--card); }
-  .btn.primary { background:var(--ink); color:#fff; }
-  .status { color:var(--soft); font-size:12px; margin-top:8px; min-height:16px; }
-  .finding { border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:10px; }
-  .finding.high { border-left:4px solid var(--accent); }
-  .sev { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft); }
-  .finding.high .sev { color:var(--accent); font-weight:600; }
-  .path { font-family: ui-monospace, Menlo, monospace; font-size:12px; color:var(--soft); margin:6px 0; word-break:break-word; }
-  .verdict { font-size:12px; margin:4px 0 8px; }
-  .actions button { margin-right:6px; }
-  .decided { font-size:12px; font-weight:600; }
-  .decided.approved { color:var(--ok); } .decided.rejected { color:var(--soft); }
-  .log { border-top:1px solid var(--line); margin-top:16px; padding-top:12px; font-size:13px; color:var(--soft); }
-  .log li { margin-bottom:4px; }
-  .empty { color:var(--soft); font-size:13px; border:1px dashed var(--line); border-radius:8px; padding:12px; }
-  .foot { position:absolute; bottom:10px; left:22px; color:var(--soft); font-size:12px; }
-  .trail { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-top:16px; font-size:13px; }
-  .trail ol { margin:8px 0 0; padding-left:18px; } .trail li { margin-bottom:8px; } .trail .meta { color:var(--soft); font-size:12px; } .trail code { font-size:12px; }
-</style>
+<title>Knock-on · Incident tracer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="dashboard.css">
+<script src="impact.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
-<header>
-  <div class="brand"><b>Knock-on</b><span>Norvane Chemicals · fictional data · <a href="plant.html" style="color:inherit">3D plant tour</a></span></div>
-  <div class="tile"><small>Lots to recall</small><strong id="tLots">–</strong><em id="tLotsNaive"></em></div>
-  <div class="tile hot"><small>Missed by the obvious check</small><strong id="tMissed">–</strong><em>affected lots with no failed test</em></div>
-  <div class="tile"><small>Shipments</small><strong id="tShips">–</strong><em id="tShipsNaive"></em></div>
-  <div class="tile"><small>Customer sites</small><strong id="tSites">–</strong><em id="tCountries"></em></div>
-  <div class="tile hot"><small>Need your decision</small><strong id="tDecide">0</strong></div>
-</header>
-<main>
-  <section id="stage">
-    <div>
-      <div class="toggle">
-        <button id="bNaive">Obvious check</button>
-        <button id="bFull" class="on">Knock-on</button>
+<header><div class="wrap nav">
+  <div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><g fill="none" stroke="#ed531c" stroke-width="4.6" stroke-linecap="round"><path d="M17 5a13 13 0 1 0 0 26"/><path d="M23 10a8 8 0 1 0 0 16"/></g><circle cx="29" cy="18" r="4" fill="#ed531c"/></svg>Knock-on</div>
+  <span class="navLabel">Incident tracer</span>
+  <div class="spacer"></div>
+  <button id="jump" class="textBtn" hidden>Review findings ↓</button>
+  <span class="company"><i data-icon="factory"></i>Norvane Chemicals</span><span class="demo">Demo data</span>
+  <button id="help" class="iconBtn" aria-label="How to use Knock-on" title="How to use Knock-on"><i data-icon="help"></i></button>
+</div></header>
+<main class="wrap">
+  <div class="workspace">
+    <section id="overview" aria-label="Incident overview">
+      <div class="intro">
+        <div><h1 id="incTitle">Incident overview</h1><div id="incSub"></div></div>
+        <button id="viewSites" aria-label="Browse customer sites" class="btn" hidden><i data-icon="globe"></i>Customer sites<i data-icon="upRight"></i></button>
       </div>
-      <span class="legend">
-        <span><i class="dot" style="background:var(--ink)"></i>found by the obvious check (off-spec lots)</span>
-        <span><i class="dot" style="background:var(--accent)"></i>only found by tracing the genealogy</span>
-      </span>
+      <section id="stage" hidden aria-label="Ethylene exposure">
+        <div class="card stats">
+          <div><span><i data-icon="box"></i>Affected lots</span><strong id="tLots"></strong></div>
+          <div class="highlight"><span><i data-icon="alert"></i>Missed by lab check</span><strong id="tMissed"></strong></div>
+          <div><span><i data-icon="truck"></i>Shipments</span><strong id="tShips"></strong></div>
+          <div><span><i data-icon="pin"></i>Customer sites</span><strong id="tSites"></strong></div>
+        </div>
+        <section class="card map">
+          <div class="mapHead"><h2>Impact map</h2>
+            <div class="toggle" role="group" aria-label="Impact map view">
+              <button id="bNaive" aria-pressed="false">Obvious check</button>
+              <button id="bFull" aria-pressed="true">Knock-on</button>
+            </div>
+            <button class="iconBtn" id="expand" aria-label="Expand impact map" title="Expand impact map"><i data-icon="expand"></i></button>
+          </div>
+          <div id="mapBody">
+            <div class="plot">
+              <svg id="flow" viewBox="0 0 870 350" role="group" aria-label="Supply chain from ethylene supplier to customer sites. Choose a grade or country to inspect shipments."></svg>
+            </div>
+            <div class="legend"><span><b></b>Found by lab check</span><span><b></b>Found only by tracing</span><small>Sites by country</small></div>
+            <div id="caption"></div>
+          </div>
+        </section>
+      </section>
+      <section class="card" id="report" hidden aria-label="Investigation summary"></section>
+    </section>
+    <aside>
+      <form id="promptForm" class="card">
+        <div class="row"><h2><label for="incPrompt">Incident prompt</label></h2><button type="button" class="textBtn" id="clear">Clear</button></div>
+        <textarea id="incPrompt" rows="4" maxlength="2000" placeholder="What happened? Include the plant, date and impact you want to trace." aria-describedby="promptHelp" disabled required></textarea>
+        <div class="label">Try an example</div>
+        <div id="examples" role="group" aria-label="Example prompts"></div>
+        <div class="buttons">
+          <button class="btn primary" type="button" id="bReplay" disabled><i data-icon="play"></i>Play recorded run</button>
+          <button class="btn" id="bRun" disabled><i data-icon="bolt"></i>Run live</button>
+        </div>
+        <div id="promptHelp">Saved runs use no model quota. Live runs need the local graph and model access.</div>
+        <div id="status" role="status"></div>
+      </form>
+      <a class="card tour" href="plant.html">
+        <div class="photo"><img src="plant-preview.jpg" alt="Aerial view of the Teesmouth plant model"><span><i data-icon="cube"></i>3D</span></div>
+        <div class="row"><div><h2>Explore 5 plant tours</h2><small>Start with ethylene at Teesmouth.</small></div><i data-icon="upRight"></i></div>
+      </a>
+    </aside>
+  </div>
+  <section class="card reviews" id="review" aria-label="Review findings" hidden>
+    <div class="bar">
+      <nav id="tabs" aria-label="Investigation details">
+        <button data-panel="results" aria-pressed="true">Findings <span id="total"></span></button>
+        <button data-panel="questions">Unconfirmed <span id="unknown"></span></button>
+        <button data-panel="history" id="trailTab" hidden>Decision trail</button>
+        <button data-panel="activity">Agent log</button>
+      </nav>
+      <div id="runType"></div>
     </div>
-    <svg id="flow" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"></svg>
-    <div class="caption" id="caption"></div>
-    <div class="foot">Every dot is a real record in the TuringDB graph petrochem_ops. Synthetic company; real substances and regulations.</div>
+    <section id="results">
+      <div class="reviewHeader"><h2>Review findings</h2><span id="tDecide"></span>
+        <select id="filter" aria-label="Filter findings"><option value="all">All findings</option><option value="high">High severity</option><option value="gap">Evidence gaps</option><option value="unsupported">Not supported</option><option value="pending">Awaiting decision</option></select>
+      </div>
+      <p id="reviewNote" hidden></p>
+      <div id="findings"></div><div id="noMatches" hidden>No findings match this filter.</div>
+    </section>
+    <section id="questions" hidden><h2>What the agent could not confirm</h2><ul id="unconfirmed"></ul></section>
+    <section id="history" hidden><h2>Recorded decisions</h2><p>These graph commits belong to the original ethylene run. Local review choices are separate.</p><ol id="trail" hidden></ol></section>
+    <section id="activity" hidden><h2>Agent log</h2><ol id="log"></ol></section>
   </section>
-  <aside>
-    <h2 id="incTitle">Incident</h2>
-    <div class="sub" id="incSub"></div>
-    <div class="incident">
-      <small class="sev">Reported by quality</small>
-      <p id="incPrompt"></p>
-      <button class="btn primary" id="bRun">Run agent live</button>
-      <button class="btn" id="bReplay">Play recorded run</button>
-      <div class="status" id="status"></div>
-    </div>
-    <h2 style="font-size:16px">Findings for review</h2>
-    <div class="sub">The tracer proposes; the reviewer checks each finding against the rule it cites; you decide. Nothing is acted on until you approve.</div>
-    <div class="sub" id="reviewNote">Note: these reviewer verdicts are from the original run. The reviewer now also checks that each cited ID appears in the evidence result; 7 of these 12 findings pass that stricter check. The 116 of 116 lots result is unaffected.</div>
-    <div id="findings"><div class="empty">No run loaded yet. Run the agent or play the recorded run.</div></div>
-    <div class="log"><b style="color:var(--ink)">Agent log</b><ul id="log"></ul></div>
-    <div class="trail" id="trail" hidden><b>Decision trail</b> <span class="meta">every decision is a commit in the graph; an auditor can replay any of them</span><ol id="trailList"></ol></div>
-  </aside>
+  <footer>Norvane Chemicals is fictional. All incident records are synthetic.<span>Data from TuringDB · petrochem_ops</span></footer>
 </main>
-<script>
-const $ = id => document.getElementById(id);
-let D, mode = "full", decisions = {};
-const NS = "http://www.w3.org/2000/svg";
-const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-
-async function load() {
-  D = (await (await fetch("data.json")).json()).incidents[0];
-  const naive = new Set(D.naive_lots);
-  const lots = new Set([...D.eo.map(l => l.code), ...D.finished.map(l => l.code)]);
-  const ships = new Set(D.shipments.map(s => s.ship)), sites = new Set(D.shipments.map(s => s.site));
-  const nShips = new Set(D.naive_shipments.map(s => s.ship)), nSites = new Set(D.naive_shipments.map(s => s.site));
-  const countries = new Set(D.shipments.map(s => s.country));
-  const missed = [...lots].filter(c => !naive.has(c)).length;
-  $("tLots").textContent = lots.size; $("tLotsNaive").textContent = `obvious check: ${naive.size}`;
-  $("tMissed").textContent = missed;
-  $("tShips").textContent = ships.size; $("tShipsNaive").textContent = `obvious check: ${nShips.size}`;
-  $("tSites").textContent = sites.size; $("tCountries").textContent = `${countries.size} countries · obvious check: ${nSites.size}`;
-  $("incTitle").textContent = D.title; $("incSub").textContent = `${D.date} · source: ${D.source.map(s => s.name).join(", ")}`;
-  $("incPrompt").textContent = "“" + D.prompt + "”";
-  D._naive = naive; D._nSites = nSites;
-  draw();
-}
-
-function column(items, x, h0, h1) { // place items evenly in a column
-  const n = items.length, step = (h1 - h0) / Math.max(n, 1);
-  return items.map((it, i) => ({ ...it, x, y: h0 + step * (i + 0.5) }));
-}
-
-function draw() {
-  const svg = $("flow"); svg.innerHTML = "";
-  const top = 70, bot = 540, naive = D._naive;
-  const src = column(D.source.map(s => ({ code: s.name })), 60, top, bot);
-  const raw = column(D.raw, 230, top, bot);
-  const eo = column(D.eo, 420, top, bot);
-  const fin = column([...D.finished].sort((a, b) => (naive.has(b.code) - naive.has(a.code)) || a.grade.localeCompare(b.grade)), 640, top, bot);
-  const siteList = [...new Set(D.shipments.map(s => s.site))].sort((a, b) => (D._nSites.has(b) - D._nSites.has(a)) || a.localeCompare(b));
-  const sites = column(siteList.map(s => ({ code: s })), 900, top, bot);
-  const pos = {}; [...src, ...raw, ...eo, ...fin, ...sites].forEach(n => pos[n.code] = n);
-
-  const heads = [[60, "Supplier", src.length], [230, "Ethylene lots", raw.length], [420, "EO lots", eo.length],
-                 [640, "Finished lots", fin.length], [900, "Customer sites", sites.length]];
-  heads.forEach(([x, t, n], i) => {
-    el("text", { x, y: 22, "text-anchor": "middle", class: "colhead" }, svg).textContent = t;
-    const shown = mode === "naive" ? ({ 3: fin.filter(f => naive.has(f.code)).length, 4: D._nSites.size, 2: eo.filter(f => naive.has(f.code)).length }[i] ?? n) : n;
-    el("text", { x, y: 50, "text-anchor": "middle", class: "colnum" + (mode === "full" && i >= 2 ? " hot" : "") }, svg).textContent = shown;
-  });
-
-  const g = el("g", {}, svg);
-  const link = (a, b, hot) => {
-    if (!a || !b) return;
-    const mx = (a.x + b.x) / 2;
-    el("path", { d: `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`, fill: "none",
-                 stroke: hot ? "var(--accent)" : "var(--ink)", "stroke-opacity": hot ? .18 : .28, "stroke-width": .8 }, g);
-  };
-  const isNaive = c => naive.has(c);
-  raw.forEach(r => link(src[0], r, false));
-  D.eo_raw.forEach(e => link(pos[e.b], pos[e.a], !isNaive(e.a)));
-  D.fin_eo.forEach(e => { const hot = !isNaive(e.a); if (mode === "naive" && hot) return; link(pos[e.b], pos[e.a], hot); });
-  D.shipments.forEach(s => { const hot = !isNaive(s.lot); if (mode === "naive" && hot) return; link(pos[s.lot], pos[s.site], hot); });
-
-  const dot = (n, hot, r = 3.2) => {
-    if (mode === "naive" && hot) { el("circle", { cx: n.x, cy: n.y, r, fill: "none", stroke: "var(--line)" }, svg); return; }
-    const c = el("circle", { cx: n.x, cy: n.y, r, fill: hot ? "var(--accent)" : "var(--ink)" }, svg);
-    el("title", {}, c).textContent = n.code + (n.grade ? ` · ${n.grade}` : "") + (n.day ? ` · ${n.day}` : "");
-  };
-  src.forEach(n => dot(n, false, 6)); raw.forEach(n => dot(n, false, 4));
-  eo.forEach(n => dot(n, !isNaive(n.code), 4)); fin.forEach(n => dot(n, !isNaive(n.code), 2.6));
-  sites.forEach(n => dot(n, !D._nSites.has(n.code), 2.2));
-
-  $("caption").textContent = mode === "naive"
-    ? `The obvious check: lots that failed a lab test (deviations under NC-2026-014). ${D._naive.size} lots, ${D._nSites.size} customer sites.`
-    : `Knock-on: every lot made from the contaminated ethylene, followed through the lot genealogy to every shipment and customer site.`;
-}
-
-$("bNaive").onclick = () => { mode = "naive"; $("bNaive").classList.add("on"); $("bFull").classList.remove("on"); draw(); };
-$("bFull").onclick = () => { mode = "full"; $("bFull").classList.add("on"); $("bNaive").classList.remove("on"); draw(); };
-
-const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-let playId = 0; // a newer replay cancels an older one
-function findingEl(x) {
-  const p = x.props || {}, cites = x.cites || [], d = mk("div", "finding " + (p.severity || ""));
-  d.append(mk("div", "sev", `${p.severity || "unrated"} · ${p.kind} · confidence ${Math.round((p.confidence || 0) * 100)}%`),
-    mk("div", null, p.summary),
-    mk("div", "path", `on ${x.record} · step ${x.step}${cites.length ? " · cites " + cites.join(", ") : ""}`),
-    mk("div", "verdict", x.review ? (x.review.supported ? "Reviewer: supported. " : "Reviewer: NOT supported. ") + x.review.reason : "Reviewer: pending"));
-  const a = d.appendChild(mk("div", "actions"));
-  const show = () => { a.replaceChildren(); if (decisions[p.sid]) a.appendChild(mk("span", "decided " + decisions[p.sid], decisions[p.sid])); else addBtns(); count(); };
-  const addBtns = () => ["approve", "reject"].forEach(k => { const b = mk("button", "btn" + (k === "approve" ? " primary" : ""), k === "approve" ? "Approve" : "Reject");
-    b.onclick = () => { decisions[p.sid] = k === "approve" ? "approved" : "rejected"; fetch("/decide", { method: "POST", body: JSON.stringify({ sid: p.sid, decision: decisions[p.sid] }) }).catch(() => {}); show(); }; a.appendChild(b); });
-  show();
-  return d;
-}
-async function renderRun(run, label) {
-  const id = ++playId, box = $("findings"), log = $("log");
-  box.replaceChildren(); log.replaceChildren(); decisions = {}; count();
-  const f = (run.findings || []).slice();
-  if (!f.length) { box.appendChild(mk("div", "empty", "This run recorded no findings.")); $("status").textContent = label; return; }
-  f.sort((a, b) => ({ high: 0, medium: 1, low: 2 }[a.props.severity] ?? 3) - ({ high: 0, medium: 1, low: 2 }[b.props.severity] ?? 3));
-  if (run.incident) log.appendChild(mk("li", null, "Incident: " + run.incident));
-  for (let i = 0; i < f.length; i++) {
-    $("status").textContent = `${label}: agent step ${i + 1} of ${f.length}…`;
-    await sleep(450); if (id !== playId) return;
-    box.appendChild(findingEl(f[i]));
-    log.appendChild(mk("li", null, `Step ${i + 1}: ${f[i].props.kind} on ${f[i].record}${f[i].review ? (f[i].review.supported ? " (reviewer: supported)" : " (reviewer: NOT supported)") : ""}`));
-  }
-  (run.log || []).forEach(l => log.appendChild(mk("li", null, l)));
-  if (!(run.log || []).length && run.saved) log.appendChild(mk("li", null, "Run saved " + run.saved));
-  const c = run.counts || {};
-  $("status").textContent = label + (c.lots != null ? `: ${c.lots} lots, ${c.shipments} shipments, ${c.customer_sites} customer sites` : "") +
-    (run.seconds ? ` · ${run.seconds} s, ${run.turns} turns` : "") + ".";
-  count();
-}
-function count() { const n = document.querySelectorAll(".finding").length - Object.keys(decisions).length; $("tDecide").textContent = Math.max(n, 0); }
-async function getJSON(url, opts) { const r = await fetch(url, opts); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
-async function playRecorded(note) {
-  let run;
-  try { run = await getJSON("/runs/latest.json"); } catch { try { run = await getJSON("recorded-run.json"); } catch { $("status").textContent = (note ? note + " " : "") + "Couldn't load the recorded run."; return; } }
-  await renderRun(run, (note ? note + " " : "") + "Recorded real run (replay)");
-}
-
-$("bReplay").onclick = () => { $("status").textContent = "Loading the recorded run…"; playRecorded(); };
-$("bRun").onclick = async () => {
-  $("status").textContent = "Agent running on the live graph (read-only)…";
-  let run;
-  try { run = await getJSON("/run", { method: "POST", body: JSON.stringify({ prompt: D.prompt }) }); }
-  catch { return playRecorded("Live runs need the local graph — playing the recorded real run."); }
-  renderRun(run, "Live run finished");
-};
-async function loadTrail() { // web/trail.json, written by writeback.py after each graph commit; hidden if absent
-  try {
-    const t = await getJSON("trail.json"), list = $("trailList"), cs = (t.commits || []).slice().sort((a, b) => (a.at || "").localeCompare(b.at || ""));
-    if (!cs.length) return;
-    list.replaceChildren(...cs.map((c, i) => { const li = mk("li"); const b = mk("b", null, `Commit ${i + 1}: ${c.title}`);
-      li.append(b, mk("div", null, c.detail), mk("div", "meta", `${(c.at || "").replace("T", " ")} · by ${c.by} · graph commit `), );
-      li.lastChild.appendChild(mk("code", null, String(c.commit || "").slice(0, 10))); return li; }));
-    $("trail").hidden = false;
-  } catch {}
-}
-load(); loadTrail();
-</script>
+<dialog id="sites" aria-labelledby="sitesTitle">
+  <div class="row"><h2 id="sitesTitle">Customer sites</h2><button class="iconBtn" aria-label="Close customer sites" data-close><i data-icon="close"></i></button></div>
+  <div class="tools"><input id="search" type="search" placeholder="Find a site, shipment or lot" aria-label="Search customer sites, shipments or lots"><select id="country" aria-label="Filter by country"></select><select id="grade" aria-label="Filter by product grade"></select></div>
+  <div id="siteStats" role="status"></div><div id="siteList"></div>
+</dialog>
+<dialog id="largeMap" aria-label="Expanded impact map"><div class="row"><h2>Impact map</h2><button class="iconBtn" data-close aria-label="Close map"><i data-icon="close"></i></button></div></dialog>
+<dialog id="guide" aria-label="How to use Knock-on">
+  <div class="row"><h2>Trace an incident</h2><button class="iconBtn" data-close aria-label="Close help"><i data-icon="close"></i></button></div>
+  <ol>
+    <li><b>Choose an example.</b> Each example opens a saved investigation. Play the recording to step through the findings.</li>
+    <li><b>Ask your own question.</b> Edit the prompt, then choose Run live. Include a date and a plant. Use fictional data only. Live runs need a local server, TuringDB and model access.</li>
+    <li><b>Compare the paths.</b> In the ethylene case, switch between lab failures and a full trace. Select a product grade or country to see which shipments reached each site.</li>
+    <li><b>Check the evidence.</b> Open a finding to read the query and reviewer’s reasoning. Approvals need the local decision server. The archived decision trail stays unchanged.</li>
+  </ol>
+</dialog>
 </body>
 </html>

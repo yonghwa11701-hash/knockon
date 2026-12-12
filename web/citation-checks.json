@@ -1,0 +1,306 @@
+{
+  "graph_commit": "f677b1f4e6e57b3e",
+  "findings": {
+    "act:knockon-1797086303-0": {
+      "unreturned_cites": [
+        "rawlot:359",
+        "rawlot:360",
+        "rawlot:361",
+        "rawlot:362",
+        "rawlot:363",
+        "rawlot:364",
+        "rawlot:365",
+        "ssite:halvard:0"
+      ],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-1": {
+      "unreturned_cites": [
+        "rawlot:359",
+        "rawlot:365",
+        "ssite:halvard:0"
+      ],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-2": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-3": {
+      "unreturned_cites": [
+        "rawlot:359",
+        "rawlot:365",
+        "ssite:halvard:0"
+      ],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-4": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-5": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-6": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-7": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-8": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-9": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-10": {
+      "unreturned_cites": [
+        "ssite:halvard:0"
+      ],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086303-11": {
+      "unreturned_cites": [
+        "lot:TEA99-TM-2605-0141",
+        "lot:TEA99-TM-2605-0146",
+        "reg:cwc"
+      ],
+      "missing_cites": [],
+      "expected_ok": null
+    },
+    "act:knockon-1797086729-0": {
+      "unreturned_cites": [
+        "alarm:WH-2608-vacuum"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086729-1": {
+      "unreturned_cites": [
+        "alarm:WH-2608-vacuum"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086729-2": {
+      "unreturned_cites": [
+        "alarm:WH-2608-vacuum"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086729-3": {
+      "unreturned_cites": [
+        "alarm:WH-2608-vacuum",
+        "lot:DEGTG-WH-2608-0252",
+        "lot:MEGAG-WH-2608-0168",
+        "lot:TEGTG-WH-2608-0084"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086729-4": {
+      "unreturned_cites": [
+        "alarm:WH-2608-vacuum"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086729-5": {
+      "unreturned_cites": [
+        "complaint:1",
+        "lot:DEGTG-WH-2608-0252"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086729-6": {
+      "unreturned_cites": [
+        "dev:1"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086729-7": {
+      "unreturned_cites": [
+        "alarm:WH-2608-vacuum"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086729-8": {
+      "unreturned_cites": [
+        "capa:2608-vacuum"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086729-9": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086731-0": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086731-1": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086731-2": {
+      "unreturned_cites": [
+        "ssite:oleo_id:0"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086731-3": {
+      "unreturned_cites": [
+        "ssite:oleo_id:0"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086731-4": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086731-5": {
+      "unreturned_cites": [
+        "ssite:oleo_id:0"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086731-6": {
+      "unreturned_cites": [
+        "ssite:oleo_id:0"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086731-7": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086733-0": {
+      "unreturned_cites": [
+        "grade:tea_99",
+        "sub:tea"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086733-1": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086733-2": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086733-3": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086733-4": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086733-5": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086733-6": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086733-7": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086735-0": {
+      "unreturned_cites": [
+        "equip:TM:K-210"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086735-1": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086735-2": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086735-3": {
+      "unreturned_cites": [
+        "alarm:TM-2609-k210"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086735-4": {
+      "unreturned_cites": [
+        "alarm:TM-2609-k210"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086735-5": {
+      "unreturned_cites": [
+        "alarm:TM-2609-k210"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086735-6": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086735-7": {
+      "unreturned_cites": [],
+      "missing_cites": [],
+      "expected_ok": true
+    },
+    "act:knockon-1797086735-8": {
+      "unreturned_cites": [
+        "wo:k210:2"
+      ],
+      "missing_cites": [],
+      "expected_ok": true
+    }
+  }
+}
