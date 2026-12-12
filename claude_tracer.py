@@ -32,6 +32,8 @@ EVIDENCE RULES (a sceptical reviewer re-runs every evidence_query on its own and
 - Set "expected" to what the evidence_query returns, in one of two forms: "N rows" (the query returns N rows) or
   "column=N" (the first row's RETURNed column has value N, e.g. "shipments=226"). The reviewer checks it exactly.
 - Keep cites to ids that appear in the evidence rows.
+- In affected_lot_codes, list the code of EVERY affected item the incident is about, whatever its kind: lots, shipments
+  (DL-...), sales orders (SO-...). If there are many, still list them all; the counts alone can't be checked.
 - Prefer 6 to 12 findings that each pass this check over many that don't."""
 
 schema = tracer.safe_readme((tracer.ROOT / "datasets" / "petrochem_ops" / "README.md").read_text())
