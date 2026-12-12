@@ -137,7 +137,7 @@ function findingEl(finding,check) {
   const severity=["high","medium","low"].includes(p.severity)?p.severity:"unrated";
   card.classList.add(severity);
   if (review && !review.supported) card.classList.add("unsupported");
-  tags.append(mk("span","severity "+severity,severity+" severity"),
+  tags.append(mk("span","severity "+severity,String(severity).charAt(0).toUpperCase()+String(severity).slice(1)+" severity"),
     mk("span",!review?"":review.supported?"supported":"unsupported",
       !review?"Review pending":review.supported?"Reviewer supported":"Not supported"));
   if(check) {
