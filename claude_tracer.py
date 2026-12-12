@@ -14,12 +14,29 @@ PY = tracer.ROOT / ".venv" / "bin" / "python"
 Q = HERE / "query.py"
 SANDBOX = HERE / "runs" / "sandbox"; SANDBOX.mkdir(parents=True, exist_ok=True)
 
+# A sceptical reviewer re-runs each finding's evidence_query on its own and rejects the finding unless those rows
+# alone prove every fact in its summary. Broad queries (unfiltered counts, all lots of a status) are rejected.
+EVIDENCE_RULES = """
+
+EVIDENCE RULES (a sceptical reviewer re-runs every evidence_query on its own and rejects the finding otherwise):
+- One finding = one claim. If a claim has several facts that need different queries, split it into several findings.
+- The evidence_query must be scoped to THIS finding: anchor it on the finding's own record and cites (for example
+  WHERE x.sid IN ['lot:A', 'lot:B'] or a MATCH from the incident's root record along the path you followed), never an
+  unfiltered scan of a label or "all lots with status X".
+- It must RETURN the columns that show every number, date, status and name the summary states. If the summary gives
+  a count, the query returns exactly that count (count(DISTINCT ...)) for exactly that set. Keep it under 200 rows.
+- Before you add a finding, run its evidence_query yourself and check the rows prove the summary word for word.
+  If they don't, fix the query or cut the summary down to what the rows show. Write nothing the rows don't show.
+- A query error or 0 rows proves nothing: fix the query or drop the finding. TuringDB rejects ORDER BY on anything that is
+  not a RETURNed column when the query aggregates (collect, count, ...), so leave ORDER BY out of evidence queries.
+- Prefer 6 to 12 findings that each pass this check over many that don't."""
+
 schema = tracer.safe_readme((tracer.ROOT / "datasets" / "petrochem_ops" / "README.md").read_text())
 system = tracer.SYSTEM.format(agent="knockon_tracer", graph="petrochem_ops").replace(
     "Start with describe_schema, then use run_cypher.",
     f"The schema is below. Run queries ONLY with the Bash command:  {PY} {Q} \"<one Cypher query>\"  "
     "(wrap the query in double quotes, use single quotes inside it). Do not run any other command.") \
-    .replace("call record_agent_action once", "add one item to findings") + "\n\nSCHEMA\n" + schema
+    .replace("call record_agent_action once", "add one item to findings") + EVIDENCE_RULES + "\n\nSCHEMA\n" + schema
 
 FINDINGS = {"type": "object", "required": ["verdict", "findings", "not_confirmed"], "properties": {
     "verdict": {"type": "string"},
@@ -37,7 +54,7 @@ def run(incident: str, model: str = "opus") -> Path:
     t0 = time.time()
     cmd = ["claude", "-p", incident, "--system-prompt", system, "--tools", "Bash",
            "--allowedTools", f"Bash({PY} {Q}:*)", "--output-format", "json", "--json-schema", json.dumps(FINDINGS),
-           "--strict-mcp-config", "--setting-sources", "project", "--max-turns", "45", "--model", model]
+           "--strict-mcp-config", "--setting-sources", "project", "--max-turns", "60", "--model", model]
     r = subprocess.run(cmd, cwd=SANDBOX, capture_output=True, text=True, timeout=1500)
     out = json.loads(r.stdout or "{}")
     res = out.get("structured_output") or {}
