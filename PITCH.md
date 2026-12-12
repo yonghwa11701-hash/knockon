@@ -5,27 +5,33 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 ## 0:00 Hook (10 s)
 "A supplier calls: the ethylene they sold you in May was contaminated. Which customers do you call, and can you show an auditor why?"
 
-## 0:10 Problem (20 s), page on **Obvious check**
-"Today the quality team checks the batches that failed a lab test. That flags **22 batches**, and 2 of those aren't even affected. They recall them, and they think they're done."
+## 0:10 Problem (15 s), page on **Obvious check**
+"The quick check starts from the batches with a failed lab test. That's **22 batches**, and 2 of those aren't even affected. Notify those customers, close the non-conformance, done."
 
-## 0:30 Reveal (20 s), click **Knock-on**
-"But the bad ethylene went into 18 intermediate batches, and from those into 98 finished ones: **116 affected batches, 226 shipments, 157 customer sites, 20 countries**. The obvious check misses **96** of them: more than four in every five."
+## 0:25 Reveal (20 s), click **Knock-on**
+"But the bad ethylene went into 18 intermediate batches, and from those into 98 finished ones: **116 affected batches, 226 shipments, 157 customer sites, 20 countries**. The quick check misses **96** of them: more than four in every five."
 
-## 0:50 How (20 s)
-"So we built Knock-on on TuringDB. One agent follows the trail from a two-line incident report. A second agent and plain code checks re-test every piece of evidence. Then the quality lead approves or rejects each finding: **nothing happens without a person**, and every decision is saved, so an auditor can go back to exactly what was known."
+## 0:45 What a lot list misses (20 s)
+"A where-used report would give you lot numbers. Knock-on also finds what the auditor will ask about: **8 batches released under concession** after failing colour tests, **13 downgraded batches still shipped**, 7 customer complaints already closed, and a CAPA marked 'effective' while 2 deviations are still open."
 
-## 1:10 What we found (25 s)
-"We kept the answer key hidden. In **all 10 runs that completed** it found **all 116 batches**, flagged none wrongly, in about three minutes, for under a dollar a run. Then we tested the checker: we planted **40 errors** in the agent's findings, and it **rejected all 40**."
+## 1:05 How (15 s)
+"One agent follows the trail across the plant's records in TuringDB. A second agent and plain code checks re-check every record it cites. A person approves each finding, and every decision is saved for the audit."
 
-## 1:35 Who buys it (15 s)
-"The buyer is the quality and compliance lead at a chemical manufacturer. Recalls, the EU deforestation rule and export controls all need an answer *and* a trail an auditor can check. Today that work is spread across separate systems."
+## 1:20 What we found (20 s)
+"On TuringDB's synthetic chemical company, with the answer key hidden, it found **all 116 batches** in **all 10 completed runs**, none wrongly, in about three minutes, for under a dollar. We planted **40 errors** in its findings: the checker **rejected all 40**."
 
-## 1:50 Close (5 s)
-"Knock-on: when something goes wrong, find everything it touched, with the evidence for each."
+## 1:40 Market and ambition (15 s)
+"We start with quality leads in chemicals, a **five-trillion-euro** industry. Then anyone who ships batches: food, pharma, batteries. Our goal: the layer every manufacturer uses to answer 'what did this touch, and how do we know?'"
+
+## 1:55 Close (5 s)
+"Knock-on: find everything it touched, with the evidence for each."
 
 ---
 
 ## Hard questions
+- **"SAP's batch where-used already does this."** For lot genealogy, yes, if every record sits in one system, and you know which raw lots to start from. It stops at lot numbers. After an incident the questions cross systems: concessions and deviations in the QMS, complaints, shipments, export declarations. Knock-on starts from the incident report, finds the starting lots itself (the 7 contaminated raw lots), and cites the record behind every finding.
+- **"Isn't your quick check a straw man?"** A good team would also run where-used and reach the 116 lots. We show the quick check because it is where an incident report alone points. The value is what a lot list misses, plus the evidence trail.
+- **"Five trillion is the industry, not your market."** Correct: that's industry sales (Cefic). Our market is the quality and compliance teams inside it. We haven't sized it or spoken to buyers yet; that's the next step.
 - **"Couldn't a good query do this?"** Yes, if you already knew which path through the data to follow. After an incident nobody does. The agent works it out from a plain-English report, and every step can be replayed.
 - **"Did it ever flag too much?"** Yes. On the deforestation rule it over-flags: in one saved run it flagged 659 lots beyond the answer key (it said the regulation's start date is not in the graph, and applied none to the main supplier's lots). It's a date-rule reading a person must make, and the trail shows why.
 - **"What else did it find?"** (from the 14:41 demo run; not all re-checked under the stricter check) Things nobody asked about: the supplier's ISO 9001 certificate expired in January, months before the incident; 8 batches made from contaminated feed were released under concession; two major deviations are still open while the corrective action is marked 'effective'.
@@ -46,6 +52,9 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 - **"Why a graph?"** (TuringDB's slide) SQL rebuilds every link at query time, and vector search only finds similar text. The graph stores the links, so the agent can follow them.
 
 ## Before you say it
+- "8 released under concession, 13 downgraded still shipped, 7 complaints closed, CAPA 'effective' with 2 open deviations": findings 6, 7, 9, 10 of the 15:41 strict-review run (`evidence/run-154115-ethylene-strict-review.json`), all supported by the reviewer. Finding 11 (CWC export declarations) was NOT proven, so it is not in the pitch.
+- "Five-trillion-euro industry": derived from Cefic 2026 Facts and Figures: Europe €621 bn = 12.7% of global chemical sales, so about €4.9 trillion worldwide [V for the two inputs; total derived]. If pressed: "Europe alone is over 600 billion euros, about an eighth of the world." Sources: `sources/README.md`.
+- EUDR fines "at least 4% of EU turnover" = maximum fine floor, Article 25 [V, `sources/eudr-regulation-2023-1115.pdf`]. Not in the spoken pitch: we over-flag on EUDR.
 - "40 errors, all 40 rejected": a 41st planted 'fake' citation turned out to be real (the query does return ssite:halvard:0), so never say 41.
 - "About three minutes" and "under a dollar a run" = the 10 Modal runs (156 to 208 s; $0.66 to $0.96, mean $0.80). Other runs took up to 357 s and cost up to $1.40.
 - "10 out of 10": 8 re-scored at 16:50 from `modal_eval/results/*.json` with `score.py`, plus 2 fresh runs at 16:59 on commit 11cb5a2 (`modal-165956.json`): all 116/116, 0 wrongly flagged, 156 to 208 s, $0.66 to $0.96. Say "all 5 incidents, 3 runs each" only if Rick shows the run files (14:47 to 14:52); they are not on this machine.
