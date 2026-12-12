@@ -19,6 +19,8 @@ Contaminated ethylene from a supplier, May 2026:
 - The obvious check finds 20 of the 116, so **96 affected lots go unflagged** (recall 0.17).
 - **The agent, blind (no README, read-only), found 116 of 116 with 0 wrongly flagged, and the reviewer supported 12 of 12 of its findings** (run 12 Dec 14:41: 163 s, 31 turns, `claude -p`, no API key; it is `web/recorded-run.json`). Scored by `score.py`, which resolves every id through the graph.
 
+The reviewer scores here reflect the original runs. The reviewer now also checks that each cited ID appears in the evidence query result. In a read-only replay, 7 of the 12 recorded findings passed this citation check. Findings 1, 2, 4, 11 and 12 omitted cited IDs from their results. This check is separate from the affected lot score.
+
 ## Results: all 5 planted incidents, blind (12 Dec, 14:47 to 14:49)
 One plain-English prompt per incident, naming no answer (prompts below). Each finding comes with a filtered evidence query.
 The reviewer re-runs that query and supports the finding only if the rows prove it. Scored by `eval.py` against `score.py`'s answer keys.

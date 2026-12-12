@@ -1,6 +1,6 @@
 """Reviewer agent: checks each finding of a run before a person sees it.
 
-1. Re-runs the finding's evidence query (read-only), checks every cited sid exists in the graph, and checks the
+1. Re-runs the finding's evidence query (read-only), checks every cited sid exists in the graph and appears in the result, and checks the
    finding's `expected` ("N rows" or "column=N") against the re-run result before any model is asked.
 2. Asks Claude (headless `claude -p`, no tools) whether the evidence supports the finding and the rule it cites.
 Adds review = {supported, reason, evidence_rows, missing_cites} to each finding, in place.
@@ -8,11 +8,17 @@ Adds review = {supported, reason, evidence_rows, missing_cites} to each finding,
   python reviewer.py runs/run-HHMMSS.json
 """
 import json, re, subprocess, sys
+from functools import cache
 from pathlib import Path
 from turingdb import TuringDB
 
 WRITE = re.compile(r"\b(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|LOAD|COMMIT|CHANGE|DROP)\b", re.I)
-db = TuringDB(host="localhost", port=6666); db.set_graph("petrochem_ops")
+
+@cache
+def database():
+    db = TuringDB(host="localhost", port=6666)
+    db.set_graph("petrochem_ops")
+    return db
 
 SAMPLE_ROWS = 60  # rows shown to the model; with fewer it can't check totals over the rows (a 17-row result looked short)
 
@@ -20,7 +26,7 @@ def evidence(q: str):
     if not q or WRITE.search(q):
         return None, "no read-only evidence query", None
     try:
-        df = db.query(q)
+        df = database().query(q)
         return len(df), df.head(SAMPLE_ROWS).to_csv(index=False, sep="|"), df
     except Exception as e:
         return None, f"query error: {e}", None
@@ -40,8 +46,27 @@ def check_expected(expected, n, df):
             except (TypeError, ValueError): return False
     return False  # stated but in no form we can check, or the column is missing
 
+def unreturned_cites(cites, df):
+    """Match whole IDs across all rows, including collect() values outside the sample."""
+    remaining = set(cites)
+
+    def visit(value):
+        if isinstance(value, str):
+            remaining.discard(value)
+        elif isinstance(value, (list, tuple)):
+            for item in value:
+                visit(item)
+
+    if df is not None and remaining:
+        for row in df.itertuples(index=False, name=None):
+            for value in row:
+                visit(value)
+            if not remaining:
+                break
+    return sorted(remaining)
+
 def exists(sid: str) -> bool:
-    return int(db.query("MATCH (n {sid: $s}) RETURN count(n) AS k", {"s": sid})["k"].iloc[0]) > 0
+    return int(database().query("MATCH (n {sid: $s}) RETURN count(n) AS k", {"s": sid})["k"].iloc[0]) > 0
 
 def review(path: Path) -> None:
     run = json.loads(path.read_text())
@@ -49,17 +74,18 @@ def review(path: Path) -> None:
     for f in run["findings"]:
         n, rows, df = evidence(f.get("evidence_query", ""))
         missing = [c for c in f["cites"] + [f["record"]] if not exists(c)]
-        f["review"] = {"evidence_rows": n, "missing_cites": missing,
+        absent = unreturned_cites(f["cites"], df)
+        f["review"] = {"unreturned_cites": absent, "evidence_rows": n, "missing_cites": missing,
                        "expected": f.get("expected"), "expected_ok": check_expected(f.get("expected"), n, df)}
         packs.append({"id": f["sid"], "finding": f["props"]["summary"], "severity": f["props"]["severity"],
-                      "record": f["record"], "cites": f["cites"], "missing_ids": missing,
+                      "record": f["record"], "cites": f["cites"], "missing_ids": missing, "unreturned_cites": absent,
                       "evidence_query": f.get("evidence_query"), "evidence_rows": n, "expected": f.get("expected"),
                       "expected_matches_rerun": f["review"]["expected_ok"], "evidence_sample": rows[:6000]})
     schema = {"type": "object", "required": ["reviews"], "properties": {"reviews": {"type": "array", "items": {"type": "object",
               "required": ["id", "supported", "reason"], "properties": {"id": {"type": "string"}, "supported": {"type": "boolean"},
               "reason": {"type": "string"}}}}}}
     prompt = ("You are a sceptical compliance reviewer. For each finding below, decide if the evidence query result supports it. "
-              "Unsupported if: an id is missing from the graph, the query returns 0 rows or errors, or the summary claims more than "
+              "Unsupported if: a cite is absent from the full result, an id is missing from the graph, the query returns 0 rows or errors, or the summary claims more than "
               "the rows show. Reason in one sentence, naming the ids or counts you checked.\n\n" + json.dumps(packs, indent=1))
     r = subprocess.run(["claude", "-p", prompt, "--tools", "", "--output-format", "json", "--json-schema", json.dumps(schema),
                         "--strict-mcp-config", "--setting-sources", "project", "--model", "sonnet"],
@@ -68,9 +94,12 @@ def review(path: Path) -> None:
     verdicts = {v["id"]: v for v in out.get("reviews", [])}
     for f in run["findings"]:
         v = verdicts.get(f["sid"], {})
-        hard_fail = f["review"]["missing_cites"] or not f["review"]["evidence_rows"] or f["review"]["expected_ok"] is False
+        absent = f["review"]["unreturned_cites"]
+        hard_fail = absent or f["review"]["missing_cites"] or not f["review"]["evidence_rows"] or f["review"]["expected_ok"] is False
         f["review"]["supported"] = bool(v.get("supported")) and not hard_fail
         f["review"]["reason"] = v.get("reason", "reviewer gave no verdict") + (" (failed hard checks)" if hard_fail and v.get("supported") else "")
+        if absent and f["review"]["evidence_rows"]:
+            f["review"]["reason"] = "Evidence did not return cited IDs: " + ", ".join(absent)
     ok = sum(f["review"]["supported"] for f in run["findings"])
     run.setdefault("log", []).append(f"reviewer: {ok} of {len(run['findings'])} findings supported by re-run evidence")
     path.write_text(json.dumps(run, indent=2, default=str))
