@@ -4,7 +4,7 @@ Live demo: https://web-tau-indol-90.vercel.app
 
 **When something goes wrong in a chemical plant, find everything it touched, with the evidence.**
 
-Orchestra Hackathon, 12 Dec 2026, track 03 (Heavy industry). Built on TuringDB's `petrochem_ops` graph
+Orchestra Hackathon, 12 Dec 2026, track 01 (Enterprise: compliance workflows). Built on TuringDB's `petrochem_ops` graph
 (fictional company Norvane Chemicals; synthetic records, real substances and regulations).
 
 - **User:** quality and compliance lead at a chemical manufacturer.
@@ -17,7 +17,7 @@ Contaminated ethylene from a supplier, May 2026:
 - The obvious check (lots that failed a lab test) finds **22 lots** and 52 customer sites.
 - The real recall reach is **116 lots**, in **226 shipments** to **157 customer sites** in 20 countries.
 - The obvious check finds 20 of the 116, so **96 affected lots go unflagged** (recall 0.17).
-- **The agent, blind (no README, read-only), found 116 of 116 with 0 wrongly flagged, and the reviewer supported 12 of 12 of its findings** (run 12 Dec 14:41: 163 s, 31 turns, `claude -p`, no API key; it is `web/recorded-run.json`). Scored by `score.py`, which resolves every id through the graph.
+- **The agent, blind (no README, read-only), found 116 of 116 with 0 wrongly flagged, and the reviewer supported 12 of 12 of its findings** (run 12 Dec 14:41, the run the demo replays; the table below is a separate run of the same incident: 163 s, 31 turns, `claude -p`, no API key; it is `web/recorded-run.json`). Scored by `score.py`, which resolves every id through the graph.
 
 The reviewer scores here reflect the original runs. The reviewer now also checks that each cited ID appears in the evidence query result. In a read-only replay, 7 of the 12 recorded findings passed this citation check. Findings 1, 2, 4, 11 and 12 omitted cited IDs from their results. This check is separate from the affected lot score.
 
@@ -33,9 +33,9 @@ The reviewer re-runs that query and supports the finding only if the rows prove 
 | Triethanolamine exports | "Check our export compliance for Schedule 3 chemicals in 2026." | **yes**: 5/5 shipments | 0 | 2/5 | 6/8 | 114 s |
 | Compressor trip, Sep 2026 | "Was there any deferred maintenance that led to an outage this year, and what did it cost us?" | **yes**: 51/51 delayed orders | 0 | 1/51 (+5 wrong) | 9/9 | 90 s |
 
-**Total: 5 of 5 incidents fully found, 44 of 46 findings supported by the reviewer.**
+**Total: 5 of 5 incidents fully found, 44 of 46 findings supported by the reviewer. One caveat: on EUDR the agent also flagged 121 lots the answer key does not (date-rule reading, see below).**
 
-**Repeated 3 times per incident (15 runs, same prompts, 14:47 to 14:52): every run found every affected item (recall 1.00 in 15 of 15).**
+**Repeated 3 times per incident (15 runs, same prompts, 14:47 to 14:52): every run found every affected item (recall 1.00 in 15 of 15; EUDR over-flagged 121 lots in 2 of 3 runs).**
 Reviewer: 132 of 144 findings supported (92%); the weakest run had 5 of 9 (compressor trip). EUDR flagged the same 121 extra lots in 2 of 3 runs and none in the third.
 Each run took 90 to 250 s and cost about $0.40 to $1.20 of plan usage.
 
