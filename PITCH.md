@@ -53,7 +53,7 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 
 ## Before you say it
 - "8 released under concession, 13 downgraded still shipped, 7 complaints closed, CAPA 'effective' with 2 open deviations": findings 6, 7, 9, 10 of the 15:41 strict-review run (`evidence/run-154115-ethylene-strict-review.json`), all supported by the reviewer. Finding 11 (CWC export declarations) was NOT proven, so it is not in the pitch.
-- "Five-trillion-euro industry": Cefic, world chemical sales EUR 5,434 bn in 2022 [V2, search snippet; PDF not yet saved]. Sources: `sources/README.md`.
+- "Five-trillion-euro industry": derived from Cefic 2026 Facts and Figures: Europe €621 bn = 12.7% of global chemical sales, so about €4.9 trillion worldwide [V for the two inputs; total derived]. If pressed: "Europe alone is over 600 billion euros, about an eighth of the world." Sources: `sources/README.md`.
 - EUDR fines "at least 4% of EU turnover" = maximum fine floor, Article 25 [V, `sources/eudr-regulation-2023-1115.pdf`]. Not in the spoken pitch: we over-flag on EUDR.
 - "40 errors, all 40 rejected": a 41st planted 'fake' citation turned out to be real (the query does return ssite:halvard:0), so never say 41.
 - "About three minutes" and "under a dollar a run" = the 10 Modal runs (156 to 208 s; $0.66 to $0.96, mean $0.80). Other runs took up to 357 s and cost up to $1.40.
