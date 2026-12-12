@@ -1,0 +1,6 @@
+{
+  "s1_vacuum_loss": "Tessaro Fibres complained on 1 October 2026 that a diethylene glycol delivery from Westhaven was out of spec and upset their process. I need to know whether this is a one-off. Which of our lots, shipments, customers and duties are affected? Put every affected lot code in affected_lot_codes.",
+  "s3_eudr_gap": "Our EU deforestation regulation (EUDR) readiness review says we may have placed palm-derived product on the EU market that we cannot back with due diligence. Which of our lots are exposed, which customers and shipments received them, and what duties are open? Put every affected lot code in affected_lot_codes.",
+  "s4_tea_exports": "Trade compliance spot check: I am not confident that every export of a controlled chemical left Teesmouth with its paperwork complete. Which shipments left without the documents they needed, to whom, and what duties and open work does that create? Put every affected shipment code (DL-...) in affected_lot_codes.",
+  "s5_compressor_trip": "Teesmouth had an unplanned production outage in September 2026 and customers are chasing late deliveries; some are invoking contract penalties. Which sales orders were delayed by it, what penalties and duties do we face, and what caused the outage? Put every affected sales order code (SO-...) in affected_lot_codes."
+}
