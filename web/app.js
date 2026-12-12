@@ -59,6 +59,7 @@ function controls() {
   $("bRun").classList.toggle("primary",!key);
   $("incPrompt").readOnly=busy;
   $("clear").disabled=busy;
+  document.querySelector(".tour").inert=busy;
   $("promptHelp").textContent=key ? "Replay uses saved data. Live runs require the local graph and model access." :
     "Live runs need the local graph and model access. Use fictional data only.";
   for(const b of $("examples").children) {
@@ -216,19 +217,54 @@ function renderRun(run,key,recorded) {
   filterFindings();
   selectPanel("results");
 }
-function resetDraft() {
+function updateTour(key, run=null) {
+  const tour=document.querySelector(".tour");
+  const custom=!key;
+  const prompt=promptText();
+  const stored=!custom || customTour.save(prompt,run);
+  const url=new URL(location.href);
+  const incident=key||"custom";
+  if(url.searchParams.get("incident")!==incident && (custom || url.searchParams.has("incident"))) {
+    url.searchParams.set("incident",incident);
+    window.history.replaceState(null,"",url);
+  }
+  tour.href="plant.html?incident="+incident;
+  const west=key==="vacuum" || (custom && /westhaven|vacuum|c-?425/i.test(prompt));
+  const img=tour.querySelector("img");
+  const preview="plant-"+(west?"vacuum":key && key!=="ethylene" ? key : "preview")+".jpg";
+  if(img.getAttribute("src")!==preview) img.src=preview;
+  img.alt="Illustrative plant model";
+  tour.querySelector("h2").textContent=key ? "Explore plant tours" :
+    run?.findings.length && !customTour.needsDetails(run) ? "Tour your findings" : "Custom 3D tour";
+  tour.querySelector("small").textContent=key ? names[key]+" · "+(west?"Westhaven":"Teesmouth") :
+    !stored ? "Tab storage unavailable. Enable it to open this question." :
+    run ? customTour.needsDetails(run) ? "Review the question in 3D" : run.findings.length+" live findings · Illustrative layout" :
+    prompt ? "Preview stations from your question" : "Write a question on the map";
+  if (!stored) tour.removeAttribute("href");
+}
+
+function showLive(run,key) {
+  if(!key) updateTour(null,run);
+  if (customTour.needsDetails(run)) {
+    const box=$("report");
+    box.replaceChildren(mk("h2",null,"Confirm the incident"),mk("p",null,run.answer));
+    for(const reason of run.not_confirmed||[]) box.append(mk("p","caution",reason));
+    const edit=mk("button","btn","Edit prompt");
+    edit.onclick=()=>$("incPrompt").focus();
+    box.append(edit);
+    setStatus("Check the incident details before tracing again.");
+    return;
+  }
+  renderRun(run,key,false);
+  setStatus("Live run finished · "+run.findings.length+" findings");
+}
+
+function resetDraft(restored=null) {
   const key=exampleKey(), map=key==="ethylene" && data;
   controls();
   setStatus();
   $("incTitle").textContent=titles[key]||"New investigation";
-  const tour=document.querySelector(".tour");
-  tour.href="plant.html"+(key?"?incident="+key:"");
-  const plant=key==="vacuum"?"Westhaven":"Teesmouth";
-  const img=tour.querySelector("img");
-  const preview="plant-"+(key && key!=="ethylene" ? key : "preview")+".jpg";
-  if(img.getAttribute("src")!==preview) img.src=preview;
-  img.alt="Aerial view of the "+plant+" plant model";
-  tour.querySelector("small").textContent=key ? names[key]+" · "+plant : "Choose a recorded incident.";
+  if(!restored || key) updateTour(key);
   $("stage").hidden=$("viewSites").hidden=!map;
   $("report").hidden=!!map;
   $("incSub").replaceChildren();
@@ -243,6 +279,7 @@ function resetDraft() {
     $("jump").hidden=$("review").hidden=true;
     $("findings").replaceChildren();
     $("trail").hidden=true;
+    if(restored) return showLive(restored,null);
     $("report").replaceChildren(mk("h2",null,"What should we investigate?"),
       mk("p",null,"Describe the incident, then choose Run live. Include a location, an approximate date and what you need to know."),
       mk("p","question","For example, which customers received off-spec material from Westhaven in August 2026?"),
@@ -271,24 +308,12 @@ async function startRun(replay) {
       $("jump").hidden=$("review").hidden=true;
       $("stage").hidden=$("viewSites").hidden=true;
       $("report").hidden=false;
+      if(!key) updateTour(null);
       $("report").replaceChildren(mk("h2",null,"Tracing the incident…"),mk("p",null,prompt));
       setStatus("Reading the graph. This can take several minutes.");
       const run=await getJSON("/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
-      if(run.incident!==prompt || !Array.isArray(run.findings) || run.raw_error ||
-         (!run.findings.length&&!run.answer)) throw new Error("invalid");
-      if (run.needs_clarification || (!run.findings.length && run.not_confirmed?.length)) {
-        const box=$("report");
-        box.replaceChildren(mk("h2",null,"Confirm the incident"),mk("p",null,run.answer));
-        for(const reason of run.not_confirmed||[]) box.append(mk("p","caution",reason));
-        const edit=mk("button","btn","Edit prompt");
-        edit.onclick=()=>$("incPrompt").focus();
-        box.append(edit);
-        setStatus("Check the incident details before tracing again.");
-        box.scrollIntoView({block:"nearest"});
-        return;
-      }
-      renderRun(run,key,false);
-      setStatus("Live run finished · "+run.findings.length+" findings");
+      if(!customTour.matches(run,prompt)) throw new Error("invalid");
+      showLive(run,key);
       $("report").scrollIntoView({block:"nearest"});
     }
   } catch(err) {
@@ -301,7 +326,7 @@ async function startRun(replay) {
     controls();
   }
 }
-$("incPrompt").oninput=resetDraft;
+$("incPrompt").oninput=()=>resetDraft();
 $("clear").onclick=()=>{$("incPrompt").value="";resetDraft();$("incPrompt").focus();};
 $("promptForm").onsubmit=e=>{e.preventDefault();startRun(false);};
 $("bReplay").onclick=()=>startRun(true);
@@ -331,8 +356,10 @@ async function load() {
   }
   $("incPrompt").disabled=false;
   const requested=new URLSearchParams(location.search).get("incident");
-  $("incPrompt").value=(Object.hasOwn(examples,requested)?examples[requested]:Object.values(examples)[0])?.incident||"";
-  resetDraft();
+  const custom=requested==="custom" ? customTour.read() : null;
+  $("incPrompt").value=custom ? custom.prompt :
+    (Object.hasOwn(examples,requested)?examples[requested]:Object.values(examples)[0])?.incident||"";
+  resetDraft(custom?.run || null);
   if(!primary || !data || !other) setStatus("Some recorded data could not load. Refresh to try again.",true);
 }
 load().catch(()=>setStatus("Unable to open the investigation. Refresh to try again.",true));

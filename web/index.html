@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="dashboard.css">
 <script src="impact.js" defer></script>
+<script src="custom-tour.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -65,7 +66,7 @@
       </form>
       <a class="card tour" href="plant.html">
         <div class="photo"><img src="plant-preview.jpg" alt="Aerial view of the Teesmouth plant model"><span><i data-icon="cube"></i>3D</span></div>
-        <div class="row"><div><h2>Explore 5 plant tours</h2><small>Start with ethylene at Teesmouth.</small></div><i data-icon="upRight"></i></div>
+        <div class="row"><div><h2>Explore plant tours</h2><small>Start with ethylene at Teesmouth.</small></div><i data-icon="upRight"></i></div>
       </a>
     </aside>
   </div>
@@ -102,6 +103,7 @@
   <div class="row"><h2>Trace an incident</h2><button class="iconBtn" data-close aria-label="Close help"><i data-icon="close"></i></button></div>
   <ol>
     <li><b>Choose an example.</b> Each example opens a saved investigation. Play the recording to step through the findings.</li>
+    <li><b>Explore the 3D tour.</b> Preview stations mentioned in your question. After a live run, follow the findings in the tour. Your latest custom question and response stay in this tab.</li>
     <li><b>Ask your own question.</b> Edit the prompt, then choose Run live. Include a date and a plant. Use fictional data only. Live runs need a local server, TuringDB and model access.</li>
     <li><b>Compare the paths.</b> In the ethylene case, switch between lab failures and a full trace. Select a product grade or country to see which shipments reached each site.</li>
     <li><b>Check the evidence.</b> Open a finding to read the query and reviewer’s reasoning. Approvals need the local decision server. The archived decision trail stays unchanged.</li>

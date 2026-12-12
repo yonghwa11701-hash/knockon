@@ -64,5 +64,6 @@ const tours = {
 }
 const tourParams = new URLSearchParams(location.search)
 const requestedTour = tourParams.get('incident')
-const tourKey = Object.hasOwn(tours,requestedTour) ? requestedTour : 'ethylene'
-const tour = tours[tourKey]
+const isCustom = requestedTour === 'custom'
+const tourKey = isCustom || Object.hasOwn(tours,requestedTour) ? requestedTour : 'ethylene'
+const tour = isCustom ? customTour.build(customTour.read()) : tours[tourKey]

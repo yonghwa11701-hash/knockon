@@ -16,7 +16,15 @@
     .ko-card {padding:19px 21px;max-height:calc(100dvh - 130px);overflow:auto}
     .ko-n {font:700 43px/1.08 system-ui;letter-spacing:-2px;color:#d44811}
     .ko h1 {font-size:22px;letter-spacing:-.04em;line-height:1.22;margin:6px 0 10px}
-    .ko-sub {font-size:14px;color:#49596c}
+    .ko-sub {font-size:14px;color:#49596c;white-space:pre-line;overflow-wrap:anywhere}
+    .ko textarea {display:block;box-sizing:border-box;width:100%;padding:10px;border:1px solid #b6c0cf;background:#fff;border-radius:9px;color:inherit;font:15px/1.4 system-ui;resize:vertical;margin:8px 0 10px}
+    .ko textarea:focus {outline:2px solid #df4810}
+    .ko details {font-size:13px;overflow-wrap:anywhere;margin-bottom:10px}
+    .ko summary {cursor:pointer;color:#465770}
+    .ko details:not([open]) summary {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ko button:disabled {opacity:.55;cursor:default}
+    .ko-card:has(textarea) {max-height:calc(100dvh - 130px)}
+    #route b.current {scroll-margin:10px}
     .ko-btns {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
     .ko button,.ko a {border:none;cursor:pointer;background:#df4810;color:white;font:600 14px system-ui;text-decoration:none;padding:10px 15px;border-radius:9px}
     .ko .sec {background:#eef0f3;color:#223046}
@@ -35,7 +43,10 @@
       .ko-nav select {margin-left:auto;max-width:61%;font-size:13px}
       .ko-nav label,.ko-nav span,.ko-note {display:none}
       .ko {left:10px;bottom:10px;width:calc(100vw - 20px)}
-      .ko-card {padding:14px;max-height:46dvh}
+      .ko-card,.ko-card:has(textarea) {padding:14px;max-height:46dvh}
+      .ko textarea {font-size:16px}
+      .ko .ko-btns {gap:5px}
+      .ko button,.ko a {padding:10px}
       .ko h1 {font-size:18px}.ko-n {font-size:31px}
       #route {left:10px;right:10px;top:84px;max-width:none;max-height:36dvh;overflow:auto}
     }
@@ -46,10 +57,18 @@
   nav.innerHTML = `<a href="${back}">← Knock-on</a><span>${tour.plant} · ${tour.date}</span><label for="ko-select">Choose an incident</label><select id="ko-select" aria-label="Choose an incident"></select>`
   const select = nav.querySelector('select')
   for (const [key, item] of Object.entries(tours)) select.add(new Option(item.title,key,false,key===tourKey))
+  select.add(new Option('Custom prompt', 'custom', false, isCustom))
   select.onchange = () => {
     const url = new URL(location.href)
     url.searchParams.set('incident',select.value)
     location.assign(url)
+  }
+  nav.querySelector('a').onclick = event => {
+    const field = document.getElementById('ko-prompt')
+    if (field && field.value.trim() !== tour.question && !customTour.save(field.value.trim())) {
+      event.preventDefault()
+      box.querySelector('.ko-sub').textContent='Enable tab storage to transfer your prompt.'
+    }
   }
   const box = document.createElement('section')
   box.className = 'ko'
@@ -63,14 +82,19 @@
   document.body.append(nav,box,note,route)
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-  let auto = !reduced && tourParams.get('auto') !== '0'
+  let auto = !isCustom && !reduced && tourParams.get('auto') !== '0'
   let app, timer, step = -1
   const hot = new Set()
   const steps = tour.steps
   function fallback() {
     app = null
     route.hidden = false
-    route.innerHTML = '<small>3D unavailable · Follow the recorded route</small>' + steps.map(([id])=>`<b>${units[id].name}</b>`).join('')
+    route.textContent = '3D unavailable · ' + (isCustom ? tour.date : 'Follow the recorded route')
+    for(const [id] of steps) {
+      const item = document.createElement('b')
+      item.textContent = units[id]?.name || 'Plant overview'
+      route.append(item)
+    }
     note.textContent = 'WebGL 2 is required for the interactive plant.'
     focusStation(step)
   }
@@ -79,10 +103,12 @@
     const current = steps[i]
     if (!app) {
       route.querySelectorAll('b').forEach((b,n)=>b.classList.toggle('current',n===i))
+      route.querySelector('.current')?.scrollIntoView({block:'nearest'})
       return
     }
     const duration = reduced ? 0.001 : 0.65
-    if (!current) {
+    if (!current?.[0]) {
+      if (isCustom && i<0) for (const [id] of steps) if (id) hot.add(id)
       app.camTo({...app.home},duration)
       return
     }
@@ -103,13 +129,63 @@
     const start=i<0, end=i>=steps.length
     const [n,title,description]=start ? ['',tour.question,tour.description] : end ? tour.result : steps[i].slice(1)
     const position=start ? tour.date : end ? 'Result' : `Step ${i+1} of ${steps.length}`
-    const buttons=start ? '<button id="ko-go">Trace it →</button><a class="sec" href="'+back+'">View evidence</a>'
-      : end ? '<a href="'+back+'">See the evidence</a><button class="sec" id="ko-again">Replay</button>'
+    const linkText = !isCustom ? 'View evidence' : tour.live ? 'View response' : 'Open dashboard'
+    const action = isCustom ? tour.live ? 'Tour findings' : 'Start preview' : 'Trace it'
+    const buttons=start ? (steps.length ? '<button id="ko-go">'+action+' →</button>' : '')+
+        '<a class="sec" href="'+back+'">'+linkText+'</a>'
+      : end ? '<a href="'+back+'">'+linkText+'</a><button class="sec" id="ko-again">Replay</button>'
       : `<button class="sec" id="ko-back">Back</button><button id="ko-next">${i===steps.length-1?'Result':'Next'} →</button><button class="auto" id="ko-auto">${auto?'Pause':'Auto-play'}</button>`
     box.innerHTML=`<div class="ko-card"><div class="ko-k">${tour.plant} · ${position}</div>
-      <div class="ko-n">${n}</div><h1>${title}</h1><div class="ko-sub">${description}</div>
+      <div class="ko-n"></div><h1></h1><div class="ko-sub"></div>
       <div class="ko-dots">${steps.map((_,j)=>'<i class="'+(j<=i?'on':'')+'"></i>').join('')}</div>
       <div class="ko-btns">${buttons}</div></div>`
+    // Prompts, findings and model answers are untrusted plain text.
+    box.querySelector('.ko-n').textContent=n
+    const heading=box.querySelector('h1')
+    heading.textContent=title
+    box.querySelector('.ko-sub').textContent=description
+    if (isCustom && start) {
+      heading.innerHTML='<label for="ko-prompt">Custom prompt</label>'
+      const field=document.createElement('textarea')
+      field.id='ko-prompt'
+      field.rows=3
+      field.maxLength=2000
+      field.placeholder='Which customers received glycol from Westhaven?'
+      field.value=tour.question
+      heading.after(field)
+      const actions=box.querySelector('.ko-btns')
+      const initial=actions.innerHTML
+      field.oninput=()=>{
+        const prompt=field.value.trim()
+        if (prompt===tour.question && prompt) {
+          actions.innerHTML=initial
+          box.querySelector('.ko-sub').textContent=description
+          return
+        }
+        actions.innerHTML='<button id="ko-preview">Preview on map</button><a class="sec" href="'+back+'">Open dashboard</a>'
+        const preview=actions.querySelector('button')
+        preview.disabled=!prompt
+        box.querySelector('.ko-sub').textContent='Preview matching stations or open the dashboard to run your question live.'
+        function storeDraft(event) {
+          if (!customTour.save(prompt)) {
+            event.preventDefault()
+            box.querySelector('.ko-sub').textContent='Enable tab storage to transfer your prompt.'
+            return false
+          }
+          return true
+        }
+        preview.onclick=event=>{if(storeDraft(event)) location.reload()}
+        actions.querySelector('a').onclick=storeDraft
+      }
+      if(!tour.question) field.oninput()
+    } else if (isCustom) {
+      const question=document.createElement('details')
+      const label=document.createElement('summary')
+      label.textContent=tour.question
+      question.ontoggle=()=>{label.textContent=question.open ? 'Your prompt' : tour.question}
+      question.append(label,tour.question)
+      heading.before(question)
+    }
     schedule()
   }
   box.onclick=event=>{

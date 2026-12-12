@@ -52,7 +52,14 @@ function line(...ids) {
 units.dry = { ...units.gly, id:'dry', name:'Drying column C-425', height:5, radius:0.9 }
 units.palm = { ...units.recv, id:'palm', name:'Palm fatty alcohol receipt', note:'Illustrative receipt point' }
 units.compressor = { ...units.eorx, id:'compressor', name:'Recycle gas compressor K-210', note:'Illustrative equipment position' }
-if (tourKey === 'vacuum') {
+if (isCustom) {
+  const stops = new Set(tour.steps.map(([id]) => id))
+  // Keep the camera route separate from this illustrative factory layout.
+  const layout = ['recv','palm','compressor','eorx','dry','gly','eta','etx','lab','load']
+  const defaults = tour.plant === 'Westhaven' ? ['dry','gly','lab','load'] : ['recv','eorx','gly','lab','load']
+  const ids = layout.filter(id => stops.has(id) || defaults.includes(id))
+  plantSpec.stations = line(...ids)
+} else if (tourKey === 'vacuum') {
   units.gly.name = 'Westhaven glycol lots'
   units.gly.note = 'Illustrative glycol storage'
   plantSpec.stations = line('dry','gly','lab','load')

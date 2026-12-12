@@ -12,7 +12,7 @@ const marker='<!-- Knock-on tours -->'
 const old=page.lastIndexOf('<script>\n// Teesmouth derivatives plant')
 const index=page.includes(marker)?page.lastIndexOf(marker):old
 if(index<0) throw new Error('Could not locate the plant specification in the engine bundle')
-const scripts=['scenarios.js','spec.js','overlay.js'].map(name=>'<script>\n'+fs.readFileSync(name,'utf8')+'\n</script>')
+const scripts=['../web/custom-tour.js','scenarios.js','spec.js','overlay.js'].map(name=>'<script>\n'+fs.readFileSync(name,'utf8')+'\n</script>')
 const result=page.slice(0,index)
   .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Follow five recorded incidents through illustrative 3D layouts of Teesmouth and Westhaven.">')
   .replace(/<title>.*?<\/title>/,'<title>Knock-on · Plant tours</title>')+
