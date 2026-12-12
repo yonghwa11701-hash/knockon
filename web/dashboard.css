@@ -241,3 +241,47 @@ body:has(dialog[open]) {overflow:hidden}
   .tour .row {padding:12px 18px}
   .photo {min-height:130px}
 }
+
+#investigationGraph {overflow:hidden;min-width:0;scroll-margin-top:12px}
+.graphScroll,.stationPlot {padding:0 18px 8px;overflow:auto;background:radial-gradient(#dfe4eb .65px,transparent .9px) 0 5px/14px 14px}
+.graphScroll {max-height:850px}
+.graphDiagram {min-width:590px;position:relative}
+.graphDiagram svg {width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.graphDiagram path {fill:none;stroke:#adbbcf;stroke-width:1.6;opacity:.7;vector-effect:non-scaling-stroke}
+.graphDiagram path.active {stroke:var(--accent);opacity:1;stroke-width:2.5}
+.graphNode,.graphHeading {position:absolute;font-size:13px}
+.graphHeading {color:var(--soft);text-align:center;top:7px;font-weight:550}
+.graphNode,.stationList span,.stationPlot>b {border:1px solid var(--line);background:white;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.3}
+.graphNode {display:flex;align-items:center;justify-content:space-between;gap:4px;transform:translateY(-50%)}
+.graphNode span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+button.graphNode {justify-content:center;font-weight:550}
+.graphNode.active,.stationList span {color:var(--rust);border-color:#faad8e;background:var(--peach)}
+button.graphNode.active,.stationPlot>b {color:white;background:var(--ink);border-color:var(--ink)}
+button.graphNode:hover {border-color:var(--accent)}
+.graphHint {display:block;padding:12px 20px}
+.graphDetail {border-top:1px solid var(--line);padding:14px 20px;font-size:14px}
+.graphDetail p {margin-top:6px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.graphDetail .textBtn {flex:none}
+.stationPlot {display:flex;justify-content:center;align-items:center;min-height:160px;padding:18px 12px}
+.stationList {margin-left:64px;display:grid;gap:10px;position:relative}
+.stationList span,.stationPlot>b {position:relative}
+.stationList:before,.stationList span:before,.stationPlot>b:after {content:"";position:absolute;top:50%;width:33px;height:2px;background:#ed8259}
+.stationPlot>b:after {left:100%}
+.stationList span:before {right:100%}
+.stationList:before {left:-32px;top:16px;bottom:16px;width:2px;height:auto}
+@media(min-width:1001px) {
+  .workspace:has(#report:not([hidden])) .tour {flex:none}
+}
+@media(max-width:1000px) {
+  #investigationGraph {order:2}
+}
+@media(max-width:650px) {
+  #investigationGraph .mapHead {padding:12px 14px}
+  #investigationGraph .mapHead small {font-size:12px}
+  .graphScroll {padding:0 7px}
+  .graphDiagram {min-width:285px}
+  .graphNode {font-size:11px;padding:4px;gap:2px;line-height:1.14}
+  .graphNode span {display:-webkit-box;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+  .graphHeading {font-size:11px;line-height:1.15}
+  .graphDetail,.graphHint {padding:12px 14px}
+}

@@ -193,6 +193,18 @@ function renderRun(run,key,recorded) {
   const checks=recorded ? audit?.findings : null;
   const cards=ordered.map(f=>findingEl(f,checks?.[f.sid]));
   $("findings").replaceChildren(...cards);
+  if(key==="ethylene" && recorded && data) {
+    $("investigationGraph").hidden=true;
+  } else {
+    showEvidenceGraph(ordered,cards,card=>{
+      $("filter").value="all";
+      filterFindings();
+      selectPanel("results");
+      card.querySelector("details").open=true;
+      card.querySelector("summary").focus({preventScroll:true});
+      card.scrollIntoView({block:"start",behavior:preferredMotion()?"smooth":"instant"});
+    });
+  }
   if(recorded) {
     const note=$("reviewNote");
     note.textContent="Reviewer verdicts come from the original recording.";
@@ -246,6 +258,7 @@ function updateTour(key, run=null) {
 function showLive(run,key) {
   if(!key) updateTour(null,run);
   if (customTour.needsDetails(run)) {
+    $("investigationGraph").hidden=true;
     const box=$("report");
     box.replaceChildren(mk("h2",null,"Confirm the incident"),mk("p",null,run.answer));
     for(const reason of run.not_confirmed||[]) box.append(mk("p","caution",reason));
@@ -280,6 +293,7 @@ function resetDraft(restored=null) {
     $("findings").replaceChildren();
     $("trail").hidden=true;
     if(restored) return showLive(restored,null);
+    previewGraph(promptText());
     $("report").replaceChildren(mk("h2",null,"What should we investigate?"),
       mk("p",null,"Describe the incident, then choose Run live. Include a location, an approximate date and what you need to know."),
       mk("p","question","For example, which customers received off-spec material from Westhaven in August 2026?"),
@@ -297,7 +311,8 @@ async function startRun(replay) {
       if (key==="ethylene" && data) { $("report").hidden=true; $("stage").hidden=$("viewSites").hidden=false; }
       renderRun(examples[key],key,true);
       const cards=[...$("findings").children];
-      jumpToFindings();
+      const graph=$("investigationGraph");
+      (graph.hidden ? $("stage") : graph).scrollIntoView({block:"nearest"});
       for(let i=0;i<cards.length;i++) {
         if(preferredMotion()) {
           cards[i].animate([{opacity:.05,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:250,delay:i*160,fill:"backwards"});
@@ -309,14 +324,17 @@ async function startRun(replay) {
       $("stage").hidden=$("viewSites").hidden=true;
       $("report").hidden=false;
       if(!key) updateTour(null);
+      if(key) $("investigationGraph").hidden=true;
+      else previewGraph(prompt);
       $("report").replaceChildren(mk("h2",null,"Tracing the incident…"),mk("p",null,prompt));
       setStatus("Reading the graph. This can take several minutes.");
       const run=await getJSON("/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
       if(!customTour.matches(run,prompt)) throw new Error("invalid");
       showLive(run,key);
-      $("report").scrollIntoView({block:"nearest"});
+      ($("investigationGraph").hidden ? $("report") : $("investigationGraph")).scrollIntoView({block:"nearest"});
     }
   } catch(err) {
+    if(!key) previewGraph(prompt);
     const messages={"429":"Model usage limit reached.","409":"Another trace is running. Try again shortly.",invalid:"The server returned no matching result."};
     $("report").hidden=false;
     $("report").replaceChildren(mk("h2",null,"No live result"),mk("p",null,"Your question is still in the editor. Try again or choose a recorded example."));

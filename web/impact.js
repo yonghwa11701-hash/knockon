@@ -184,3 +184,125 @@ function setupMap(data) {
   get("bNaive").onclick=()=>draw(false);
   draw(true);
 }
+
+// Link findings only to records and citations that occur in this response.
+// The columns describe evidence, not the physical order of plant operations.
+function showEvidenceGraph(rows, cards, openFinding) {
+  const panel=document.getElementById("investigationGraph");
+  panel.replaceChildren();
+  panel.hidden=!rows.length;
+  if(panel.hidden) return;
+  const label=value=>value.replaceAll("_"," ").replace(/^./, c=>c.toUpperCase());
+  const typeNames=new Map(Object.entries({
+    wo:"Work order",wi:"Work item",ssite:"Supplier site",csite:"Customer site",ship:"Shipment",
+    rawlot:"Raw lot",dev:"Deviation",ctl:"Control",nc:"Nonconformance",equip:"Equipment",rem:"Remediation",
+    ereport:"Emissions report",pcond:"Permit condition",sub:"Substance",capa:"Corrective action"
+  }));
+  function groups(getIds) {
+    const types=new Map();
+    rows.forEach((finding,i)=>{
+      for(const id of getIds(finding)) {
+        if(typeof id!=="string" || !id) continue;
+        const prefix=id.split(":")[0];
+        if(!types.has(prefix)) types.set(prefix,{label:typeNames.get(prefix)||label(prefix),ids:new Set(),links:new Set()});
+        const group=types.get(prefix);
+        group.ids.add(id);
+        group.links.add(i);
+      }
+    });
+    return [...types.values()];
+  }
+  const records=groups(f=>[f.record]);
+  const citations=groups(f=>f.cites||[]);
+  const columns=[records,rows.map((f,i)=>({label:label(f.props.kind||"finding"),links:new Set([i])})),citations];
+  const header=mk("div","mapHead");
+  header.append(mk("h2",null,"Evidence graph"),mk("small",null,"Select a finding to trace its links"));
+  const scroll=mk("div","graphScroll");
+  const diagram=mk("div","graphDiagram");
+  const height=Math.max(160,38*Math.max(...columns.map(col=>col.length)));
+  diagram.style.height=height+34+"px";
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 1000 "+(height+34));
+  svg.setAttribute("preserveAspectRatio","none");
+  svg.setAttribute("aria-hidden","true");
+  diagram.append(svg);
+  const detail=mk("div","graphDetail");
+  const wires=[];
+  const y=(i,n)=>34+height*(i+.5)/n;
+  const positions=[[0,24],[34,32],[76,24]];
+  function position(el,col) {
+    el.style.left=positions[col][0]+"%";
+    el.style.width=positions[col][1]+"%";
+  }
+  function select(index) {
+    for(const list of columns) for(const node of list) {
+      const active=node.links.has(index);
+      node.el.classList.toggle("active",active);
+      if(node.el.tagName==="BUTTON") node.el.setAttribute("aria-pressed",active);
+    }
+    for(const [path,i] of wires) path.classList.toggle("active",i===index);
+    const row=rows[index];
+    const more=mk("button","textBtn","Review finding ↓");
+    more.onclick=()=>openFinding(cards[index]);
+    const caption=mk("div","row");
+    caption.append(mk("b",null,label(row.props.kind||"finding")),more);
+    detail.replaceChildren(caption,mk("p",null,row.props.summary));
+  }
+  columns.forEach((list,col)=>{
+    const title=mk("b","graphHeading",["Source records","Findings","Cited records"][col]);
+    position(title,col);
+    diagram.append(title);
+    if(!list.length) {
+      const empty=mk("small","graphNode","None supplied");
+      position(empty,col);
+      empty.style.top=y(0,1)+"px";
+      diagram.append(empty);
+    }
+    list.forEach((node,i)=>{
+      const mid=col===1;
+      const el=node.el=mk(mid?"button":"div","graphNode");
+      position(el,col);
+      el.style.top=y(i,list.length)+"px";
+      el.append(mk("span",null,node.label));
+      if(mid) {
+        el.title=node.label;
+        el.onclick=()=>select(i);
+      } else {
+        el.append(mk("b",null,node.ids.size));
+        el.title=[...node.ids].join(", ");
+        const x=col===0?240:760, offset=col===0?50:-50;
+        for(const j of node.links) {
+          const path=document.createElementNS(svg.namespaceURI,"path");
+          const a=y(i,list.length), b=y(j,rows.length);
+          path.setAttribute("d",`M${x} ${a} C${x+offset} ${a} ${x+offset} ${b} ${x+2*offset} ${b}`);
+          svg.append(path);
+          wires.push([path,j]);
+        }
+      }
+      diagram.append(el);
+    });
+  });
+  scroll.append(diagram);
+  panel.append(header,scroll,mk("small","graphHint","Counts show unique record IDs by type. Links show the references supplied with each finding."),detail);
+  select(0);
+}
+
+function previewGraph(prompt) {
+  const panel=document.getElementById("investigationGraph");
+  panel.replaceChildren();
+  panel.hidden=!prompt;
+  if(!prompt) return;
+  const tour=customTour.build({prompt,run:null});
+  const head=mk("div","mapHead");
+  const link=mk("a","textBtn","Explore in 3D ↗");
+  const tourLink=document.querySelector(".tour").getAttribute("href");
+  if(tourLink && !document.querySelector(".tour").inert) link.href=tourLink;
+  else link.hidden=true;
+  head.append(mk("h2",null,"Station preview"),link);
+  const plot=mk("div","stationPlot");
+  const stations=mk("div","stationList");
+  for(const [, , name] of tour.steps) stations.append(mk("span",null,name));
+  if(!stations.children.length) stations.append(mk("span",null,"Plant overview"));
+  plot.append(mk("b",null,"Your question"),stations);
+  panel.append(head,plot,mk("small","graphHint",tour.description));
+}
