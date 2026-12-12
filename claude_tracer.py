@@ -18,6 +18,10 @@ SANDBOX = HERE / "runs" / "sandbox"; SANDBOX.mkdir(parents=True, exist_ok=True)
 # alone prove every fact in its summary. Broad queries (unfiltered counts, all lots of a status) are rejected.
 EVIDENCE_RULES = """
 
+If the reported incident conflicts with the graph, set needs_clarification=true, ask the user to confirm the
+incident in verdict, explain the mismatch in not_confirmed and return empty findings and affected_lot_codes.
+Omit counts in that case. Otherwise set needs_clarification=false.
+
 EVIDENCE RULES (a sceptical reviewer re-runs every evidence_query on its own and rejects the finding otherwise):
 - One finding = one claim. If a claim has several facts that need different queries, split it into several findings.
 - The evidence_query must be scoped to THIS finding: anchor it on the finding's own record and cites (for example
@@ -47,7 +51,8 @@ system = tracer.SYSTEM.format(agent="knockon_tracer", graph="petrochem_ops").rep
     "(wrap the query in double quotes, use single quotes inside it). Do not run any other command.") \
     .replace("call record_agent_action once", "add one item to findings") + EVIDENCE_RULES + "\n\nSCHEMA\n" + schema
 
-FINDINGS = {"type": "object", "required": ["verdict", "findings", "affected_lot_codes", "not_confirmed"], "properties": {
+FINDINGS = {"type": "object", "required": ["verdict", "findings", "affected_lot_codes", "not_confirmed", "needs_clarification"], "properties": {
+    "needs_clarification": {"type": "boolean"},
     "verdict": {"type": "string"},
     "counts": {"type": "object", "properties": {"lots": {"type": "integer"}, "shipments": {"type": "integer"}, "customer_sites": {"type": "integer"}}},
     "affected_lot_codes": {"type": "array", "items": {"type": "string"}},
@@ -72,11 +77,16 @@ def run(incident: str, model: str = "opus") -> Path:
     if not res and isinstance(out.get("result"), str):
         m = re.search(r"\{.*\}", out["result"], re.S); res = json.loads(m.group(0)) if m else {}
     if (not isinstance(res, dict) or not isinstance(res.get("verdict"), str)
+            or not isinstance(res.get("needs_clarification"), bool)
             or not all(isinstance(res.get(k), list) for k in ("findings", "affected_lot_codes", "not_confirmed"))):
         raise RuntimeError("Incomplete tracer response. No replay was saved.")
+    if res["needs_clarification"]:
+        # A conflicting answer must never feed a replacement incident to review or write-back.
+        res.update(findings=[], affected_lot_codes=[], counts=None)
     findings = format_findings(res, t0)
     p = HERE / "runs" / f"run-{time.strftime('%H%M%S')}-{os.getpid()}.json"
     p.write_text(json.dumps({"incident": incident, "answer": res.get("verdict", ""), "counts": res.get("counts"),
+                             "needs_clarification": res["needs_clarification"],
                              "affected_lot_codes": res.get("affected_lot_codes", []), "not_confirmed": res.get("not_confirmed", []),
                              "findings": findings, "engine": "claude -p (no API key)", "seconds": round(time.time() - t0),
                              "turns": out.get("num_turns"), "cost_usd": out.get("total_cost_usd"),
