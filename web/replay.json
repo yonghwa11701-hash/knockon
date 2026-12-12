@@ -1,0 +1,641 @@
+{
+  "graph": "petrochem_ops",
+  "commits": [
+    {
+      "commit": "c06f0752199fec45",
+      "head": true,
+      "order": 0,
+      "added_nodes": 0,
+      "added_edges": 0,
+      "actions": [
+        {
+          "sid": "act:knockon-1797086303-0",
+          "name": "Halvard Rafnes cracker incident 'Acetylene converter upset, May 2026': 7 contami",
+          "kind": "root_cause_scope",
+          "summary": "Halvard Rafnes cracker incident 'Acetylene converter upset, May 2026': 7 contaminated ethylene raw lots were consumed by 18 EO intermediate lots produced 2026-05-06 to 2026-05-25.",
+          "outcome": "Scope of contaminated intermediate fixed at 18 Teesmouth EO lots",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "ssite:halvard:0"
+          ],
+          "cites": [
+            "ssite:halvard:0",
+            "rawlot:359",
+            "rawlot:360",
+            "rawlot:361",
+            "rawlot:362",
+            "rawlot:363",
+            "rawlot:364",
+            "rawlot:365"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-1",
+          "name": "Through those EO lots, 98 finished lots in 7 grades (meg_ag, meg_fg, mea_99, dea",
+          "kind": "downstream_genealogy",
+          "summary": "Through those EO lots, 98 finished lots in 7 grades (meg_ag, meg_fg, mea_99, dea_99, tea_99, ae3, ae7), produced 2026-05-06 to 2026-05-26, consumed contaminated ethylene.",
+          "outcome": "98 finished lots in scope for quality review",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "ssite:halvard:0"
+          ],
+          "cites": [
+            "rawlot:365",
+            "rawlot:359",
+            "ssite:halvard:0"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-10",
+          "name": "Halvard Olefins (supplier:halvard, NO) is still approved with risk_tier 'standar",
+          "kind": "supplier_qualification",
+          "summary": "Halvard Olefins (supplier:halvard, NO) is still approved with risk_tier 'standard', but its ISO 9001 certificate expired on 2026-01-14 (ISO 14001 is valid to 2027-04-02).",
+          "outcome": "Re-assess the supplier and consider blocking it or raising its risk tier after the upset",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.85,
+          "severity": "medium",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "supplier:halvard"
+          ],
+          "cites": [
+            "supplier:halvard",
+            "ssite:halvard:0"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-11",
+          "name": "57 shipments of affected TEA-99 lots (a CWC Schedule 3 product) to 17 countries ",
+          "kind": "export_control",
+          "summary": "57 shipments of affected TEA-99 lots (a CWC Schedule 3 product) to 17 countries each have a CWC export declaration with the end-user certificate 'received'.",
+          "outcome": "No export-control gap found for the affected TEA shipments; keep these declarations in the recall file",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.8,
+          "severity": "low",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "reg:cwc"
+          ],
+          "cites": [
+            "reg:cwc",
+            "lot:TEA99-TM-2605-0141",
+            "lot:TEA99-TM-2605-0146"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-2",
+          "name": "Raw lots rawlot:360, rawlot:362 and rawlot:364 failed the incoming acetylene tes",
+          "kind": "control_failure",
+          "summary": "Raw lots rawlot:360, rawlot:362 and rawlot:364 failed the incoming acetylene test (6.632, 5.097, 6.057), yet their p2p_receive and p2p_pay work items were closed as done.",
+          "outcome": "The incoming QC control (ctl:incoming_qc) did not block failed material; the receipt and payment of off-spec feed need review",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "rawlot:360"
+          ],
+          "cites": [
+            "wi:12",
+            "wi:11",
+            "wi:8",
+            "wi:7",
+            "wi:4",
+            "wi:3",
+            "rawlot:364",
+            "rawlot:362",
+            "rawlot:360"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-3",
+          "name": "81 affected finished lots were shipped in 226 shipments to 157 customer sites of",
+          "kind": "customer_exposure",
+          "summary": "81 affected finished lots were shipped in 226 shipments to 157 customer sites of 122 customers in 20 countries (GB, DK, ES, DE, NL, SE, PL, PT, IT, IE, TR, BE, FR, EG, CH, NO, AE, AT, CZ, MA).",
+          "outcome": "Customer notification and recall assessment needed",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "ssite:halvard:0"
+          ],
+          "cites": [
+            "rawlot:365",
+            "rawlot:359",
+            "ssite:halvard:0"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-4",
+          "name": "8 lots released under concession that were made from contaminated feed went out ",
+          "kind": "concession_shipped",
+          "summary": "8 lots released under concession that were made from contaminated feed went out in 17 shipments to 15 customers.",
+          "outcome": "Check that each concession was signed off and accepted by the customer",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "nc:2605-feed"
+          ],
+          "cites": [
+            "lot:MEGFG-TM-2605-0282",
+            "lot:MEA99-TM-2605-0289",
+            "lot:MEGFG-TM-2605-0283",
+            "lot:MEA99-TM-2605-0283",
+            "lot:MEGFG-TM-2605-0285",
+            "lot:MEGFG-TM-2605-0286",
+            "lot:MEA99-TM-2605-0286",
+            "lot:MEA99-TM-2605-0287"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-5",
+          "name": "13 downgraded lots made from contaminated feed were shipped anyway, in 43 shipme",
+          "kind": "downgraded_shipped",
+          "summary": "13 downgraded lots made from contaminated feed were shipped anyway, in 43 shipments to 34 customers.",
+          "outcome": "Check that each downgraded lot went to an order that allows a downgraded grade",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.85,
+          "severity": "medium",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "nc:2605-feed"
+          ],
+          "cites": [
+            "lot:MEA99-TM-2605-0290",
+            "lot:MEGFG-TM-2605-0290",
+            "lot:MEGFG-TM-2605-0289",
+            "lot:MEA99-TM-2605-0281",
+            "lot:MEGFG-TM-2605-0281",
+            "lot:MEA99-TM-2605-0282",
+            "lot:MEGFG-TM-2605-0284",
+            "lot:MEA99-TM-2605-0284",
+            "lot:MEGFG-TM-2605-0288",
+            "lot:AE7-TM-2605-1005",
+            "lot:MEA99-TM-2605-0288",
+            "lot:MEA99-TM-2605-0285",
+            "lot:MEGFG-TM-2605-0287"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-6",
+          "name": "7 'Yellowish colour in received product' complaints on shipments of affected lot",
+          "kind": "customer_complaints",
+          "summary": "7 'Yellowish colour in received product' complaints on shipments of affected lots (complaint:2, 3, 4, 5, 7, 8, 9) are linked to nc:2605-feed. All are closed, and the NC is closed.",
+          "outcome": "Complaints are handled; other affected customers did not complain but did receive the same lots",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "medium",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "nc:2605-feed"
+          ],
+          "cites": [
+            "complaint:9",
+            "complaint:8",
+            "complaint:7",
+            "complaint:5",
+            "complaint:4",
+            "complaint:3",
+            "complaint:2",
+            "nc:2605-feed"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-7",
+          "name": "nc:2605-feed is closed and capa:2605-feed is 'effective', but major deviations d",
+          "kind": "open_deviation",
+          "summary": "nc:2605-feed is closed and capa:2605-feed is 'effective', but major deviations dev:53 (lot MEA99-TM-2605-0283, released under concession) and dev:39 (lot MEGFG-TM-2605-0289, downgraded) are still open.",
+          "outcome": "Close or re-justify the 2 open deviations; the NC closure is inconsistent with them",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "medium",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "nc:2605-feed"
+          ],
+          "cites": [
+            "lot:MEGFG-TM-2605-0289",
+            "lot:MEA99-TM-2605-0283",
+            "dev:39",
+            "dev:53",
+            "capa:2605-feed",
+            "nc:2605-feed"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-8",
+          "name": "High-severity audit finding F-2025-031 (lots released under concession without t",
+          "kind": "audit_finding",
+          "summary": "High-severity audit finding F-2025-031 (lots released under concession without the quality manager signature in the MES) is open against ctl:lot_release. Its remediation rem:F-2025-031 is overdue (due 2026-03-31).",
+          "outcome": "Overdue remediation applies directly to the 8 concession releases in this incident",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.85,
+          "severity": "high",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "finding:F-2025-031"
+          ],
+          "cites": [
+            "finding:F-2025-031",
+            "ctl:lot_release",
+            "rem:F-2025-031"
+          ],
+          "change": "review pending_review -> approved"
+        },
+        {
+          "sid": "act:knockon-1797086303-9",
+          "name": "Medium audit finding F-2025-032 (effectiveness checks skipped for 40 percent of ",
+          "kind": "audit_finding",
+          "summary": "Medium audit finding F-2025-032 (effectiveness checks skipped for 40 percent of CAPAs closed in H1) is open against ctl:capa_effectiveness. Its remediation rem:F-2025-032 is still in progress past its due date of 2026-01-31.",
+          "outcome": "Re-verify the 'effective' status of capa:2605-feed",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.8,
+          "severity": "medium",
+          "review_status": "approved",
+          "agent": "knockon_tracer",
+          "records": [
+            "finding:F-2025-032"
+          ],
+          "cites": [
+            "rem:F-2025-032",
+            "ctl:capa_effectiveness",
+            "finding:F-2025-032"
+          ],
+          "change": "review pending_review -> approved"
+        }
+      ],
+      "n_actions": 12,
+      "pending_review": 0,
+      "agents": [
+        "knockon_tracer"
+      ],
+      "n_new": 0
+    },
+    {
+      "commit": "6716a35f61c3834f",
+      "head": false,
+      "order": 1,
+      "added_nodes": 12,
+      "added_edges": 105,
+      "actions": [
+        {
+          "sid": "act:knockon-1797086303-0",
+          "name": "Halvard Rafnes cracker incident 'Acetylene converter upset, May 2026': 7 contami",
+          "kind": "root_cause_scope",
+          "summary": "Halvard Rafnes cracker incident 'Acetylene converter upset, May 2026': 7 contaminated ethylene raw lots were consumed by 18 EO intermediate lots produced 2026-05-06 to 2026-05-25.",
+          "outcome": "Scope of contaminated intermediate fixed at 18 Teesmouth EO lots",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "ssite:halvard:0"
+          ],
+          "cites": [
+            "ssite:halvard:0",
+            "rawlot:359",
+            "rawlot:360",
+            "rawlot:361",
+            "rawlot:362",
+            "rawlot:363",
+            "rawlot:364",
+            "rawlot:365"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-1",
+          "name": "Through those EO lots, 98 finished lots in 7 grades (meg_ag, meg_fg, mea_99, dea",
+          "kind": "downstream_genealogy",
+          "summary": "Through those EO lots, 98 finished lots in 7 grades (meg_ag, meg_fg, mea_99, dea_99, tea_99, ae3, ae7), produced 2026-05-06 to 2026-05-26, consumed contaminated ethylene.",
+          "outcome": "98 finished lots in scope for quality review",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.95,
+          "severity": "high",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "ssite:halvard:0"
+          ],
+          "cites": [
+            "rawlot:365",
+            "rawlot:359",
+            "ssite:halvard:0"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-10",
+          "name": "Halvard Olefins (supplier:halvard, NO) is still approved with risk_tier 'standar",
+          "kind": "supplier_qualification",
+          "summary": "Halvard Olefins (supplier:halvard, NO) is still approved with risk_tier 'standard', but its ISO 9001 certificate expired on 2026-01-14 (ISO 14001 is valid to 2027-04-02).",
+          "outcome": "Re-assess the supplier and consider blocking it or raising its risk tier after the upset",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.85,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "supplier:halvard"
+          ],
+          "cites": [
+            "supplier:halvard",
+            "ssite:halvard:0"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-11",
+          "name": "57 shipments of affected TEA-99 lots (a CWC Schedule 3 product) to 17 countries ",
+          "kind": "export_control",
+          "summary": "57 shipments of affected TEA-99 lots (a CWC Schedule 3 product) to 17 countries each have a CWC export declaration with the end-user certificate 'received'.",
+          "outcome": "No export-control gap found for the affected TEA shipments; keep these declarations in the recall file",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.8,
+          "severity": "low",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "reg:cwc"
+          ],
+          "cites": [
+            "reg:cwc",
+            "lot:TEA99-TM-2605-0141",
+            "lot:TEA99-TM-2605-0146"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-2",
+          "name": "Raw lots rawlot:360, rawlot:362 and rawlot:364 failed the incoming acetylene tes",
+          "kind": "control_failure",
+          "summary": "Raw lots rawlot:360, rawlot:362 and rawlot:364 failed the incoming acetylene test (6.632, 5.097, 6.057), yet their p2p_receive and p2p_pay work items were closed as done.",
+          "outcome": "The incoming QC control (ctl:incoming_qc) did not block failed material; the receipt and payment of off-spec feed need review",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "rawlot:360"
+          ],
+          "cites": [
+            "wi:12",
+            "wi:11",
+            "wi:8",
+            "wi:7",
+            "wi:4",
+            "wi:3",
+            "rawlot:364",
+            "rawlot:362",
+            "rawlot:360"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-3",
+          "name": "81 affected finished lots were shipped in 226 shipments to 157 customer sites of",
+          "kind": "customer_exposure",
+          "summary": "81 affected finished lots were shipped in 226 shipments to 157 customer sites of 122 customers in 20 countries (GB, DK, ES, DE, NL, SE, PL, PT, IT, IE, TR, BE, FR, EG, CH, NO, AE, AT, CZ, MA).",
+          "outcome": "Customer notification and recall assessment needed",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "ssite:halvard:0"
+          ],
+          "cites": [
+            "rawlot:365",
+            "rawlot:359",
+            "ssite:halvard:0"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-4",
+          "name": "8 lots released under concession that were made from contaminated feed went out ",
+          "kind": "concession_shipped",
+          "summary": "8 lots released under concession that were made from contaminated feed went out in 17 shipments to 15 customers.",
+          "outcome": "Check that each concession was signed off and accepted by the customer",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "high",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "nc:2605-feed"
+          ],
+          "cites": [
+            "lot:MEGFG-TM-2605-0282",
+            "lot:MEA99-TM-2605-0289",
+            "lot:MEGFG-TM-2605-0283",
+            "lot:MEA99-TM-2605-0283",
+            "lot:MEGFG-TM-2605-0285",
+            "lot:MEGFG-TM-2605-0286",
+            "lot:MEA99-TM-2605-0286",
+            "lot:MEA99-TM-2605-0287"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-5",
+          "name": "13 downgraded lots made from contaminated feed were shipped anyway, in 43 shipme",
+          "kind": "downgraded_shipped",
+          "summary": "13 downgraded lots made from contaminated feed were shipped anyway, in 43 shipments to 34 customers.",
+          "outcome": "Check that each downgraded lot went to an order that allows a downgraded grade",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.85,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "nc:2605-feed"
+          ],
+          "cites": [
+            "lot:MEA99-TM-2605-0290",
+            "lot:MEGFG-TM-2605-0290",
+            "lot:MEGFG-TM-2605-0289",
+            "lot:MEA99-TM-2605-0281",
+            "lot:MEGFG-TM-2605-0281",
+            "lot:MEA99-TM-2605-0282",
+            "lot:MEGFG-TM-2605-0284",
+            "lot:MEA99-TM-2605-0284",
+            "lot:MEGFG-TM-2605-0288",
+            "lot:AE7-TM-2605-1005",
+            "lot:MEA99-TM-2605-0288",
+            "lot:MEA99-TM-2605-0285",
+            "lot:MEGFG-TM-2605-0287"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-6",
+          "name": "7 'Yellowish colour in received product' complaints on shipments of affected lot",
+          "kind": "customer_complaints",
+          "summary": "7 'Yellowish colour in received product' complaints on shipments of affected lots (complaint:2, 3, 4, 5, 7, 8, 9) are linked to nc:2605-feed. All are closed, and the NC is closed.",
+          "outcome": "Complaints are handled; other affected customers did not complain but did receive the same lots",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "nc:2605-feed"
+          ],
+          "cites": [
+            "complaint:9",
+            "complaint:8",
+            "complaint:7",
+            "complaint:5",
+            "complaint:4",
+            "complaint:3",
+            "complaint:2",
+            "nc:2605-feed"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-7",
+          "name": "nc:2605-feed is closed and capa:2605-feed is 'effective', but major deviations d",
+          "kind": "open_deviation",
+          "summary": "nc:2605-feed is closed and capa:2605-feed is 'effective', but major deviations dev:53 (lot MEA99-TM-2605-0283, released under concession) and dev:39 (lot MEGFG-TM-2605-0289, downgraded) are still open.",
+          "outcome": "Close or re-justify the 2 open deviations; the NC closure is inconsistent with them",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.9,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "nc:2605-feed"
+          ],
+          "cites": [
+            "lot:MEGFG-TM-2605-0289",
+            "lot:MEA99-TM-2605-0283",
+            "dev:39",
+            "dev:53",
+            "capa:2605-feed",
+            "nc:2605-feed"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-8",
+          "name": "High-severity audit finding F-2025-031 (lots released under concession without t",
+          "kind": "audit_finding",
+          "summary": "High-severity audit finding F-2025-031 (lots released under concession without the quality manager signature in the MES) is open against ctl:lot_release. Its remediation rem:F-2025-031 is overdue (due 2026-03-31).",
+          "outcome": "Overdue remediation applies directly to the 8 concession releases in this incident",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.85,
+          "severity": "high",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "finding:F-2025-031"
+          ],
+          "cites": [
+            "finding:F-2025-031",
+            "ctl:lot_release",
+            "rem:F-2025-031"
+          ],
+          "change": "new"
+        },
+        {
+          "sid": "act:knockon-1797086303-9",
+          "name": "Medium audit finding F-2025-032 (effectiveness checks skipped for 40 percent of ",
+          "kind": "audit_finding",
+          "summary": "Medium audit finding F-2025-032 (effectiveness checks skipped for 40 percent of CAPAs closed in H1) is open against ctl:capa_effectiveness. Its remediation rem:F-2025-032 is still in progress past its due date of 2026-01-31.",
+          "outcome": "Re-verify the 'effective' status of capa:2605-feed",
+          "at": "2026-12-12T14:41:06",
+          "confidence": 0.8,
+          "severity": "medium",
+          "review_status": "pending_review",
+          "agent": "knockon_tracer",
+          "records": [
+            "finding:F-2025-032"
+          ],
+          "cites": [
+            "rem:F-2025-032",
+            "ctl:capa_effectiveness",
+            "finding:F-2025-032"
+          ],
+          "change": "new"
+        }
+      ],
+      "n_actions": 12,
+      "pending_review": 12,
+      "agents": [
+        "knockon_tracer"
+      ],
+      "n_new": 12
+    },
+    {
+      "commit": "3e6c679883442ff3",
+      "head": false,
+      "order": 2,
+      "added_nodes": 1,
+      "added_edges": 2,
+      "actions": [],
+      "n_actions": 0,
+      "pending_review": 0,
+      "agents": [],
+      "n_new": 0
+    },
+    {
+      "commit": "74b0cccc915191f",
+      "head": false,
+      "order": 3,
+      "added_nodes": 109727,
+      "added_edges": 451416,
+      "actions": [],
+      "n_actions": 0,
+      "pending_review": 0,
+      "agents": [],
+      "n_new": 0
+    },
+    {
+      "commit": "faf87dc082159ec",
+      "head": false,
+      "order": 4,
+      "added_nodes": 0,
+      "added_edges": 0,
+      "actions": [],
+      "n_actions": 0,
+      "pending_review": 0,
+      "agents": [],
+      "n_new": 0
+    }
+  ]
+}

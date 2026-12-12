@@ -50,6 +50,8 @@
   .log li { margin-bottom:4px; }
   .empty { color:var(--soft); font-size:13px; border:1px dashed var(--line); border-radius:8px; padding:12px; }
   .foot { position:absolute; bottom:10px; left:22px; color:var(--soft); font-size:12px; }
+  .trail { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-top:16px; font-size:13px; }
+  .trail ol { margin:8px 0 0; padding-left:18px; } .trail li { margin-bottom:8px; } .trail .meta { color:var(--soft); font-size:12px; } .trail code { font-size:12px; }
 </style>
 </head>
 <body>
@@ -91,6 +93,7 @@
     <div class="sub">The tracer proposes; the reviewer checks each finding against the rule it cites; you decide. Nothing is acted on until you approve.</div>
     <div id="findings"><div class="empty">No run loaded yet. Run the agent or play the recorded run.</div></div>
     <div class="log"><b style="color:var(--ink)">Agent log</b><ul id="log"></ul></div>
+    <div class="trail" id="trail" hidden><b>Decision trail</b> <span class="meta">every decision is a commit in the graph; an auditor can replay any of them</span><ol id="trailList"></ol></div>
   </aside>
 </main>
 <script>
@@ -223,7 +226,17 @@ $("bRun").onclick = async () => {
   catch { return playRecorded("Live runs need the local graph — playing the recorded real run."); }
   renderRun(run, "Live run finished");
 };
-load();
+async function loadTrail() { // web/trail.json, written by writeback.py after each graph commit; hidden if absent
+  try {
+    const t = await getJSON("trail.json"), list = $("trailList"), cs = (t.commits || []).slice().sort((a, b) => (a.at || "").localeCompare(b.at || ""));
+    if (!cs.length) return;
+    list.replaceChildren(...cs.map((c, i) => { const li = mk("li"); const b = mk("b", null, `Commit ${i + 1}: ${c.title}`);
+      li.append(b, mk("div", null, c.detail), mk("div", "meta", `${(c.at || "").replace("T", " ")} · by ${c.by} · graph commit `), );
+      li.lastChild.appendChild(mk("code", null, String(c.commit || "").slice(0, 10))); return li; }));
+    $("trail").hidden = false;
+  } catch {}
+}
+load(); loadTrail();
 </script>
 </body>
 </html>

@@ -1,0 +1,25 @@
+{
+ "graph": "petrochem_ops",
+ "commits": [
+  {
+   "commit": "6716a35f61c3834f",
+   "step": 1,
+   "title": "Agent run: 116 lots flagged",
+   "detail": "12 findings written as pending_review; 116 lots marked flagged_by_agent",
+   "by": "agent knockon_tracer",
+   "at": "2026-12-12T15:12:35",
+   "run": "act:knockon-1797086303-",
+   "source": "recorded-run.json"
+  },
+  {
+   "commit": "c06f0752199fec45",
+   "step": 2,
+   "title": "Hein approved the recall plan",
+   "detail": "12 findings pending_review \u2192 approved; 116 lots \u2192 recall_approved",
+   "by": "Hein",
+   "at": "2026-12-12T15:12:40",
+   "run": "act:knockon-1797086303-",
+   "source": "recorded-run.json"
+  }
+ ]
+}
