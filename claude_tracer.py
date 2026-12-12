@@ -29,6 +29,9 @@ EVIDENCE RULES (a sceptical reviewer re-runs every evidence_query on its own and
   If they don't, fix the query or cut the summary down to what the rows show. Write nothing the rows don't show.
 - A query error or 0 rows proves nothing: fix the query or drop the finding. TuringDB rejects ORDER BY on anything that is
   not a RETURNed column when the query aggregates (collect, count, ...), so leave ORDER BY out of evidence queries.
+- Set "expected" to what the evidence_query returns, in one of two forms: "N rows" (the query returns N rows) or
+  "column=N" (the first row's RETURNed column has value N, e.g. "shipments=226"). The reviewer checks it exactly.
+- Keep cites to ids that appear in the evidence rows.
 - Prefer 6 to 12 findings that each pass this check over many that don't."""
 
 schema = tracer.safe_readme((tracer.ROOT / "datasets" / "petrochem_ops" / "README.md").read_text())
@@ -43,11 +46,11 @@ FINDINGS = {"type": "object", "required": ["verdict", "findings", "not_confirmed
     "counts": {"type": "object", "properties": {"lots": {"type": "integer"}, "shipments": {"type": "integer"}, "customer_sites": {"type": "integer"}}},
     "affected_lot_codes": {"type": "array", "items": {"type": "string"}},
     "findings": {"type": "array", "items": {"type": "object",
-        "required": ["record_sid", "step_code", "kind", "summary", "outcome", "cites", "confidence", "severity", "evidence_query"],
+        "required": ["record_sid", "step_code", "kind", "summary", "outcome", "cites", "confidence", "severity", "evidence_query", "expected"],
         "properties": {"record_sid": {"type": "string"}, "step_code": {"type": "string"}, "kind": {"type": "string"},
                        "summary": {"type": "string"}, "outcome": {"type": "string"}, "cites": {"type": "array", "items": {"type": "string"}},
                        "confidence": {"type": "number"}, "severity": {"type": "string", "enum": ["high", "medium", "low"]},
-                       "evidence_query": {"type": "string"}}}},
+                       "evidence_query": {"type": "string"}, "expected": {"type": "string"}}}},
     "not_confirmed": {"type": "array", "items": {"type": "string"}}}}
 
 def run(incident: str, model: str = "opus") -> Path:
@@ -61,7 +64,7 @@ def run(incident: str, model: str = "opus") -> Path:
     if not res and isinstance(out.get("result"), str):
         m = re.search(r"\{.*\}", out["result"], re.S); res = json.loads(m.group(0)) if m else {}
     findings = [{"sid": f"act:knockon-{int(t0)}-{i}", "step": f["step_code"], "record": f["record_sid"], "cites": f["cites"],
-                 "evidence_query": f.get("evidence_query"),
+                 "evidence_query": f.get("evidence_query"), "expected": f.get("expected"),
                  "props": {"sid": f"act:knockon-{int(t0)}-{i}", "name": f["summary"][:80], "kind": f["kind"], "summary": f["summary"],
                            "outcome": f["outcome"], "confidence": f["confidence"], "severity": f["severity"],
                            "review_status": "pending_review", "at": time.strftime("%Y-%m-%dT%H:%M:%S")}}
