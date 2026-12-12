@@ -221,6 +221,14 @@ function resetDraft() {
   controls();
   setStatus();
   $("incTitle").textContent=titles[key]||"New investigation";
+  const tour=document.querySelector(".tour");
+  tour.href="plant.html"+(key?"?incident="+key:"");
+  const plant=key==="vacuum"?"Westhaven":"Teesmouth";
+  const img=tour.querySelector("img");
+  const preview="plant-"+(key && key!=="ethylene" ? key : "preview")+".jpg";
+  if(img.getAttribute("src")!==preview) img.src=preview;
+  img.alt="Aerial view of the "+plant+" plant model";
+  tour.querySelector("small").textContent=key ? names[key]+" · "+plant : "Choose a recorded incident.";
   $("stage").hidden=$("viewSites").hidden=!map;
   $("report").hidden=!!map;
   $("incSub").replaceChildren();
@@ -249,7 +257,7 @@ async function startRun(replay) {
   controls();
   try {
     if(replay) {
-      if (key==="ethylene" && data) $("report").hidden=true;
+      if (key==="ethylene" && data) { $("report").hidden=true; $("stage").hidden=$("viewSites").hidden=false; }
       renderRun(examples[key],key,true);
       const cards=[...$("findings").children];
       jumpToFindings();
@@ -261,19 +269,31 @@ async function startRun(replay) {
       setStatus("Recorded run · "+names[key]+" · "+cards.length+" findings");
     } else {
       $("jump").hidden=$("review").hidden=true;
+      $("stage").hidden=$("viewSites").hidden=true;
       $("report").hidden=false;
       $("report").replaceChildren(mk("h2",null,"Tracing the incident…"),mk("p",null,prompt));
       setStatus("Reading the graph. This can take several minutes.");
       const run=await getJSON("/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
       if(run.incident!==prompt || !Array.isArray(run.findings) || run.raw_error ||
          (!run.findings.length&&!run.answer)) throw new Error("invalid");
+      if (run.needs_clarification || (!run.findings.length && run.not_confirmed?.length)) {
+        const box=$("report");
+        box.replaceChildren(mk("h2",null,"Confirm the incident"),mk("p",null,run.answer));
+        for(const reason of run.not_confirmed||[]) box.append(mk("p","caution",reason));
+        const edit=mk("button","btn","Edit prompt");
+        edit.onclick=()=>$("incPrompt").focus();
+        box.append(edit);
+        setStatus("Check the incident details before tracing again.");
+        box.scrollIntoView({block:"nearest"});
+        return;
+      }
       renderRun(run,key,false);
       setStatus("Live run finished · "+run.findings.length+" findings");
       $("report").scrollIntoView({block:"nearest"});
     }
   } catch(err) {
     const messages={"429":"Model usage limit reached.","409":"Another trace is running. Try again shortly.",invalid:"The server returned no matching result."};
-    $("report").hidden=key==="ethylene" && !!data;
+    $("report").hidden=false;
     $("report").replaceChildren(mk("h2",null,"No live result"),mk("p",null,"Your question is still in the editor. Try again or choose a recorded example."));
     setStatus((messages[err.message]||"Live run unavailable. Check the local graph and model access.")+(key?" You can still play the saved run.":" Your prompt is still here."),true);
   } finally {
@@ -300,11 +320,18 @@ async function load() {
     const b=mk("button","example",name);
     b.type="button";
     b.dataset.key=key;
-    b.onclick=()=>{ $("incPrompt").value=examples[key].incident; resetDraft(); };
+    b.onclick=()=>{
+      $("incPrompt").value=examples[key].incident;
+      const url=new URL(location.href);
+      url.searchParams.set("incident",key);
+      window.history.replaceState(null,"",url);
+      resetDraft();
+    };
     $("examples").append(b);
   }
   $("incPrompt").disabled=false;
-  $("incPrompt").value=Object.values(examples)[0]?.incident||"";
+  const requested=new URLSearchParams(location.search).get("incident");
+  $("incPrompt").value=(Object.hasOwn(examples,requested)?examples[requested]:Object.values(examples)[0])?.incident||"";
   resetDraft();
   if(!primary || !data || !other) setStatus("Some recorded data could not load. Refresh to try again.",true);
 }

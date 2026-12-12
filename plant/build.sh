@@ -1,12 +1,21 @@
 #!/bin/sh
-# Build plant/index.html: the factory skill page for spec.js, with overlay.js inlined before </body>.
-# Needs the factory skill (github.com/AirsupHQ/factory-skill, MIT) at $FACTORY_SKILL or ~/.claude/skills/factory.
-set -e
+# Keep the bundled engine intact. Set FACTORY_SKILL to rebuild it from source.
+set -eu
 cd "$(dirname "$0")"
-FS="${FACTORY_SKILL:-$HOME/.claude/skills/factory}"
-node "$FS/scripts/build.mjs" spec.js index.html
-node -e '
-const fs=require("fs");let h=fs.readFileSync("index.html","utf8");
-const o=fs.readFileSync("overlay.js","utf8");
-const i=h.lastIndexOf("</body>");h=h.slice(0,i)+"<script>\n"+o+"\n</script>\n"+h.slice(i);
-fs.writeFileSync("index.html",h);console.log("overlay inlined,",Math.round(h.length/1024),"KB")'
+if [ -n "${FACTORY_SKILL:-}" ]; then
+  node "$FACTORY_SKILL/scripts/build.mjs" spec.js index.html
+fi
+node <<'JS'
+const fs = require('node:fs')
+const page=fs.readFileSync('index.html','utf8')
+const marker='<!-- Knock-on tours -->'
+const old=page.lastIndexOf('<script>\n// Teesmouth derivatives plant')
+const index=page.includes(marker)?page.lastIndexOf(marker):old
+if(index<0) throw new Error('Could not locate the plant specification in the engine bundle')
+const scripts=['scenarios.js','spec.js','overlay.js'].map(name=>'<script>\n'+fs.readFileSync(name,'utf8')+'\n</script>')
+const result=page.slice(0,index)
+  .replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="Follow five recorded incidents through illustrative 3D layouts of Teesmouth and Westhaven.">')
+  .replace(/<title>.*?<\/title>/,'<title>Knock-on · Plant tours</title>')+
+  marker+'\n'+scripts.join('\n')+'\n</body>\n</html>\n'
+for (const path of ['index.html','../web/plant.html']) fs.writeFileSync(path,result)
+JS

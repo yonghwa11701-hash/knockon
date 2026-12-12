@@ -1,9 +1,9 @@
 // Teesmouth derivatives plant (Norvane Chemicals, TuringDB petrochem_ops graph), as a 3D miniature.
 // Unit and operation names come from the graph (ProcessUnit, UnitOperation for plant:TM).
 // The flow simulation underneath is ILLUSTRATIVE (typical continuous-plant rates): the page hides its numbers.
-// Every incident number on screen comes from the graph via the recorded Knock-on run (see plant/overlay.js).
+// The routes and incident evidence are summarized in scenarios.js.
 // The engine is a tree into one sink, so EO reaches the ethanolamines and ethoxylation units as "EO from header" feeds.
-FactorySkill.define({
+const plantSpec = {
   id: 'teesmouth',
   prompt: 'Norvane Teesmouth derivatives plant: ethylene to EO to glycols, ethanolamines and ethoxylates',
   title: 'Norvane Teesmouth derivatives plant',
@@ -36,4 +36,43 @@ FactorySkill.define({
     ae: { shape: 'bottle', color: '#c77dff' },
     drum: { shape: 'crate', color: '#3d6b8c' },
   },
+}
+
+// Show the units relevant to each scenario. Positions and flows are illustrative.
+const units = Object.fromEntries(plantSpec.stations.map(unit => [unit.id,unit]))
+function line(...ids) {
+  return ids.map((id,index) => {
+    const station = { ...units[id] }
+    delete station.input
+    delete station.after
+    if (!index) station.input = station.stage
+    return station
+  })
+}
+units.dry = { ...units.gly, id:'dry', name:'Drying column C-425', height:5, radius:0.9 }
+units.palm = { ...units.recv, id:'palm', name:'Palm fatty alcohol receipt', note:'Illustrative receipt point' }
+units.compressor = { ...units.eorx, id:'compressor', name:'Recycle gas compressor K-210', note:'Illustrative equipment position' }
+if (tourKey === 'vacuum') {
+  units.gly.name = 'Westhaven glycol lots'
+  units.gly.note = 'Illustrative glycol storage'
+  plantSpec.stations = line('dry','gly','lab','load')
+} else if (tourKey === 'eudr') {
+  plantSpec.stations = line('palm','etx','load')
+} else if (tourKey === 'exports') {
+  plantSpec.stations = line('eta','lab','load')
+} else if (tourKey === 'outage') {
+  plantSpec.stations = line('compressor','eorx','eoabs','eostrip','load')
+}
+plantSpec.id = tourKey
+plantSpec.title = document.title = tour.plant + ' · ' + tour.title + ' | Knock-on'
+plantSpec.kicker = tour.date
+plantSpec.prompt = tour.question
+// Start synchronously once the DOM is ready so the tour can handle WebGL failures.
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    FactorySkill.define(plantSpec)
+  } catch (error) {
+    if (!/WebGL context/i.test(error.message)) throw error
+    document.getElementById('fs-canvas')?.remove()
+  }
 })
