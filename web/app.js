@@ -177,7 +177,11 @@ function findingEl(finding,check) {
           decisions.set(id,decision);
           actions.replaceChildren(mk("small",null,approve?"Approved · saved locally":"Rejected · saved locally"));
           filterFindings();
-        } catch {
+        } catch(err) {
+          if(err.message==="405" && card.isConnected) {  // hosted static demo: no decision server
+            actions.replaceChildren(mk("small",null,(approve?"Approved":"Rejected")+" · demo only, not saved (the hosted page has no decision server)"));
+            return;
+          }
           showButtons();
           actions.append(mk("small","error","Decision not saved. The local decision server is required."));
         }
@@ -371,7 +375,7 @@ async function startRun(replay) {
     }
   } catch(err) {
     draftGraphs(prompt,"No live evidence was returned. Try the question again or choose a saved run.");
-    const messages={"429":"Model usage limit reached.","409":"Another trace is running. Try again shortly.",invalid:"The server returned no matching result."};
+    const messages={"405":"This hosted demo plays saved runs only. Live runs need the local server, TuringDB and model access.","429":"Model usage limit reached.","409":"Another trace is running. Try again shortly.",invalid:"The server returned no matching result."};
     $("report").hidden=false;
     $("report").replaceChildren(mk("h2",null,"No live result"),mk("p",null,"Your question is still in the editor. Try again or choose a recorded example."));
     setStatus((messages[err.message]||"Live run unavailable. Check the local graph and model access.")+(key?" You can still play the saved run.":" Your prompt is still here."),true);
