@@ -42,7 +42,7 @@ async function getJSON(url,opts) {
 const names={ethylene:"Ethylene",vacuum:"Vacuum loss",eudr:"EU sourcing",exports:"Export checks",outage:"Outage costs"};
 const titles={ethylene:"Ethylene contamination",vacuum:"Drying column vacuum loss",eudr:"EU sourcing exposure",exports:"Schedule 3 export checks",outage:"Deferred maintenance and outages"};
 const examples={};
-let data, audit, impacts, archive=[], busy=false;
+let data, audit, strictReviews, impacts, archive=[], busy=false;
 let graphMode="impact", ethyleneMap=false, siteMap=false;
 function switchGraph(mode) {
   graphMode=mode;
@@ -133,10 +133,9 @@ function findingEl(finding,check) {
   const card=mk("article","finding");
   const id=finding.sid||p.sid;
   card.dataset.id=id;
-  // Strict re-run (evidence/run-154115-ethylene-strict-review.json) rejected this finding because its query did not return the CWC columns.
-  // Re-reviewed with those two columns added (evidence/rereview-export-cwc-1755.json): supported.
-  const strictReject=check && p.kind==="export_control" ? "The row supports decls=57, end-user certificate 'received' and the cited export ids for tea_99, but nothing returned shows these are CWC declarations or that TEA 99 is CWC Schedule 3, so the summary claims more than the rows show." : null;
-  const strictFixed=strictReject ? "The single row shows tea_99 (Triethanolamine, CWC Schedule 3) under reg:cwc with certificate 'received' and decls=57, matching the expected count, and all six cites (export:9211, 9205, 9169, 9072, 8992, 9327) are in the returned list with no missing ids; caveats are that the query only matches shipments that have a declaration, so it does not show that every affected shipment is covered, and it does not return lot ids to confirm lot:TEA99-TM-2605-0141." : null;
+  // Strict re-run verdicts and re-reviews come from web/strict-reviews.json (export_strict_reviews.py), never typed here.
+  const strict=check ? strictReviews?.[p.kind] : null;
+  const strictReject=strict?.rejected||null, strictFixed=strict?.rereview_supported ? strict.rereview : null;
   const tags=mk("div","tags");
   const severity=["high","medium","low"].includes(p.severity)?p.severity:"unrated";
   card.classList.add(severity);
@@ -144,7 +143,8 @@ function findingEl(finding,check) {
   tags.append(mk("span","severity "+severity,severity[0].toUpperCase()+severity.slice(1)+" severity"),
     mk("span",!review?"":review.supported?"supported":"unsupported",
       !review?"Review pending":review.supported?(strictReject?"Supported in recording":"Reviewer supported"):"Not supported"));
-  if(strictReject) { card.dataset.strict="fixed"; tags.append(mk("span","supported","Strict re-review: supported after query fix")); }
+  if(strictFixed) { card.dataset.strict="fixed"; tags.append(mk("span","supported","Strict re-review: supported after query fix")); }
+  else if(strictReject) { card.classList.add("unsupported"); tags.append(mk("span","unsupported","Not supported on strict re-run")); }
 
   if(check) {
     const gap=check.unreturned_cites.length || check.missing_cites.length || check.expected_ok===false;
@@ -164,8 +164,8 @@ function findingEl(finding,check) {
   }
   if (review?.reason) details.append(mk("p",null,"Reviewer · "+review.reason));
   if (strictReject) {
-    details.append(mk("p","error","Same CWC claim in the 15:41 strict run, rejected · "+strictReject));
-    details.append(mk("p",null,"Re-reviewed 17:54 by the same reviewer after the team added the CWC schedule and regulation to that query (agent unchanged; the 17-country split was not part of this check) · "+strictFixed));
+    details.append(mk("p","error","Same claim in the 15:41 strict run, rejected · "+strictReject));
+    if(strictFixed) details.append(mk("p",null,"Re-reviewed by the same reviewer after the team amended that query ("+strict.rereview_source+"; the agent was not re-run) · "+strictFixed));
   }
   details.append(mk("p",null,"Record · "+finding.record+"  /  Step · "+finding.step));
   if(finding.cites?.length) details.append(mk("p",null,"Cited IDs · "+finding.cites.join(", ")));
@@ -264,7 +264,7 @@ function renderRun(run,key,recorded) {
     if(ordered.every(f=>checks?.[f.sid])) {
       const count=cards.filter(c=>c.classList.contains("gap")).length;
       note.append(" The stricter check verified the citations on "+(cards.length-count)+" of "+cards.length+" findings. ");
-      if(cards.some(c=>c.dataset.strict==="fixed")) note.append("The export-control finding failed the strict re-run because its query left out the CWC columns; with them added by the team it is supported. ");
+      if(cards.some(c=>c.dataset.strict==="fixed")) note.append("One finding failed the strict re-run because its query left out columns its summary relied on; with them added by the team it is supported. ");
       if(count) {
         const show=mk("button","textBtn","Show evidence gaps ("+count+")");
         show.onclick=()=>{ $("filter").value="gap"; filterFindings(); };
@@ -401,9 +401,10 @@ $("promptForm").onsubmit=e=>{e.preventDefault();startRun(false);};
 $("bReplay").onclick=()=>startRun(true);
 async function load() {
   const read=path=>getJSON(path).catch(()=>null);
-  const [graph,primary,other,trail,checks,paths]=await Promise.all(
-    ["data.json","recorded-run.json","examples.json","trail.json","citation-checks.json","impacts.json"].map(read));
+  const [graph,primary,other,trail,checks,paths,strictFile]=await Promise.all(
+    ["data.json","recorded-run.json","examples.json","trail.json","citation-checks.json","impacts.json","strict-reviews.json"].map(read));
   audit=checks;
+  strictReviews=strictFile;
   data=graph?.incidents?.[0];
   impacts=paths;
   if(primary && (!data || primary.incident===data.prompt)) examples.ethylene=primary;
