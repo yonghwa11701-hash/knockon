@@ -20,7 +20,7 @@ class H(SimpleHTTPRequestHandler):
         self.send_response(code); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
     def do_GET(self):
         if self.path.startswith("/runs/latest.json"):
-            f = latest()
+            f = latest() or (WEB / "recorded-run.json" if (WEB / "recorded-run.json").exists() else None)
             return self._json(json.loads(f.read_text()) | {"saved": f.name}) if f else self._json({"error": "no run"}, 404)
         return super().do_GET()
     def do_POST(self):
