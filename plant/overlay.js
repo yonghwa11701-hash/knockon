@@ -2,6 +2,7 @@
 ;(function () {
   const dashboard = /plant\.html$/.test(location.pathname) ? './' : '../web/'
   const back = dashboard + '?incident=' + tourKey
+  if (compactPlant) document.body.classList.add('ko-mobile')
   const style = document.createElement('style')
   style.textContent = `
     .fs-panel,.fs-prompt,.fs-frame,.fs-insp,.fs-inspector,.fs-speed {display:none!important}
@@ -37,6 +38,33 @@
     #route {right:22px;top:98px;max-width:38vw;padding:12px;border-radius:12px;background:#fff}
     #route b {display:block;padding:5px;font-size:13px}
     #route .current {color:#b73909;background:#fff1e7}
+    #ko-model {position:fixed;left:0;overflow:hidden}
+    #ko-model canvas {display:block;width:100%;height:100%;touch-action:none}
+    #ko-model div,#ko-model button {position:absolute;bottom:6px;font:600 12px/1.25 system-ui;color:#354657;background:#ffffffeb;border:1px solid #ddd;border-radius:10px;padding:8px 10px}
+    #ko-model div {left:10px;max-width:calc(100% - 116px);pointer-events:none}
+    #ko-model button {right:10px;min-height:40px;cursor:pointer}
+    .ko-mobile {background:#eeeae1}
+    .ko-mobile .ko-card,.ko-mobile .ko-nav {backdrop-filter:none;background:white}
+    .ko-mobile .ko-nav {left:10px;right:10px;top:max(8px,env(safe-area-inset-top));gap:6px;padding:8px 10px}
+    .ko-mobile .ko-nav select {margin-left:auto;max-width:62%;font-size:16px;min-height:42px;padding:7px}
+    .ko-mobile .ko-nav a {font-size:14px;white-space:nowrap}
+    .ko-mobile .ko-nav label,.ko-mobile .ko-nav span,.ko-mobile .ko-note {display:none}
+    .ko-mobile .ko {bottom:max(8px,env(safe-area-inset-bottom));left:10px;width:calc(100vw - 20px)}
+    .ko-mobile .ko-card {padding:14px;max-height:46vh;max-height:46dvh;overscroll-behavior:contain}
+    .ko-mobile .ko-card:has(textarea) {max-height:51vh;max-height:51dvh}
+    .ko-mobile .ko .ko-btns {gap:5px;position:sticky;bottom:-14px;background:#fff;padding:8px 0 12px;margin:4px 0 -12px}
+    .ko-mobile .ko button,.ko-mobile .ko a {min-height:44px;display:inline-flex;align-items:center;padding:9px}
+    .ko-mobile .ko h1 {font-size:18px}
+    .ko-mobile .ko-n {font-size:31px}
+    .ko-mobile .ko textarea {font-size:16px}
+    .ko-mobile #route {left:10px;right:10px;top:80px;max-width:none;max-height:32vh;overflow:auto}
+    @media(orientation:landscape) and (min-width:560px) {
+      .ko-mobile .ko {left:auto;right:max(8px,env(safe-area-inset-right));width:min(40vw,370px)}
+      .ko-mobile .ko .ko-card,.ko-mobile .ko .ko-card:has(textarea) {max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px)}
+      .ko-mobile #route {right:43%;max-height:calc(100vh - 94px)}
+      .ko-mobile .ko-nav {left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}
+      #ko-model div {left:max(10px,env(safe-area-inset-left))}
+    }
     @media(max-width:760px) {
       .ko-nav {left:10px;right:10px;top:10px;gap:7px;padding:10px}
       .ko-nav a {font-size:14px}
@@ -56,7 +84,7 @@
   nav.className = 'ko-nav'
   nav.innerHTML = `<a href="${back}">← Knock-on</a><span>${tour.plant} · ${tour.date}</span><label for="ko-select">Choose an incident</label><select id="ko-select" aria-label="Choose an incident"></select>`
   const select = nav.querySelector('select')
-  for (const [key, item] of Object.entries(tours)) select.add(new Option(item.title,key,false,key===tourKey))
+  for (const [key, item] of Object.entries(tours)) select.add(new Option(compactPlant && key==='ethylene'?'Ethylene':item.title,key,false,key===tourKey))
   select.add(new Option('Custom prompt', 'custom', false, isCustom))
   select.onchange = () => {
     const url = new URL(location.href)
@@ -83,7 +111,7 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   let auto = !isCustom && !reduced && tourParams.get('auto') !== '0'
-  let app, timer, step = -1
+  let app, mobile, timer, step = -1
   const hot = new Set()
   const steps = tour.steps
   function fallback() {
@@ -99,6 +127,7 @@
     focusStation(step)
   }
   function focusStation(i) {
+    if (mobile) return mobile.show(i)
     hot.clear()
     const current = steps[i]
     if (!app) {
@@ -186,6 +215,7 @@
       question.append(label,tour.question)
       heading.before(question)
     }
+    if (mobile && typeof ResizeObserver === 'undefined') mobile.size()
     schedule()
   }
   box.onclick=event=>{
@@ -203,6 +233,17 @@
   }
   document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(timer):schedule())
   document.addEventListener('DOMContentLoaded',()=>{
+    if (compactPlant) {
+      try {
+        mobile=mountCompactPlant(nav,box,go)
+      } catch (error) {
+        document.getElementById('ko-model')?.remove()
+        console.warn('Mobile plant unavailable',error)
+      }
+      if (!mobile) return fallback()
+      mobile.show(step)
+      return
+    }
     app=window.factory
     if (!app?.world || !app?.camTo) return fallback()
     document.getElementById('fs-canvas').addEventListener('webglcontextlost',fallback)

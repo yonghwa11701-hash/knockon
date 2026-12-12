@@ -7,16 +7,17 @@ const vm = require('node:vm')
 const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8')
 const custom = read('../web/custom-tour.js')
 const scenarios = read('scenarios.js')
+const mobile = read('mobile.js')
 const spec = read('spec.js')
 const recordings = { ethylene: JSON.parse(read('../web/recorded-run.json')), ...JSON.parse(read('../web/examples.json')) }
 
 function select(key, state) {
   const context = {
     sessionStorage: { getItem: () => JSON.stringify(state) },
-    URLSearchParams, location: { search: '?incident=' + key },
+    matchMedia: () => ({matches:false}), URLSearchParams, location: { search: '?incident=' + key },
     document: { addEventListener() {} }
   }
-  return vm.runInNewContext(custom + '\n' + scenarios + '\n' + spec + '\n;({ tours, tourKey, tour, plantSpec })', context)
+  return vm.runInNewContext(custom + '\n' + scenarios + '\n' + mobile + '\n' + spec + '\n;({ tours, tourKey, tour, plantSpec })', context)
 }
 
 test('the tour selector matches the saved investigations', () => {
@@ -39,7 +40,7 @@ for (const key of Object.keys(recordings)) {
 test('both published tours include the latest source', () => {
   const bundle = read('index.html')
   assert.ok(read('../web/plant.html') === bundle)
-  for (const source of [custom, scenarios, spec, read('overlay.js')]) {
+  for (const source of [custom, scenarios, mobile, spec, read('overlay.js')]) {
     assert.ok(bundle.includes(source), 'Run sh plant/build.sh to refresh the tour')
   }
 })
@@ -74,4 +75,29 @@ test('clarification and empty answers never generate a route from the question',
     assert.equal(tour.steps.length, 0)
     assert.equal(tour.description, run.answer)
   }
+})
+
+function bootTour(touchLayout, query = '') {
+  const listeners = []
+  let starts = 0
+  const context = {
+    URLSearchParams, location: { search:query },
+    matchMedia: () => ({matches:touchLayout}),
+    document: {addEventListener(name, run) { if(name==='DOMContentLoaded') listeners.push(run) }},
+    FactorySkill: {define() { starts++ }}
+  }
+  const compact = vm.runInNewContext([custom, scenarios, mobile, spec, 'compactPlant'].join('\n'), context)
+  for(const init of listeners) init()
+  return {compact, starts}
+}
+
+test('phone layouts skip the desktop WebGL engine before it allocates any graphics resources', () => {
+  assert.deepEqual(bootTour(true), {compact:true, starts:0})
+  assert.deepEqual(bootTour(false), {compact:false, starts:1})
+})
+
+test('view overrides and desktop recording mode keep their intended renderer', () => {
+  assert.deepEqual(bootTour(false, '?view=mobile'), {compact:true, starts:0})
+  assert.deepEqual(bootTour(true, '?view=desktop'), {compact:false, starts:1})
+  assert.deepEqual(bootTour(true, '?film=1'), {compact:false, starts:1})
 })

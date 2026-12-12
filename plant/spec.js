@@ -74,8 +74,10 @@ plantSpec.id = tourKey
 plantSpec.title = document.title = tour.plant + ' · ' + tour.title + ' | Knock-on'
 plantSpec.kicker = tour.date
 plantSpec.prompt = tour.question
+const compactPlant = useCompactPlant()
 // Start synchronously once the DOM is ready so the tour can handle WebGL failures.
 document.addEventListener('DOMContentLoaded', () => {
+  if (compactPlant) return
   try {
     FactorySkill.define(plantSpec)
   } catch (error) {
