@@ -1,6 +1,6 @@
 # Evaluation log: fact-check, repeated runs on Modal, negative control (12 Dec 2026)
 
-Everything here was run on 12 Dec 2026 between 15:30 and 15:55. Raw outputs are in `results/`.
+The initial checks and runs took place on 12 Dec 2026 between 15:30 and 15:55. Two additional runs started at 16:59. Raw outputs are in `results/`.
 
 ## 1. Fact-check of the headline numbers (15:30–15:38, read-only)
 Re-computed against the live `petrochem_ops` graph with `score.py`, or read from `web/recorded-run.json`.
@@ -16,7 +16,7 @@ Re-computed against the live `petrochem_ops` graph with `score.py`, or read from
 | Unit tests | `pytest test_reviewer.py` | ✅ 3 passed |
 | 5-incident table (44/46, 15 runs, 132/144) | run files from 14:47–14:52 | ⚠️ Not on this machine (Rick's runs). Not re-checked here |
 
-Pitch wording fixed as a result: "under 3 minutes" only holds for some runs (156–205 s here; 202–297 s elsewhere). Say "about 3 minutes".
+The ten May tracer runs took 156–208 seconds, so the pitch says "about three minutes".
 
 ## 2. How to evaluate this properly (literature)
 We read these papers (abstracts, plus key sections of 1–3) and took one rule from each:
@@ -30,8 +30,8 @@ We read these papers (abstracts, plus key sections of 1–3) and took one rule f
 | Zhu et al. 2025, ABC checklist, [arXiv 2507.02825](https://arxiv.org/abs/2507.02825) | Test the grader and add a negative control. |
 | Kapoor et al. 2024, AI Agents That Matter, [arXiv 2407.01502](https://arxiv.org/abs/2407.01502) | Report cost next to accuracy. |
 
-## 3. Repeated blind runs on Modal (15:39–15:53)
-`run_modal.py`: one fresh Modal container per run. It starts its own TuringDB, loads `petrochem_ops`, runs the
+## 3. Repeated blind runs on Modal (initial batch and 16:59 follow-up)
+`run_modal.py` starts or reuses a TuringDB process in a Modal container, loads `petrochem_ops`, runs the
 unchanged `claude_tracer.run()` (Opus, via OpenRouter; the key is a Modal Secret, never in git), then scores the run
 with `score.py`.
 
@@ -40,15 +40,15 @@ with `score.py`.
 ### Ethylene incident (README prompt), 10 runs (8 at 15:39–15:53, 2 more at 16:59 on commit 11cb5a2)
 | Result | Value |
 |---|---|
-| Fully correct runs | **10 / 10** (116/116 lots, 0 wrongly flagged in every run); pass^10 = 1.0 |
+| Completed May runs with the exact affected lot set | **10 / 10** (116/116 lots, 0 other lots flagged in each) |
 | Wilson 95% interval, per-run success | **0.72 – 1.00** |
 | Cost per run | $0.66 – $0.96 (mean $0.80) |
-| Time per run | 156 – 208 s |
+| Tracer time per run | 156 – 208 s |
 | Findings per run | 9 – 13 |
 
-Tracer version: the first run (`results/modal-154225.json`) used `claude_tracer.py` from before commit 75c17fe. In it the
-agent also listed 233 non-lot ids, which were not scored. Runs 9–10 (`results/modal-165956.json`, 16:59) used commit 11cb5a2, the code being submitted. The other 7 used 75c17fe ("Require an explicit affected list"),
-which landed at 15:41:59 while the batch was starting.
+The first run (`results/modal-154225.json`) predates `75c17fe`. It also listed 233 non-lot IDs, which the lot scorer excludes.
+Runs 2–8 used `75c17fe`. Runs 9–10 used `11cb5a2` and are saved in [modal-165956.json](results/modal-165956.json).
+The 10/10 score measures lot identification. The reviewer did not run on these trials. The 11/12 result comes from the [separate 15:41 review](../evidence/run-154115-ethylene-strict-review.json).
 
 ### Negative control: same prompt, wrong month ("February 2026"), 2 runs
 - Both runs stated that **there is no converter upset in February 2026** and named the real one (May 2026, Halvard Rafnes).
@@ -68,8 +68,8 @@ which landed at 15:41:59 while the batch was starting.
   The job therefore uses `max_containers=2`. 4 runs failed this way and were re-run.
 - A reused container already had TuringDB running, and `turingdb start` failed (fixed: start is now `check=False`).
   This was a harness bug, not a Knock-on bug. Failed runs are kept in `results/` with their errors.
-- Total OpenRouter spend: $8.22 (including a $0.12 connection test). Modal compute came out of the workspace credits.
+- The saved `cost_usd` values sum to $8.03 for the ten May runs and $1.47 for the two February controls ($9.50 combined). These figures exclude connection tests, failed attempts and Modal compute.
 
 ## Reproduce
     modal secret create openrouter OPENROUTER_API_KEY=...
-    ORCHESTRA_DATASETS=/path/to/orchestra-datasets modal run modal_eval/run_modal.py --n 8 --neg 2
+    ORCHESTRA_DATASETS=/path/to/orchestra-datasets modal run modal_eval/run_modal.py --n 10 --neg 2

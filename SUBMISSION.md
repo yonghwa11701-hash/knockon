@@ -10,7 +10,9 @@ Paste field by field. Check each number against README.md before submitting.
 
 **Intended use:** Knock-on helps quality and compliance leads at chemical manufacturers find the lots, shipments, customers and legal duties affected by a plant incident. It proposes a reviewed, evidence-backed list that a person approves or rejects.
 
-**Problem (2 sentences):** After an incident, quality teams check the batches that failed a lab test. In TuringDB's petrochem graph that catches 20 of the 116 affected lots (plus 2 false alarms), so 96 affected lots ship to 157 customer sites in 20 countries unflagged.
+**Problem**
+
+After an incident, a lab check alone caught 20 of the 116 affected lots in TuringDB's petrochem graph and flagged two unrelated lots. Of the 96 lots it missed, 61 shipped to 123 customer sites in 19 countries.
 
 **What it does:**
 - A tracer agent reads one plain-English incident report and follows the trail through the TuringDB graph (read-only): supplier, lots, shipments, customers, legal duties.
@@ -19,9 +21,9 @@ Paste field by field. Check each number against README.md before submitting.
 - A 3D plant tour shows where the contamination entered and spread.
 
 **Results (blind; the agent never sees the answer key):**
-- Ethylene incident (one planted incident): 116 of 116 lots, 0 wrongly flagged. 10 of 10 repeated fresh runs on Modal found all 116 (Wilson 95% interval 0.72 to 1.00).
-- Reviewer: supported 11 of 12 findings on the latest run; rejected 40 of 41 false findings planted into an earlier run.
-- Cost: under $1.50 of model usage per run (saved runs $0.28 to $1.40), about 1 to 4 minutes.
+- We tested one planted ethylene incident 10 times on Modal. All 10 runs identified all 116 affected lots with zero other lots flagged (Wilson 95% interval 0.72 to 1.00).
+- In a separate ethylene run at 15:41, the reviewer supported 11 of 12 findings. It rejected 40 of 41 false findings planted in an earlier run.
+- Saved runs cost $0.28 to $1.40 in model usage and took about 1 to 4 minutes.
 
 **Limits (honest):** Synthetic data (one fictional company, scenarios planted by the dataset author). On the EU deforestation incident the agent flagged 121 extra lots in 2 of 3 runs because it read the date rule differently; a person decides. The reviewer is also Claude; a different model family is the next step.
 
