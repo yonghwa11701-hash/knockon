@@ -285,3 +285,30 @@ button.graphNode:hover {border-color:var(--accent)}
   .graphHeading {font-size:11px;line-height:1.15}
   .graphDetail,.graphHint {padding:12px 14px}
 }
+
+#graphModes {align-self:flex-start;gap:3px;border:1px solid var(--line);background:#eceff3}
+#graphModes button {min-width:100px;padding:7px 16px;font-size:14px}
+#incidentImpact {display:flex;flex-direction:column;gap:16px;min-width:0}
+#incidentImpact .stats {grid-template-columns:repeat(4,1fr)}
+#incidentImpact .stats span {flex-wrap:wrap}
+#incidentImpact .stats strong {font-size:clamp(22px,2.2vw,34px)}
+.impactPlot {display:block;width:100%;min-width:650px;max-height:430px}
+#largeMap .impactPlot {max-height:67vh}
+.impactPlot text {font:550 14px system-ui;fill:var(--soft);pointer-events:none}
+.impactPlot .total {font-size:21px;fill:var(--ink);font-weight:650}
+.impactPlot .point {cursor:pointer;outline:none}
+.impactPlot .point text {font-size:12px;fill:var(--ink)}
+.impactPlot .point:hover rect,.impactPlot .point:focus rect {stroke:var(--accent);fill:var(--peach)}
+.impactPlot .point:hover circle,.impactPlot .point:focus circle {stroke:var(--ink);stroke-width:2.5px}
+.impactPlot path {transition:opacity .15s}
+.pathNote {border-top:1px solid var(--line);padding:12px 20px;font-size:13px;color:var(--soft);background:#fbfcfd}
+.graphEmpty {padding:22px;color:var(--soft);font-size:14px}
+.graphEmpty h2 {color:var(--ink);margin-bottom:8px}
+@media(max-width:1000px) {
+ #graphModes,#incidentImpact {order:2}
+ #graphModes {align-self:stretch}
+ #graphModes button {flex:1}
+}
+@media(max-width:650px) {
+ #incidentImpact .stats {grid-template-columns:repeat(2,1fr)}
+}

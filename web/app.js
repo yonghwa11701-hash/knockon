@@ -42,7 +42,41 @@ async function getJSON(url,opts) {
 const names={ethylene:"Ethylene",vacuum:"Vacuum loss",eudr:"EU sourcing",exports:"Export checks",outage:"Outage costs"};
 const titles={ethylene:"Ethylene contamination",vacuum:"Drying column vacuum loss",eudr:"EU sourcing exposure",exports:"Schedule 3 export checks",outage:"Deferred maintenance and outages"};
 const examples={};
-let data, audit, archive=[], busy=false;
+let data, audit, impacts, archive=[], busy=false;
+let graphMode="impact", ethyleneMap=false, siteMap=false;
+function switchGraph(mode) {
+  graphMode=mode;
+  const evidence=mode==="evidence";
+  $("impactMode").setAttribute("aria-pressed",!evidence);
+  $("evidenceMode").setAttribute("aria-pressed",evidence);
+  $("stage").hidden=evidence || !ethyleneMap;
+  $("incidentImpact").hidden=evidence || ethyleneMap;
+  $("investigationGraph").hidden=!evidence;
+  $("viewSites").hidden=evidence || !siteMap;
+}
+$("impactMode").onclick=()=>switchGraph("impact");
+$("evidenceMode").onclick=()=>switchGraph("evidence");
+
+function draftGraphs(prompt,message="Run live to retrieve the records and citations for this question.") {
+  ethyleneMap=siteMap=false;
+  previewGraph(prompt);
+  pendingEvidence(prompt,message);
+  switchGraph(graphMode);
+}
+
+function noFindings(run) {
+  ethyleneMap=siteMap=false;
+  const text=run.answer||"No findings were returned for this incident.";
+  const card=mk("div","card graphEmpty");
+  card.append(mk("h2",null,"No impact paths to display"),mk("p",null,text));
+  $("incidentImpact").replaceChildren(card);
+  pendingEvidence(run.incident,text);
+  switchGraph(graphMode);
+}
+
+function showCurrentGraph() {
+  $(graphMode==="evidence"?"investigationGraph":ethyleneMap?"stage":"incidentImpact").scrollIntoView({block:"nearest"});
+}
 const decisions=new Map();
 const promptText=()=>$("incPrompt").value.trim();
 const exampleKey=()=>Object.keys(examples).find(key=>examples[key].incident===promptText());
@@ -193,18 +227,23 @@ function renderRun(run,key,recorded) {
   const checks=recorded ? audit?.findings : null;
   const cards=ordered.map(f=>findingEl(f,checks?.[f.sid]));
   $("findings").replaceChildren(...cards);
-  if(key==="ethylene" && recorded && data) {
-    $("investigationGraph").hidden=true;
-  } else {
-    showEvidenceGraph(ordered,cards,card=>{
-      $("filter").value="all";
-      filterFindings();
-      selectPanel("results");
-      card.querySelector("details").open=true;
-      card.querySelector("summary").focus({preventScroll:true});
-      card.scrollIntoView({block:"start",behavior:preferredMotion()?"smooth":"instant"});
-    });
+  function openFinding(card) {
+    $("filter").value="all";
+    filterFindings();
+    selectPanel("results");
+    card.querySelector("details").open=true;
+    card.querySelector("summary").focus({preventScroll:true});
+    card.scrollIntoView({block:"start",behavior:preferredMotion()?"smooth":"instant"});
   }
+  if(ordered.length) {
+    ethyleneMap=!!(recorded && key==="ethylene" && data);
+    siteMap=ethyleneMap || !!(recorded && impacts?.[key]?.length);
+    if(ethyleneMap) setupMap(data);
+    else if(siteMap) shipmentMap(key,impacts[key]);
+    else liveImpact(ordered,cards,openFinding);
+    showEvidenceGraph(ordered,cards,openFinding);
+    switchGraph(graphMode);
+  } else noFindings(run);
   if(recorded) {
     const note=$("reviewNote");
     note.textContent="Reviewer verdicts come from the original recording.";
@@ -258,7 +297,7 @@ function updateTour(key, run=null) {
 function showLive(run,key) {
   if(!key) updateTour(null,run);
   if (customTour.needsDetails(run)) {
-    $("investigationGraph").hidden=true;
+    noFindings(run);
     const box=$("report");
     box.replaceChildren(mk("h2",null,"Confirm the incident"),mk("p",null,run.answer));
     for(const reason of run.not_confirmed||[]) box.append(mk("p","caution",reason));
@@ -278,7 +317,6 @@ function resetDraft(restored=null) {
   setStatus();
   $("incTitle").textContent=titles[key]||"New investigation";
   if(!restored || key) updateTour(key);
-  $("stage").hidden=$("viewSites").hidden=!map;
   $("report").hidden=!!map;
   $("incSub").replaceChildren();
   if(map) {
@@ -293,7 +331,7 @@ function resetDraft(restored=null) {
     $("findings").replaceChildren();
     $("trail").hidden=true;
     if(restored) return showLive(restored,null);
-    previewGraph(promptText());
+    draftGraphs(promptText());
     $("report").replaceChildren(mk("h2",null,"What should we investigate?"),
       mk("p",null,"Describe the incident, then choose Run live. Include a location, an approximate date and what you need to know."),
       mk("p","question","For example, which customers received off-spec material from Westhaven in August 2026?"),
@@ -308,11 +346,10 @@ async function startRun(replay) {
   controls();
   try {
     if(replay) {
-      if (key==="ethylene" && data) { $("report").hidden=true; $("stage").hidden=$("viewSites").hidden=false; }
+      if (key==="ethylene" && data) $("report").hidden=true;
       renderRun(examples[key],key,true);
       const cards=[...$("findings").children];
-      const graph=$("investigationGraph");
-      (graph.hidden ? $("stage") : graph).scrollIntoView({block:"nearest"});
+      showCurrentGraph();
       for(let i=0;i<cards.length;i++) {
         if(preferredMotion()) {
           cards[i].animate([{opacity:.05,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:250,delay:i*160,fill:"backwards"});
@@ -321,20 +358,19 @@ async function startRun(replay) {
       setStatus("Recorded run · "+names[key]+" · "+cards.length+" findings");
     } else {
       $("jump").hidden=$("review").hidden=true;
-      $("stage").hidden=$("viewSites").hidden=true;
       $("report").hidden=false;
       if(!key) updateTour(null);
-      if(key) $("investigationGraph").hidden=true;
-      else previewGraph(prompt);
+      draftGraphs(prompt,"Waiting for the live investigation to return evidence.");
       $("report").replaceChildren(mk("h2",null,"Tracing the incident…"),mk("p",null,prompt));
       setStatus("Reading the graph. This can take several minutes.");
       const run=await getJSON("/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
       if(!customTour.matches(run,prompt)) throw new Error("invalid");
       showLive(run,key);
-      ($("investigationGraph").hidden ? $("report") : $("investigationGraph")).scrollIntoView({block:"nearest"});
+      if(customTour.needsDetails(run)) $("report").scrollIntoView({block:"nearest"});
+      else showCurrentGraph();
     }
   } catch(err) {
-    if(!key) previewGraph(prompt);
+    draftGraphs(prompt,"No live evidence was returned. Try the question again or choose a saved run.");
     const messages={"429":"Model usage limit reached.","409":"Another trace is running. Try again shortly.",invalid:"The server returned no matching result."};
     $("report").hidden=false;
     $("report").replaceChildren(mk("h2",null,"No live result"),mk("p",null,"Your question is still in the editor. Try again or choose a recorded example."));
@@ -350,11 +386,11 @@ $("promptForm").onsubmit=e=>{e.preventDefault();startRun(false);};
 $("bReplay").onclick=()=>startRun(true);
 async function load() {
   const read=path=>getJSON(path).catch(()=>null);
-  const [graph,primary,other,trail,checks]=await Promise.all(
-    ["data.json","recorded-run.json","examples.json","trail.json","citation-checks.json"].map(read));
+  const [graph,primary,other,trail,checks,paths]=await Promise.all(
+    ["data.json","recorded-run.json","examples.json","trail.json","citation-checks.json","impacts.json"].map(read));
   audit=checks;
   data=graph?.incidents?.[0];
-  if(data) setupMap(data);
+  impacts=paths;
   if(primary && (!data || primary.incident===data.prompt)) examples.ethylene=primary;
   if(other) Object.assign(examples,other);
   archive=trail?.commits||[];
@@ -378,6 +414,6 @@ async function load() {
   $("incPrompt").value=custom ? custom.prompt :
     (Object.hasOwn(examples,requested)?examples[requested]:Object.values(examples)[0])?.incident||"";
   resetDraft(custom?.run || null);
-  if(!primary || !data || !other) setStatus("Some recorded data could not load. Refresh to try again.",true);
+  if(!primary || !data || !other || !impacts) setStatus("Some recorded data could not load. Refresh to try again.",true);
 }
 load().catch(()=>setStatus("Unable to open the investigation. Refresh to try again.",true));
