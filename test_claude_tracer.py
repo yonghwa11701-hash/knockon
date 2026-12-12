@@ -18,9 +18,10 @@ class TracerTests(unittest.TestCase):
             model.return_value.stdout = json.dumps({"is_error": True, "result": "usage limit"})
             with self.assertRaisesRegex(RuntimeError, "usage limit"):
                 claude_tracer.run("test")
-            model.return_value.stdout = "{}"
-            with self.assertRaisesRegex(RuntimeError, "no structured findings"):
-                claude_tracer.run("test")
+            for output in ({}, {"findings": [], "verdict": "Unknown", "not_confirmed": []}):
+                model.return_value.stdout = json.dumps({"structured_output": output})
+                with self.assertRaisesRegex(RuntimeError, "Incomplete"):
+                    claude_tracer.run("test")
             self.assertEqual(list(runs.iterdir()), [])
 
     @patch.object(claude_tracer.subprocess, "run")
@@ -29,7 +30,7 @@ class TracerTests(unittest.TestCase):
             (Path(folder) / "runs").mkdir()
             model.return_value.returncode = 0
             model.return_value.stdout = json.dumps({"structured_output": {
-                "verdict": "No evidence", "findings": [], "not_confirmed": ["incident"]}})
+                "verdict": "No evidence", "findings": [], "affected_lot_codes": [], "not_confirmed": ["incident"]}})
             run = json.loads(claude_tracer.run("test").read_text())
             self.assertEqual(run["answer"], "No evidence")
             self.assertEqual(run["findings"], [])

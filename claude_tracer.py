@@ -33,8 +33,11 @@ EVIDENCE RULES (a sceptical reviewer re-runs every evidence_query on its own and
   "column=N" (the first row's RETURNed column has value N, e.g. "shipments=226"). The reviewer checks it exactly.
 - Each cite must be an exact sid returned as a value, including inside collect(DISTINCT n.sid).
   A sid used only in MATCH or WHERE does not count. For totals, return the ids alongside the count.
-- In affected_lot_codes, list the code of EVERY affected item the incident is about, whatever its kind: lots, shipments
-  (DL-...), sales orders (SO-...). If there are many, still list them all; the counts alone can't be checked.
+- In affected_lot_codes, list every confirmed affected item of the primary kind, once. For a production or feed
+  incident, list only Lot codes (intermediates and finished lots) connected to the cause by the production genealogy.
+  For an export incident list shipment codes (DL-...), and for order delays list sales order codes (SO-...).
+  Keep other entity types in the findings. Put candidates with no confirmed link to the incident in not_confirmed,
+  even when they share a complaint, deviation or investigation. Check the list against the distinct count.
 - Prefer 6 to 12 findings that each pass this check over many that don't."""
 
 schema = tracer.safe_readme((tracer.ROOT / "datasets" / "petrochem_ops" / "README.md").read_text())
@@ -44,7 +47,7 @@ system = tracer.SYSTEM.format(agent="knockon_tracer", graph="petrochem_ops").rep
     "(wrap the query in double quotes, use single quotes inside it). Do not run any other command.") \
     .replace("call record_agent_action once", "add one item to findings") + EVIDENCE_RULES + "\n\nSCHEMA\n" + schema
 
-FINDINGS = {"type": "object", "required": ["verdict", "findings", "not_confirmed"], "properties": {
+FINDINGS = {"type": "object", "required": ["verdict", "findings", "affected_lot_codes", "not_confirmed"], "properties": {
     "verdict": {"type": "string"},
     "counts": {"type": "object", "properties": {"lots": {"type": "integer"}, "shipments": {"type": "integer"}, "customer_sites": {"type": "integer"}}},
     "affected_lot_codes": {"type": "array", "items": {"type": "string"}},
@@ -68,8 +71,9 @@ def run(incident: str, model: str = "opus") -> Path:
     res = out.get("structured_output") or {}
     if not res and isinstance(out.get("result"), str):
         m = re.search(r"\{.*\}", out["result"], re.S); res = json.loads(m.group(0)) if m else {}
-    if not isinstance(res.get("findings"), list):
-        raise RuntimeError("Tracer returned no structured findings. No replay was saved.")
+    if (not isinstance(res, dict) or not isinstance(res.get("verdict"), str)
+            or not all(isinstance(res.get(k), list) for k in ("findings", "affected_lot_codes", "not_confirmed"))):
+        raise RuntimeError("Incomplete tracer response. No replay was saved.")
     findings = format_findings(res, t0)
     p = HERE / "runs" / f"run-{time.strftime('%H%M%S')}-{os.getpid()}.json"
     p.write_text(json.dumps({"incident": incident, "answer": res.get("verdict", ""), "counts": res.get("counts"),
