@@ -1,7 +1,7 @@
 """Knock-on page server. Run from the orchestra-datasets folder:
    uv run --group agent python serve.py   ->  http://localhost:8765
 """
-import json, subprocess, sys, time
+import json, os, subprocess, sys, time
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 
@@ -32,13 +32,20 @@ class H(SimpleHTTPRequestHandler):
             p.write_text(json.dumps(d, indent=1)); return self._json({"ok": True})
         if self.path == "/run":
             before = latest()
-            r = subprocess.run([sys.executable, str(HERE / "tracer.py"), "--no-write", body.get("prompt", "")],
-                               capture_output=True, text=True, timeout=600)
+            # Same engine as the saved test runs: claude_tracer.py (Claude Code login, no API key), then the reviewer.
+            r = subprocess.run([sys.executable, str(HERE / "claude_tracer.py"), body.get("prompt", "")],
+                               cwd=HERE, capture_output=True, text=True, timeout=1500)
             f = latest()
-            if f and f != before: return self._json(json.loads(f.read_text()) | {"saved": f.name})
-            return self._json({"error": r.stderr[-800:]}, 500)
+            if not (f and f != before):
+                return self._json({"error": (r.stderr or r.stdout)[-800:] or "tracer gave no result"}, 500)
+            rv = subprocess.run([sys.executable, str(HERE / "reviewer.py"), str(f)],
+                                cwd=HERE, capture_output=True, text=True, timeout=600)
+            out = json.loads(f.read_text()) | {"saved": f.name}
+            if rv.returncode: out["review_error"] = (rv.stderr or rv.stdout)[-800:]
+            return self._json(out)
         self._json({"error": "unknown"}, 404)
 
 if __name__ == "__main__":
-    print("Knock-on on http://localhost:8765")
-    ThreadingHTTPServer(("127.0.0.1", 8765), H).serve_forever()
+    port = int(os.environ.get("PORT", 8765))
+    print(f"Knock-on on http://localhost:{port}")
+    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
