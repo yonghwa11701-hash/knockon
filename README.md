@@ -19,7 +19,7 @@ Contaminated ethylene from a supplier, May 2026:
 - The obvious check finds 20 of the 116, so **96 affected lots go unflagged** (recall 0.17).
 - **The agent, blind** (no README, read-only access), found **116 of 116 with 0 wrongly flagged** on this one planted incident.
   - Fresh run under the stricter reviewer (15:41, 217 s): the reviewer supported **11 of 12** findings and marked one (finding 11, CWC export declarations) *not proven*. File: `evidence/run-154115-ethylene-strict-review.json`.
-  - **8 more fresh runs on Modal: 8 of 8 found all 116** (Wilson 95% interval 0.68 to 1.00). See `modal_eval/README.md`.
+  - **10 more fresh runs on Modal: 10 of 10 found all 116** (Wilson 95% interval 0.72 to 1.00). See `modal_eval/README.md`.
   - The demo replays an earlier run (14:41, `web/recorded-run.json`). Its reviewer supported 12 of 12 at the time; 7 of 12 pass the stricter cited-ID check added at 15:11 (findings 1, 2, 4, 11 and 12 cite IDs their query did not return).
 - Every lot is scored by `score.py`, which resolves each id through the graph.
 
@@ -50,7 +50,7 @@ What didn't work, honestly:
 
 ## Repeated runs on Modal + negative control (12 Dec, 15:39 to 15:53)
 Full log: [`modal_eval/README.md`](modal_eval/README.md). Each run gets a fresh Modal container with its own TuringDB, and is scored by `score.py`.
-- **Ethylene, 8 runs: 8/8 fully correct** (116/116 lots, 0 wrongly flagged each time). Wilson 95% interval **0.68–1.00**. $0.66–0.92 and 156–205 s per run.
+- **Ethylene, 10 runs: 10/10 fully correct** (116/116 lots, 0 wrongly flagged each time; runs 9–10 at 16:59 on commit 11cb5a2). Wilson 95% interval **0.72–1.00**. $0.66–0.96 and 156–208 s per run.
 - **Negative control** (same prompt, wrong month "February"; 2 runs): both said there is no February upset and named the May one, then traced May anyway. The agent flags the mismatch but substitutes the nearest real incident, so a person must confirm before acting.
 - Headline numbers re-checked against the live graph (22 → 116 lots, 226 shipments, 157 sites, 20 countries): all match.
 - How we evaluate, and why (pass^k, Wilson intervals, judge bias, negative control): see the papers table in the log.

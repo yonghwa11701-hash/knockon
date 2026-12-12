@@ -19,7 +19,7 @@ Paste field by field. Check each number against README.md before submitting.
 - A 3D plant tour shows where the contamination entered and spread.
 
 **Results (blind; the agent never sees the answer key):**
-- Ethylene incident (one planted incident): 116 of 116 lots, 0 wrongly flagged. 8 of 8 repeated fresh runs on Modal found all 116 (Wilson 95% interval 0.68 to 1.00).
+- Ethylene incident (one planted incident): 116 of 116 lots, 0 wrongly flagged. 10 of 10 repeated fresh runs on Modal found all 116 (Wilson 95% interval 0.72 to 1.00).
 - Reviewer: supported 11 of 12 findings on the latest run; rejected 40 of 41 false findings planted into an earlier run.
 - Cost: under $1.50 of model usage per run (saved runs $0.28 to $1.40), about 1 to 4 minutes.
 

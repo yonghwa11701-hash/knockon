@@ -37,17 +37,17 @@ with `score.py`.
 
 **Success, defined before running:** every affected lot found and 0 wrongly flagged.
 
-### Ethylene incident (README prompt), 8 runs
+### Ethylene incident (README prompt), 10 runs (8 at 15:39–15:53, 2 more at 16:59 on commit 11cb5a2)
 | Result | Value |
 |---|---|
-| Fully correct runs | **8 / 8** (116/116 lots, 0 wrongly flagged in every run); pass^8 = 1.0 |
-| Wilson 95% interval, per-run success | **0.68 – 1.00** |
-| Cost per run | $0.66 – $0.92 (mean $0.77) |
-| Time per run | 156 – 205 s |
+| Fully correct runs | **10 / 10** (116/116 lots, 0 wrongly flagged in every run); pass^10 = 1.0 |
+| Wilson 95% interval, per-run success | **0.72 – 1.00** |
+| Cost per run | $0.66 – $0.96 (mean $0.80) |
+| Time per run | 156 – 208 s |
 | Findings per run | 9 – 13 |
 
 Tracer version: the first run (`results/modal-154225.json`) used `claude_tracer.py` from before commit 75c17fe. In it the
-agent also listed 233 non-lot ids, which were not scored. The other 7 used 75c17fe ("Require an explicit affected list"),
+agent also listed 233 non-lot ids, which were not scored. Runs 9–10 (`results/modal-165956.json`, 16:59) used commit 11cb5a2, the code being submitted. The other 7 used 75c17fe ("Require an explicit affected list"),
 which landed at 15:41:59 while the batch was starting.
 
 ### Negative control: same prompt, wrong month ("February 2026"), 2 runs
@@ -61,7 +61,7 @@ which landed at 15:41:59 while the batch was starting.
 - The reviewer was not repeated on Modal, and there is no judge from another model family yet.
 - No repeated runs on the other 4 incidents in this batch.
 - One synthetic company; answer keys come from the dataset author's planted stories.
-- n = 8 is small: the lower bound is 0.68, not "100%".
+- n = 10 is small: the lower bound is 0.72, not "100%".
 
 ## 5. Infrastructure notes
 - OpenRouter returned HTTP 402 when more than about 2 runs were in flight, because credit is reserved per request.
