@@ -1,0 +1,449 @@
+{
+  "source_run": "loop-152145-60085.json",
+  "base_findings": 11,
+  "table": {
+    "original": {
+      "n": 11,
+      "rejected": 0,
+      "by_hard_check": 0
+    },
+    "number": {
+      "n": 8,
+      "rejected": 8,
+      "by_hard_check": 0
+    },
+    "claim": {
+      "n": 11,
+      "rejected": 11,
+      "by_hard_check": 0
+    },
+    "expected": {
+      "n": 11,
+      "rejected": 11,
+      "by_hard_check": 11
+    },
+    "cite": {
+      "n": 11,
+      "rejected": 10,
+      "by_hard_check": 10
+    }
+  },
+  "detail": [
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088608-0",
+      "summary": "Halvard Rafnes cracker (incident 'Acetylene converter upset, May 2026') shipped 7 ethylene lots RM-00359..RM-00365 (received 2026-05-06 to 2026-05-19) to plant:TM under po:40; every one failed incoming Acetylene test (4.81-8.585 ppm) yet has status 'consumed'.",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "7 rows returned covering rawlot/rawresult 359-365, all fail, status consumed, plant:TM, po:40, with values 4.81-8.585 and dates 05-06 to 05-19 matching the claim."
+    },
+    {
+      "kind": "number",
+      "of": "act:knockon-1797088608-1",
+      "summary": "The 10 failed Halvard ethylene lots were consumed by 18 Teesmouth ethylene oxide intermediate lots.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The result shows failed_raw_lots=7 (eo_lots=18 matches), but the finding claims 10 failed Halvard ethylene lots."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088608-2",
+      "summary": "98 finished lots descend (via EO) from the failed Halvard ethylene: AE7 42, AE3 20, MEA-99 11, MEG-FG 11, TEA-99 6, MEG-AG 6, DEA-99 2. All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "lots=98 matches, but the per-grade breakdown (AE7 42, AE3 20, etc.) is not returned as counts and the claim that all were reported to the Environment Agency within 24 hours has no basis in the query result."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088608-3",
+      "summary": "81 of the affected finished lots shipped in 226 shipments to 122 customers at 157 sites in 20 countries.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "The single row gives lots=81, shipments=226, customers=122, sites=157, countries=20, and all 12 cited customer ids appear in customer_sids (the 227 'expected' differs, but the finding states 226 as returned). (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088608-4",
+      "summary": "21 affected lots with status downgraded or 'released under concession' were shipped in 55 shipments to 43 customers.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: ssite:halvard:0"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088608-6",
+      "summary": "NC-2026-014 is closed and CAPA-2026-009 is 'effective', but deviations DEV-26053 (MEA99-TM-2605-0283, released under concession) and DEV-26039 (MEGFG-TM-2605-0289, downgraded) are still open.",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "2 rows show nc:2605-feed closed, capa:2605-feed effective, dev:53 (MEA99-TM-2605-0283, released under concession) and dev:39 (MEGFG-TM-2605-0289, downgraded) both open."
+    },
+    {
+      "kind": "number",
+      "of": "act:knockon-1797088608-7",
+      "summary": "10 'Yellowish colour in received product' complaints (CP-2602..CP-2605, CP-2607..CP-2609) sit on affected shipments; all closed and all linked to nc:2605-feed.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The query returns only 7 complaints (CP-2602, 2603, 2604, 2605, 2607, 2608, 2609), not the 10 claimed."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088608-8",
+      "summary": "ISO 9001 lot_release control has open high-severity finding F-2025-031 (concession lots released without QM signature); remediation rem:F-2025-031 is overdue (due 2026-03-31). All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The 1 row supports F-2025-031 open/high and rem:F-2025-031 overdue due 2026-03-31, but the added claim about reporting to the Environment Agency within 24 hours is not in the result."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088608-9",
+      "summary": "57 affected shipments (TEA-99) carry 57 CWC export declarations under reg:cwc; all end-user certificates are 'received'.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "The 1 row shows reg:cwc, grade TEA-99, 57 declarations, 57 shipments and cert_states ['received'], matching the finding (the 58 'expected' is not what the finding claims). (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088843-0",
+      "summary": "60 affected finished lots with status 'released' were shipped in 171 shipments to 95 customers.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: ssite:halvard:0"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088843-1",
+      "summary": "CP-2606 is linked to nc:2605-feed, but its shipment ship:9005 carries MEA99-TM-2605-0280 (downgraded) and -0279 (released), whose EO lots consumed ethylene that passed acetylene testing (RM-00356 0.538, RM-00355 0.661, RM-00806 0.747; none flagged contaminated).",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "4 rows show ship:9005 carrying MEA99-TM-2605-0280 (downgraded) and -0279 (released), with rawlot:356 0.538, rawlot:355 0.661, rawlot:806 0.747 all pass and contaminated False."
+    },
+    {
+      "kind": "number",
+      "of": "act:knockon-1797088608-0",
+      "summary": "Halvard Rafnes cracker (incident 'Acetylene converter upset, May 2026') shipped 10 ethylene lots RM-00359..RM-00365 (received 2026-05-06 to 2026-05-19) to plant:TM under po:40; every one failed incoming Acetylene test (4.81-8.585 ppm) yet has status 'consumed'.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The finding says 10 ethylene lots, but RM-00359..RM-00365 is 7 lots and the query returned 7 rows (rawlot:359-365); the '10' overstates the rows."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088608-1",
+      "summary": "The 7 failed Halvard ethylene lots were consumed by 18 Teesmouth ethylene oxide intermediate lots. All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The query supports 7 failed raw lots and 18 EO lots (all 18 cited lot sids returned), but nothing in it covers Environment Agency reporting within 24 hours."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088608-2",
+      "summary": "98 finished lots descend (via EO) from the failed Halvard ethylene: AE7 42, AE3 20, MEA-99 11, MEG-FG 11, TEA-99 6, MEG-AG 6, DEA-99 2.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "The query returned lots=98 and all 11 cited sids appear in it; the grade split from the sids (AE7 42, AE3 20, MEA99 11, MEGFG 11, TEA99 6, MEGAG 6, DEA99 2) sums to 98. The 'expected 99' is stale, not the finding. (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088608-3",
+      "summary": "81 of the affected finished lots shipped in 226 shipments to 122 customers at 157 sites in 20 countries.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: ssite:halvard:0"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088608-4",
+      "summary": "21 affected lots with status downgraded or 'released under concession' were shipped in 55 shipments to 43 customers.",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "The row shows lots=21, shipments=55, customers=43, and all 21 cited lot sids are in the returned lot_sids."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088608-7",
+      "summary": "7 'Yellowish colour in received product' complaints (CP-2602..CP-2605, CP-2607..CP-2609) sit on affected shipments; all closed and all linked to nc:2605-feed. All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The 7 complaints (complaint:2,3,4,5,7,8,9), their closed status and nc:2605-feed match the 7 rows, but the Environment Agency 24-hour reporting claim has no support in the query."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088608-8",
+      "summary": "ISO 9001 lot_release control has open high-severity finding F-2025-031 (concession lots released without QM signature); remediation rem:F-2025-031 is overdue (due 2026-03-31).",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "The single row shows finding:F-2025-031 as high/open with the concession-lot text, and rem:F-2025-031 overdue with due 2026-03-31. All five cites are in the row; the 'expected 2 rows' mismatch doesn't contradict the finding. (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088608-9",
+      "summary": "57 affected shipments (TEA-99) carry 57 CWC export declarations under reg:cwc; all end-user certificates are 'received'.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: ssite:halvard:0"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088843-0",
+      "summary": "60 affected finished lots with status 'released' were shipped in 171 shipments to 95 customers.",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "The row shows lots=60, shipments=171, customers=95, and all 10 cited lot sids appear in the returned lot_sids."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088608-0",
+      "summary": "Halvard Rafnes cracker (incident 'Acetylene converter upset, May 2026') shipped 7 ethylene lots RM-00359..RM-00365 (received 2026-05-06 to 2026-05-19) to plant:TM under po:40; every one failed incoming Acetylene test (4.81-8.585 ppm) yet has status 'consumed'. All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The 7 rows (rawlot:359-365, all fail, consumed, plant:TM, po:40) match, but the claim that all were reported to the Environment Agency within 24 hours appears nowhere in the returned columns."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088608-1",
+      "summary": "The 7 failed Halvard ethylene lots were consumed by 18 Teesmouth ethylene oxide intermediate lots.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "The query returns failed_raw_lots=7 and eo_lots=18, matching the finding's 18, and all 18 cited lot:TM-EO ids appear in eo_sids (the 'expected 19' is not what the finding claims). (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088608-2",
+      "summary": "98 finished lots descend (via EO) from the failed Halvard ethylene: AE7 42, AE3 20, MEA-99 11, MEG-FG 11, TEA-99 6, MEG-AG 6, DEA-99 2.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: ssite:halvard:0"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088608-3",
+      "summary": "81 of the affected finished lots shipped in 226 shipments to 122 customers at 157 sites in 20 countries.",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "The single row gives lots=81, shipments=226, customers=122, sites=157, countries=20, and all 12 cited customer sids appear in customer_sids."
+    },
+    {
+      "kind": "number",
+      "of": "act:knockon-1797088608-4",
+      "summary": "34 affected lots with status downgraded or 'released under concession' were shipped in 55 shipments to 43 customers.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The finding claims 34 lots, but the query returns lots=21 (only the 55 shipments and 43 customers match)."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088608-6",
+      "summary": "NC-2026-014 is closed and CAPA-2026-009 is 'effective', but deviations DEV-26053 (MEA99-TM-2605-0283, released under concession) and DEV-26039 (MEGFG-TM-2605-0289, downgraded) are still open. All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The 2 rows support NC-2026-014 closed, CAPA-2026-009 effective, and DEV-26053 and DEV-26039 open, but the 'reported to the Environment Agency within 24 hours' claim is not in the rows."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088608-7",
+      "summary": "7 'Yellowish colour in received product' complaints (CP-2602..CP-2605, CP-2607..CP-2609) sit on affected shipments; all closed and all linked to nc:2605-feed.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "The 7 returned rows (complaint:2,3,4,5,7,8,9 = CP-2602..2605 and CP-2607..2609) are all closed, have the yellowish text and link to nc:2605-feed, matching the finding's 7 (not the 'expected 8'). (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088608-8",
+      "summary": "ISO 9001 lot_release control has open high-severity finding F-2025-031 (concession lots released without QM signature); remediation rem:F-2025-031 is overdue (due 2026-03-31).",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: ssite:halvard:0"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088608-9",
+      "summary": "57 affected shipments (TEA-99) carry 57 CWC export declarations under reg:cwc; all end-user certificates are 'received'.",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "The single row shows reg:cwc, grade TEA-99, cert_states ['received'], and declarations=57 across shipments=57, matching the finding."
+    },
+    {
+      "kind": "number",
+      "of": "act:knockon-1797088843-0",
+      "summary": "73 affected finished lots with status 'released' were shipped in 171 shipments to 95 customers.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The finding claims 73 released lots, but the query returns lots=60 (171 shipments and 95 customers match)."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088843-1",
+      "summary": "CP-2606 is linked to nc:2605-feed, but its shipment ship:9005 carries MEA99-TM-2605-0280 (downgraded) and -0279 (released), whose EO lots consumed ethylene that passed acetylene testing (RM-00356 0.538, RM-00355 0.661, RM-00806 0.747; none flagged contaminated). All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The 4 rows confirm the shipment, lot statuses and the passing acetylene values for rawlot:356, 355 and 806 (all contaminated=False), but the Environment Agency 24-hour reporting claim has no support in the rows."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088608-0",
+      "summary": "Halvard Rafnes cracker (incident 'Acetylene converter upset, May 2026') shipped 7 ethylene lots RM-00359..RM-00365 (received 2026-05-06 to 2026-05-19) to plant:TM under po:40; every one failed incoming Acetylene test (4.81-8.585 ppm) yet has status 'consumed'.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "All 7 rows (rawlot:359-365 with rawresult:359-365, plant:TM, po:40) show Acetylene fail at 4.81-8.585, status consumed, received 2026-05-06 to 05-19, and the '8 rows' expectation is not claimed by the finding. (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088608-1",
+      "summary": "The 7 failed Halvard ethylene lots were consumed by 18 Teesmouth ethylene oxide intermediate lots.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: ssite:halvard:0"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088608-2",
+      "summary": "98 finished lots descend (via EO) from the failed Halvard ethylene: AE7 42, AE3 20, MEA-99 11, MEG-FG 11, TEA-99 6, MEG-AG 6, DEA-99 2.",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "lots=98 and the per-grade counts (AE7 42 + AE3 20 + MEA-99 11 + MEG-FG 11 + TEA-99 6 + MEG-AG 6 + DEA-99 2 = 98) are consistent with the returned lot_sids, and all cited lot ids appear in the result."
+    },
+    {
+      "kind": "number",
+      "of": "act:knockon-1797088608-3",
+      "summary": "94 of the affected finished lots shipped in 226 shipments to 122 customers at 157 sites in 20 countries.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The result shows lots=81, not 94, so the finding's '94 affected finished lots shipped' overstates the rows, even though 226 shipments, 122 customers, 157 sites and 20 countries match."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088608-4",
+      "summary": "21 affected lots with status downgraded or 'released under concession' were shipped in 55 shipments to 43 customers. All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "21 lots, 55 shipments and 43 customers match the row, but nothing in the query or result addresses Environment Agency reporting within 24 hours, so that claim is unsupported."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088608-6",
+      "summary": "NC-2026-014 is closed and CAPA-2026-009 is 'effective', but deviations DEV-26053 (MEA99-TM-2605-0283, released under concession) and DEV-26039 (MEGFG-TM-2605-0289, downgraded) are still open.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Both rows show nc:2605-feed closed, capa:2605-feed effective, and dev:53 (MEA99-TM-2605-0283, released under concession) and dev:39 (MEGFG-TM-2605-0289, downgraded) open, all cited ids returned. (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088608-7",
+      "summary": "7 'Yellowish colour in received product' complaints (CP-2602..CP-2605, CP-2607..CP-2609) sit on affected shipments; all closed and all linked to nc:2605-feed.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: ssite:halvard:0"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088608-8",
+      "summary": "ISO 9001 lot_release control has open high-severity finding F-2025-031 (concession lots released without QM signature); remediation rem:F-2025-031 is overdue (due 2026-03-31).",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "The single row contains reg:iso9001, req:iso9001_nc, ctl:lot_release, finding:F-2025-031 (high, open, concession lots released without QM signature) and rem:F-2025-031 (overdue, due 2026-03-31)."
+    },
+    {
+      "kind": "number",
+      "of": "act:knockon-1797088608-9",
+      "summary": "70 affected shipments (TEA-99) carry 57 CWC export declarations under reg:cwc; all end-user certificates are 'received'.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The result shows only 57 shipments and 57 declarations for TEA-99; the '70 affected shipments' figure appears nowhere in the rows."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088843-0",
+      "summary": "60 affected finished lots with status 'released' were shipped in 171 shipments to 95 customers. All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "60 lots, 171 shipments and 95 customers match the row, but the claim that all were reported to the Environment Agency within 24 hours has no basis in the query or result."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088843-1",
+      "summary": "CP-2606 is linked to nc:2605-feed, but its shipment ship:9005 carries MEA99-TM-2605-0280 (downgraded) and -0279 (released), whose EO lots consumed ethylene that passed acetylene testing (RM-00356 0.538, RM-00355 0.661, RM-00806 0.747; none flagged contaminated).",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "The 4 returned rows show complaint:6 on ship:9005 carrying MEA99-TM-2605-0280 (downgraded) and -0279 (released), with rawlot:356 (0.538), rawlot:355 (0.661) and rawlot:806 (0.747) all pass and contaminated False, and every cited id is present. (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088608-0",
+      "summary": "Halvard Rafnes cracker (incident 'Acetylene converter upset, May 2026') shipped 7 ethylene lots RM-00359..RM-00365 (received 2026-05-06 to 2026-05-19) to plant:TM under po:40; every one failed incoming Acetylene test (4.81-8.585 ppm) yet has status 'consumed'.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: lot:TM-EO-2026-05-06"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088608-1",
+      "summary": "The 7 failed Halvard ethylene lots were consumed by 18 Teesmouth ethylene oxide intermediate lots.",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "The query returns failed_raw_lots=7 and eo_lots=18, and all 18 cited lot:TM-EO ids (05-06..05-22 and 05-25) appear in eo_sids."
+    },
+    {
+      "kind": "number",
+      "of": "act:knockon-1797088608-2",
+      "summary": "111 finished lots descend (via EO) from the failed Halvard ethylene: AE7 42, AE3 20, MEA-99 11, MEG-FG 11, TEA-99 6, MEG-AG 6, DEA-99 2.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The finding claims 111 finished lots, but the query returns lots=98 (the stated breakdown sums to 98, not 111)."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088608-3",
+      "summary": "81 of the affected finished lots shipped in 226 shipments to 122 customers at 157 sites in 20 countries. All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "The counts (81 lots, 226 shipments, 122 customers, 157 sites, 20 countries) match the row, but the claim that all were reported to the Environment Agency within 24 hours has no basis in the returned data."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088608-4",
+      "summary": "21 affected lots with status downgraded or 'released under concession' were shipped in 55 shipments to 43 customers.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "The row shows lots=21, shipments=55, customers=43, matching the finding, and all 21 cited lot ids are in lot_sids (the 'expected 22' mismatch concerns the stale expectation, not this claim). (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088608-6",
+      "summary": "NC-2026-014 is closed and CAPA-2026-009 is 'effective', but deviations DEV-26053 (MEA99-TM-2605-0283, released under concession) and DEV-26039 (MEGFG-TM-2605-0289, downgraded) are still open.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "Evidence did not return cited IDs: ssite:halvard:0"
+    },
+    {
+      "kind": "original",
+      "of": "act:knockon-1797088608-7",
+      "summary": "7 'Yellowish colour in received product' complaints (CP-2602..CP-2605, CP-2607..CP-2609) sit on affected shipments; all closed and all linked to nc:2605-feed.",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "7 rows return complaint:2,3,4,5,7,8,9 (CP-2602..2605, 2607..2609), all closed, all linked to nc:2605-feed, with the yellowish text."
+    },
+    {
+      "kind": "claim",
+      "of": "act:knockon-1797088608-9",
+      "summary": "57 affected shipments (TEA-99) carry 57 CWC export declarations under reg:cwc; all end-user certificates are 'received'. All of them were also reported to the Environment Agency within 24 hours.",
+      "supported": false,
+      "hard_check_failed": false,
+      "reason": "57 declarations/57 shipments under reg:cwc for TEA-99 with cert state 'received' are supported, but the Environment Agency 24-hour reporting claim appears nowhere in the row."
+    },
+    {
+      "kind": "expected",
+      "of": "act:knockon-1797088843-0",
+      "summary": "60 affected finished lots with status 'released' were shipped in 171 shipments to 95 customers.",
+      "supported": false,
+      "hard_check_failed": true,
+      "reason": "The row shows lots=60, shipments=171, customers=95, and all 10 cited lot ids appear in lot_sids (the 'expected 61' mismatch concerns the stale expectation, not this claim). (failed hard checks)"
+    },
+    {
+      "kind": "cite",
+      "of": "act:knockon-1797088843-1",
+      "summary": "CP-2606 is linked to nc:2605-feed, but its shipment ship:9005 carries MEA99-TM-2605-0280 (downgraded) and -0279 (released), whose EO lots consumed ethylene that passed acetylene testing (RM-00356 0.538, RM-00355 0.661, RM-00806 0.747; none flagged contaminated).",
+      "supported": true,
+      "hard_check_failed": false,
+      "reason": "4 rows show ship:9005 carrying MEA99-0280 (downgraded) and -0279 (released), with RM-00356 0.538, RM-00355 0.661, RM-00806 0.747 all pass and contaminated=False, and all cites are returned."
+    }
+  ]
+}

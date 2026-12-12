@@ -40,10 +40,10 @@ The reviewer re-runs that query and supports the finding only if the rows prove 
 
 **Repeated 3 times per incident (15 runs, same prompts, 14:47 to 14:52): every run found every affected item (recall 1.00 in 15 of 15; EUDR over-flagged 121 lots in 2 of 3 runs).**
 Reviewer: 132 of 144 findings supported (92%); the weakest run had 5 of 9 (compressor trip). EUDR flagged the same 121 extra lots in 2 of 3 runs and none in the third.
-Each of these runs took 90 to 250 s and cost about $0.40 to $1.20 of plan usage (as recorded at the time). Runs saved in this repo cost $0.28 to $1.40.
+Each of these runs took 90 to 250 s and cost about $0.40 to $1.20 of plan usage (as recorded at the time). Single runs saved locally cost $0.28 to $1.40; a two-round loop run (loop.py) cost $1.68 and took 297 s.
 
 What didn't work, honestly:
-- **EUDR, 121 extra lots:** these were made from palm alcohol received *before* the dataset's EUDR date (30 Dec 2025) but shipped to the EU *after* it. The agent applied the date to the shipment; the answer key applies it to raw-material receipt. A person should decide which reading applies.
+- **EUDR, 121 extra lots:** these were made from palm alcohol received *before* the dataset's EUDR date (30 Dec 2025) but shipped to the EU *after* it. The agent applied the date to the shipment; the answer key applies it to raw-material receipt. A person should decide which reading applies. A later Modal run (16:19, `modal_eval/results/modal-161952.json`) over-flagged **659** lots (1,086 found, 427/427 correct): it said the EUDR start date is not in the graph and applied none. The other 3 incidents in that batch were exact (3/3, 5/5, 51/51).
 - **TEA, 2 findings unsupported:** the reviewer judged that their evidence rows didn't fully prove the summary.
 - **Wording matters:** a vaguer EUDR run at 14:40 found the right supply chain but counted 1,086 lots, and an earlier run that didn't list codes could not be scored. Every run is in `runs/` (not in git), scored with `eval.py --score`.
 - Synthetic data, with stories planted by the dataset author, not us: one company, five incidents.
