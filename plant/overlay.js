@@ -4,7 +4,7 @@
 // = 116 lots, 226 shipments, 157 customer sites, 20 countries; obvious check flags 22, of which 20 are affected.
 // The plant's flow simulation is illustrative, so its HUD is hidden.
 (function () {
-  const DEMO = 'https://web-tau-indol-90.vercel.app'
+  const DEMO = /plant\.html$/.test(location.pathname) ? './' : 'https://web-tau-indol-90.vercel.app'
   const STEPS = [
     { ids: ['recv'], n: '7', what: 'ethylene lots', sub: 'Halvard Olefins, acetylene converter upset, May 2026. Three failed the incoming acetylene test, yet were received and paid.' },
     { ids: ['eorx', 'eoabs', 'eostrip'], n: '18', what: 'EO lots', sub: 'Ethylene oxide lots made at Teesmouth from 6 to 20 May used the contaminated feed.' },
@@ -84,7 +84,7 @@
       box.innerHTML = `<div class="ko-card"><div class="ko-k">Knock-on result</div>
         <div class="ko-n">116</div><div class="ko-what">affected lots, with the evidence for each</div>
         <div class="ko-total"><div><b>20</b><span>found by the<br>obvious check</span></div><div><b>96</b><span>would have<br>gone unflagged</span></div><div><b>157</b><span>customer sites,<br>20 countries</span></div></div>
-        <div class="ko-sub" style="margin-top:10px">The agent found all 116 blind, with none wrongly flagged. A reviewer agent re-ran the evidence and supported 12 of 12 findings. A quality lead approves each one.</div>
+        <div class="ko-sub" style="margin-top:10px">The agent found all 116 blind, with none wrongly flagged. A reviewer agent re-runs every piece of evidence before a person sees it. A quality lead approves each one.</div>
         <div class="ko-btns"><a href="${DEMO}" target="_blank" rel="noopener">See the evidence</a><button class="sec" id="ko-again">Replay</button></div></div>`
       box.querySelector('#ko-again').onclick = intro
     }
