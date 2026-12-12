@@ -15,7 +15,7 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 "Knock-on is two agents on TuringDB. The **tracer** follows the trail: supplier, batches, shipments, customers, legal duties. The **reviewer** re-checks every piece of evidence. Then the quality lead approves or rejects each finding: **nothing is acted on without a person**. Every decision is saved as a version of the graph, so an auditor can time travel back to what the agent knew."
 
 ## 1:15 What we found (25 s)
-"We tested it blind: the agent never sees the answer key. From one plain-English sentence, in about 3 minutes, it found **all 116 batches, none wrongly flagged**. We ran it 8 more times, each on a fresh machine: 8 out of 8 found all 116. The reviewer backed 11 of 12 findings and marked one, the export declarations, *not proven*, so the person sees that too."
+"We gave the agent one sentence and kept the answer key hidden. In **all 10 runs on Modal**, it found all 116 affected batches in about three minutes, with no other batches flagged. In a separate run, the reviewer backed 11 of 12 findings and marked the export declaration claim *not proven* for a person to check."
 
 ## 1:40 Who buys it (15 s)
 "The buyer is the quality and compliance lead at a chemical manufacturer. Recalls, the EU deforestation rule and export controls all need an answer *and* a trail an auditor can check. Today that work is spread across separate systems."
@@ -34,8 +34,8 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 - **"Don't Veeva, TrackWise or Siemens already do this?"** They hold the records: batch genealogy, recall workflows, complaints and deviations. Knock-on starts from a plain-English incident report, follows the links across those records to customers and legal duties, and hands back findings with evidence for sign-off. We'd read from those systems, not replace them.
 - **"Any start-up doing this?"** The closest we found is Cognitio Labs (YC), doing traceability records for food under the US FSMA 204 rule. That's food, not chemicals, and it shows regulators already expect fast trace-back.
 - **"Why not fine-tune a model?"** We don't train a model. We build the checks around it: the graph, the reviewer, the sign-off. So when a better model comes out, we switch to it without retraining anything.
-- **"What does it cost?"** Under $1.50 of model usage per run (saved runs $0.28 to $1.40; full ethylene runs $0.66 to $1.26), about 1 to 4 minutes. Next step: a nightly sweep in code, so the agents only run where something looks wrong.
-- **"How sure are you, from so few runs?"** The ethylene incident: 8 of 8 fresh runs on Modal found everything (95% interval 0.68 to 1.00). We count runs, not batches, because the 116 batches all come from one incident. The reviewer rejected 40 of 41 false findings we planted into an earlier run (15:21).
+- **"What does it cost?"** Saved runs cost $0.28 to $1.40 in model usage and took about 1 to 4 minutes. Full ethylene runs cost $0.66 to $1.26. The ten Modal runs averaged $0.80 each. A nightly sweep could limit agent runs to cases that look unusual.
+- **"How sure are you, from so few runs?"** All 10 Modal runs identified exactly the 116 affected lots. The 95% Wilson interval is 0.72 to 1.00. We count runs because the 116 lots come from a single incident. The reviewer rejected 40 of 41 false findings planted in an earlier run at 15:21.
 - **"What if the agent is wrong?"** It only proposes. The reviewer checks the evidence, a person approves, and every version is kept.
 - **"Isn't a second AI just marking its own homework?"** We planted 41 false findings: the reviewer rejected 40. Code checks caught about half (wrong counts, wrong IDs) and the AI reviewer caught the rest (changed numbers, extra claims). When we tried a cheaper model as the tracer, it found the same 116 lots in 77 s, but the reviewer rejected 6 of its 7 findings because the evidence didn't hold up (one run, 16:31).
 - **"Opus and Sonnet are both Claude. Same blind spots?"** Possibly, which is why the code checks don't depend on any model. A reviewer from a different model family is our next step.
@@ -44,7 +44,7 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 - **"Why a graph?"** (TuringDB's slide) SQL rebuilds every link at query time, and vector search only finds similar text. The graph stores the links, so the agent can follow them.
 
 ## Before you say it
-- "8 out of 8" re-scored at 16:50 from `modal_eval/results/*.json` with `score.py`: all 116/116, 0 wrongly flagged, 156 to 205 s, $0.66 to $0.92. Say "all 5 incidents, 3 runs each" only if Rick shows the run files (14:47 to 14:52); they are not on this machine.
+- "10 out of 10": 8 re-scored at 16:50 from `modal_eval/results/*.json` with `score.py`, plus 2 fresh runs at 16:59 on commit 11cb5a2 (`modal-165956.json`): all 116/116, 0 wrongly flagged, 156 to 208 s, $0.66 to $0.96. Say "all 5 incidents, 3 runs each" only if Rick shows the run files (14:47 to 14:52); they are not on this machine.
 
 ## Phrases to use (from today's talks)
 - TuringDB: "follows the trail", "sees knock-on effects", "works across silos", "time travel".
