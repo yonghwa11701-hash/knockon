@@ -24,7 +24,7 @@ Contaminated ethylene from a supplier, May 2026:
 - Every lot is scored by `score.py`, which resolves each id through the graph.
 
 ## Results: all 5 planted incidents, blind (12 Dec, 14:47 to 14:49)
-**Earlier runs, before the stricter cited-ID check added at 15:11. Their run files are not in this repo and these figures have not been re-verified.** The later ethylene run under the stricter check is in the headline above (11 of 12 supported, 217 s).
+**Earlier runs, before the stricter cited-ID check added at 15:11. All 15 run files are saved in [evidence/readme-15-runs/](evidence/readme-15-runs/) and re-scored with the current `score.py` (`rescore-174702.json`); their reviewer verdicts predate the stricter check and have not been re-reviewed.** The later ethylene run under the stricter check is in the headline above (11 of 12 supported, 217 s).
 One plain-English prompt per incident, naming no answer (prompts below). Each finding comes with a filtered evidence query.
 The reviewer re-runs that query and supports the finding only if the rows prove it. Scored by `eval.py` against `score.py`'s answer keys.
 
@@ -45,7 +45,7 @@ Each of these runs took 90 to 250 s and cost about $0.40 to $1.20 of plan usage 
 What didn't work, honestly:
 - **EUDR, 121 extra lots:** these were made from palm alcohol received *before* the dataset's EUDR date (30 Dec 2025) but shipped to the EU *after* it. The agent applied the date to the shipment; the answer key applies it to raw-material receipt. A person should decide which reading applies. A later Modal run (16:19, `modal_eval/results/modal-161952.json`) over-flagged **659** lots (1,086 found, 427/427 correct): it said the EUDR start date is not in the graph and applied none to the palm-alcohol supplier's lots. The other 3 incidents in that batch were exact (3/3, 5/5, 51/51).
 - **TEA, 2 findings unsupported:** the reviewer judged that their evidence rows didn't fully prove the summary.
-- **Wording matters:** a vaguer EUDR run at 14:40 found the right supply chain but counted 1,086 lots, and an earlier run that didn't list codes could not be scored. Every run is in `runs/` (not in git), scored with `eval.py --score`.
+- **Wording matters:** a vaguer EUDR run at 14:40 found the right supply chain but counted 1,086 lots, and an earlier run that didn't list codes could not be scored. The 15 table runs are in `evidence/readme-15-runs/`; earlier exploratory runs are in `runs/` (not in git), scored with `eval.py --score`.
 - Synthetic data, with stories planted by the dataset author, not us: one company, five incidents.
 
 ## Repeated runs on Modal and negative control (12 Dec, batches starting at 15:39 and 16:59)

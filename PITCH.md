@@ -14,7 +14,7 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 ## 0:45 What a lot list misses (20 s)
 "And batches are only half of it. A where-used report would give you lot numbers. Knock-on also finds what the auditor will ask about: **8 batches released under concession** after failing colour tests, **13 downgraded batches still shipped**, 7 customer complaints already closed, and a CAPA marked 'effective' while 2 deviations are still open."
 
-## 1:05 How (15 s), click one finding card, open its evidence, press **Approve** (on the hosted link it shows "demo only, not saved"; say "on our laptop this saves a commit in the graph")
+## 1:05 How (15 s), click one finding card, open its evidence, press **Approve** (on the hosted link it shows "demo only, not saved"; say "locally, our review workflow saves each approved session as a commit in TuringDB via writeback.py")
 "So how do we find all that? One agent follows the trail across the plant's records in TuringDB. A second agent and plain code checks re-check every record it cites. A person approves each finding, and every decision is saved for the audit."
 
 ## 1:20 What we found (20 s)
@@ -58,7 +58,7 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 - EUDR fines "at least 4% of EU turnover" = maximum fine floor, Article 25 [V, `sources/eudr-regulation-2023-1115.pdf`]. Not in the spoken pitch: we over-flag on EUDR.
 - "40 errors, all 40 rejected": a 41st planted 'fake' citation turned out to be real (the query does return ssite:halvard:0), so never say 41.
 - "About three minutes" and "under a dollar a run" = the 10 Modal runs (156 to 208 s; $0.66 to $0.96, mean $0.80). Other runs took up to 357 s and cost up to $1.40.
-- "10 out of 10": 8 re-scored at 16:50 from `modal_eval/results/*.json` with `score.py`, plus 2 fresh runs at 16:59 on commit 11cb5a2 (`modal-165956.json`): all 116/116, 0 wrongly flagged, 156 to 208 s, $0.66 to $0.96. Say "all 5 incidents, 3 runs each" only if Rick shows the run files (14:47 to 14:52); they are not on this machine.
+- "10 out of 10": 8 re-scored at 16:50 from `modal_eval/results/*.json` with `score.py`, plus 2 fresh runs at 16:59 on commit 11cb5a2 (`modal-165956.json`): all 116/116, 0 wrongly flagged, 156 to 208 s, $0.66 to $0.96. The 15 runs across all 5 incidents (14:47 to 14:52) are saved in `evidence/readme-15-runs/` (re-scored in `rescore-174702.json`; reviewer verdicts predate the 15:11 stricter check).
 
 ## Phrases to use (from today's talks)
 - TuringDB: "follows the trail", "sees knock-on effects", "works across silos", "time travel".

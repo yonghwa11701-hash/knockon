@@ -32,7 +32,8 @@ After an incident, a lab check alone caught 20 of the 116 affected lots in Turin
 **Links:**
 - Live demo: https://ai-work--knockon-web-web.us-east.modal.run
 - 3D plant tour: https://ai-work--knockon-web-web.us-east.modal.run/plant.html
+- Pitch deck: https://ai-work--knockon-web-web.us-east.modal.run/pitch.html
 - Repo: https://github.com/yonghwa11701-hash/knockon (public)
-- Video: [add after recording]
+- Video: https://youtu.be/9rU1Oq3e2os
 
 **Team:** Yong Hwa Hong (pitch, UI, evaluation), Rick Sarkar (agents, reviewer, eval), Hein (hosting, write-back, replay).
