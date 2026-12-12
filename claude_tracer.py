@@ -3,7 +3,7 @@ a read-only query script. No file reading, so it cannot see the dataset README.
 
   python claude_tracer.py "incident text"      -> runs/run-HHMMSS.json (same format as tracer.py)
 """
-import json, subprocess, sys, time, re
+import json, os, subprocess, sys, time, re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -71,7 +71,7 @@ def run(incident: str, model: str = "opus") -> Path:
                            "outcome": f["outcome"], "confidence": f["confidence"], "severity": f["severity"],
                            "review_status": "pending_review", "at": time.strftime("%Y-%m-%dT%H:%M:%S")}}
                 for i, f in enumerate(res.get("findings", []))]
-    p = HERE / "runs" / f"run-{time.strftime('%H%M%S')}.json"
+    p = HERE / "runs" / f"run-{time.strftime('%H%M%S')}-{os.getpid()}.json"
     p.write_text(json.dumps({"incident": incident, "answer": res.get("verdict", ""), "counts": res.get("counts"),
                              "affected_lot_codes": res.get("affected_lot_codes", []), "not_confirmed": res.get("not_confirmed", []),
                              "findings": findings, "engine": "claude -p (no API key)", "seconds": round(time.time() - t0),

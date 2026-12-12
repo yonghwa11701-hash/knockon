@@ -151,7 +151,7 @@ def record_agent_action(record_sid: str, step_code: str, kind: str, summary: str
 def save_run(question: str, answer: str) -> Path:
     import json
     OUT.mkdir(exist_ok=True)
-    p = OUT / f"run-{time.strftime('%H%M%S')}.json"
+    p = OUT / f"run-{time.strftime('%H%M%S')}-{os.getpid()}.json"
     p.write_text(json.dumps({"incident": question, "answer": answer, "findings": PENDING}, indent=2, default=str))
     return p
 
