@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Knock-on · pitch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#16191E;--paper:#F7F5F0;--soft:#4A5260;--accent:#ED531C;--line:#DCD7CC;--dsoft:#C9CDD4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:128px;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.slide.on{opacity:1;pointer-events:auto}
+.dark{background:var(--ink);color:var(--paper)}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:150px;line-height:1;font-weight:700}
+h2{font-size:72px;line-height:1.08;font-weight:700;max-width:1600px}
+h3{font-size:32px;font-weight:600}
+p{margin:0;font-size:32px;line-height:1.4;color:var(--soft)}
+.dark p{color:var(--dsoft)}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:32px}
+.lead{font-size:44px;line-height:1.3;color:var(--ink);margin-top:40px;max-width:1560px}
+.dark .lead{color:var(--paper)}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:260px;line-height:.95;font-weight:700;color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:2px solid var(--line)}
+.dark .stats{border-top-color:#3A3F47}
+.stat{padding:32px 32px 0 0}
+.num{font-family:'Space Grotesk',Arial,sans-serif;font-size:80px;font-weight:700;line-height:1.1}
+.lbl{font-size:26px;color:var(--soft);margin-top:8px}
+.dark .lbl{color:var(--dsoft)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px}
+.card{background:#FDFCFA;border:2px solid var(--line);border-radius:16px;padding:36px 40px}
+.card .num{font-size:60px;color:var(--accent)}
+.card p{font-size:30px;color:var(--ink);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px}
+.step{border-top:6px solid var(--accent);padding-top:28px}
+.step p{font-size:30px;margin-top:16px}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--soft);display:flex;justify-content:space-between}
+.dark .foot{color:var(--dsoft)}
+.on .rise{animation:rise .6s ease-out both}
+.d1{animation-delay:.15s!important}.d2{animation-delay:.3s!important}.d3{animation-delay:.45s!important}.d4{animation-delay:.6s!important}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+a{color:inherit}
+#nav{position:fixed;right:20px;bottom:16px;font:600 14px Inter,Arial,sans-serif;color:#8A9099;z-index:5}
+#nav button{background:none;border:1px solid #3A3F47;color:#C9CDD4;border-radius:6px;padding:6px 12px;margin-left:6px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide dark" style="justify-content:center">
+<p class="eyebrow">Orchestra Hackathon · Enterprise track</p>
+<h1 class="rise">Knock-on</h1>
+<p class="lead rise d1" style="color:#C9CDD4">When something goes wrong in a chemical plant, find everything it touched, with the evidence for each.</p>
+<div class="foot"><span>Yong Hwa Hong · Rick Sarkar · Hein</span><span>Built on TuringDB, Claude and Modal</span></div>
+</section>
+
+<section class="slide">
+<p class="eyebrow">The incident</p>
+<h2>“The ethylene we sold you in May was contaminated.”</h2>
+<p class="lead">Which customers do you call, and can you show an auditor why?</p>
+<div class="foot"><span>Supplier converter upset, May 2026 · TuringDB’s synthetic chemical company (Norvane)</span><span>2</span></div>
+</section>
+
+<section class="slide">
+<p class="eyebrow">Today: the quick check</p>
+<div style="display:flex;gap:72px;align-items:flex-end;margin-top:24px">
+<div class="big rise">22</div>
+<p class="lead rise d1" style="margin:0 0 24px">batches with a failed lab test.<br><b>2 of them aren’t even affected.</b></p>
+</div>
+<p class="lead">Notify those customers, close the non-conformance, done.</p>
+<div class="foot"><span>Obvious check: lots that failed a lab test · score.py</span><span>3</span></div>
+</section>
+
+<section class="slide dark">
+<p class="eyebrow">The real reach</p>
+<h2>The bad ethylene went into 18 intermediate batches, and from those into 98 finished ones.</h2>
+<div class="stats">
+<div class="stat rise"><div class="num" style="color:var(--accent)">116</div><div class="lbl">affected batches</div></div>
+<div class="stat rise d1"><div class="num">226</div><div class="lbl">shipments</div></div>
+<div class="stat rise d2"><div class="num">157</div><div class="lbl">customer sites</div></div>
+<div class="stat rise d3"><div class="num">20</div><div class="lbl">countries</div></div>
+</div>
+<p class="lead" style="margin-top:72px">The quick check misses <b style="color:#ED531C">96</b> of them: more than four in every five.</p>
+<div class="foot"><span>Computed from the graph · score.py, web/data.json</span><span>4</span></div>
+</section>
+
+<section class="slide">
+<p class="eyebrow">What a lot list misses</p>
+<h2>A where-used report gives lot numbers. The auditor asks about these.</h2>
+<div class="cards">
+<div class="card rise"><div class="num">8</div><p>batches released under concession after failing colour tests</p></div>
+<div class="card rise d1"><div class="num">13</div><p>downgraded batches still shipped</p></div>
+<div class="card rise d2"><div class="num">7</div><p>customer complaints, already closed</p></div>
+<div class="card rise d3"><div class="num">2</div><p>deviations still open while the CAPA is marked “effective”</p></div>
+</div>
+<div class="foot"><span>Findings 6, 7, 9, 10 of the 15:41 run, each supported by the reviewer · evidence/run-154115</span><span>5</span></div>
+</section>
+
+<section class="slide">
+<p class="eyebrow">How it works</p>
+<h2>An agent proposes. Code and a reviewer check. A person decides.</h2>
+<div class="steps">
+<div class="step rise"><h3>1 · Trace</h3><p>One agent follows the trail across the plant’s records in TuringDB, read-only, from a two-line incident report.</p></div>
+<div class="step rise d1"><h3>2 · Check</h3><p>Plain code checks every cited ID. A second agent re-runs each evidence query. Anything unproven is marked “not proven”.</p></div>
+<div class="step rise d2"><h3>3 · Decide</h3><p>A quality lead approves or rejects each finding. Each decision is a commit in the graph, so an auditor can go back.</p></div>
+</div>
+<div class="foot"><span>claude_tracer.py · reviewer.py · writeback.py</span><span>6</span></div>
+</section>
+
+<section class="slide dark">
+<p class="eyebrow">What we found · answer key hidden</p>
+<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:24px">
+<div class="stat rise"><div class="num" style="color:var(--accent)">10 / 10</div><div class="lbl">completed runs found all 116 batches, none wrongly flagged</div></div>
+<div class="stat rise d1"><div class="num">~3 min</div><div class="lbl">per run, under $1 each</div></div>
+<div class="stat rise d2"><div class="num">40 / 40</div><div class="lbl">planted errors rejected by the checker</div></div>
+</div>
+<p class="lead" style="margin-top:72px">Honest limits: TuringDB’s synthetic company, one incident repeated; the reviewer is also Claude. On the deforestation rule one run over-flagged 659 lots.</p>
+<div class="foot"><span>Modal runs: Wilson 95% interval 0.72–1.00 · modal_eval/README.md, evidence/</span><span>7</span></div>
+</section>
+
+<section class="slide">
+<p class="eyebrow">Market and ambition</p>
+<h2>Start with quality leads in chemicals, a roughly five-trillion-euro industry.</h2>
+<p class="lead">Then anyone who ships batches: food, pharma, batteries. The layer every manufacturer uses to answer <b>“what did this touch, and how do we know?”</b></p>
+<div class="foot"><span>Cefic 2026: Europe €621 bn = 12.7% of world chemical sales (world total estimated) · buyer not yet validated</span><span>8</span></div>
+</section>
+
+<section class="slide dark" style="justify-content:center">
+<h1 class="rise" style="font-size:120px">Knock-on</h1>
+<p class="lead rise d1" style="color:#C9CDD4">Find everything it touched, with the evidence for each.</p>
+<p class="lead rise d2" style="font-size:32px;color:#C9CDD4;margin-top:64px">Demo: <a href="./">ai-work--knockon-web-web.us-east.modal.run</a> · 3D tour: <a href="plant.html">/plant.html</a><br>Code: github.com/yonghwa11701-hash/knockon</p>
+</section>
+
+</div>
+<div id="nav"><span id="count"></span><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><button id="fs" aria-label="Full screen">⛶</button></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+const stage=document.getElementById('stage');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));document.getElementById('count').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1);}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1);}if(e.key==='f')document.documentElement.requestFullscreen?.();});
+document.getElementById('next').onclick=()=>show(i+1);document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('fs').onclick=()=>document.documentElement.requestFullscreen?.();
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+stage.addEventListener('click',e=>{if(e.target.closest('a'))return;show(i+(e.clientX>innerWidth/2?1:-1));});
+fit();show(i);
+</script>
+</body>
+</html>
