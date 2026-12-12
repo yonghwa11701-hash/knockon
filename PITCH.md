@@ -53,8 +53,8 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 
 ## Before you say it
 - "8 released under concession, 13 downgraded still shipped, 7 complaints closed, CAPA 'effective' with 2 open deviations": findings 6, 7, 9, 10 of the 15:41 strict-review run (`evidence/run-154115-ethylene-strict-review.json`), all supported by the reviewer. Finding 11 (CWC export declarations) was NOT proven, so it is not in the pitch.
-- "Five-trillion-euro industry": Cefic, world chemical sales EUR 5,434 bn in 2022 [V2, search snippet; PDF not yet saved]. Sources folder: `/Users/yonghwahong/hackathon/Phoenix /Sources for pitch numbers (12 Dec 2026)/`.
-- EUDR fines "at least 4% of EU turnover" = maximum fine floor, Article 25 [V, EUR-Lex PDF in the sources folder]. Not in the spoken pitch: we over-flag on EUDR.
+- "Five-trillion-euro industry": Cefic, world chemical sales EUR 5,434 bn in 2022 [V2, search snippet; PDF not yet saved]. Sources: `sources/README.md`.
+- EUDR fines "at least 4% of EU turnover" = maximum fine floor, Article 25 [V, `sources/eudr-regulation-2023-1115.pdf`]. Not in the spoken pitch: we over-flag on EUDR.
 - "40 errors, all 40 rejected": a 41st planted 'fake' citation turned out to be real (the query does return ssite:halvard:0), so never say 41.
 - "About three minutes" and "under a dollar a run" = the 10 Modal runs (156 to 208 s; $0.66 to $0.96, mean $0.80). Other runs took up to 357 s and cost up to $1.40.
 - "10 out of 10": 8 re-scored at 16:50 from `modal_eval/results/*.json` with `score.py`, plus 2 fresh runs at 16:59 on commit 11cb5a2 (`modal-165956.json`): all 116/116, 0 wrongly flagged, 156 to 208 s, $0.66 to $0.96. Say "all 5 incidents, 3 runs each" only if Rick shows the run files (14:47 to 14:52); they are not on this machine.
