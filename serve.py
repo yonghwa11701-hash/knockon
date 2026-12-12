@@ -1,5 +1,5 @@
 """Knock-on page server. Run from the orchestra-datasets folder:
-   uv run --group agent python /Users/yonghwahong/hackathon/knockon/serve.py   ->  http://localhost:8765
+   uv run --group agent python serve.py   ->  http://localhost:8765
 """
 import json, subprocess, sys, time
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
