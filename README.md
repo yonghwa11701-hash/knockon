@@ -17,13 +17,14 @@ Contaminated ethylene from a supplier, May 2026:
 - The obvious check (lots that failed a lab test) finds **22 lots** and 52 customer sites.
 - The real recall reach is **116 lots**, in **226 shipments** to **157 customer sites** in 20 countries.
 - The obvious check finds 20 of the 116, so **96 affected lots go unflagged** (recall 0.17).
-- **The agent, blind** (no README, read-only access), found **116 of 116 with 0 wrongly flagged**.
-  - Fresh run under the stricter reviewer (15:41, 217 s): the reviewer supported **11 of 12** findings and marked the 12th (CWC export declarations) *not proven*. File: `evidence/run-154115-ethylene-strict-review.json`.
+- **The agent, blind** (no README, read-only access), found **116 of 116 with 0 wrongly flagged** on this one planted incident.
+  - Fresh run under the stricter reviewer (15:41, 217 s): the reviewer supported **11 of 12** findings and marked one (finding 11, CWC export declarations) *not proven*. File: `evidence/run-154115-ethylene-strict-review.json`.
   - **8 more fresh runs on Modal: 8 of 8 found all 116** (Wilson 95% interval 0.68 to 1.00). See `modal_eval/README.md`.
   - The demo replays an earlier run (14:41, `web/recorded-run.json`). Its reviewer supported 12 of 12 at the time; 7 of 12 pass the stricter cited-ID check added at 15:11 (findings 1, 2, 4, 11 and 12 cite IDs their query did not return).
 - Every lot is scored by `score.py`, which resolves each id through the graph.
 
 ## Results: all 5 planted incidents, blind (12 Dec, 14:47 to 14:49)
+**Earlier runs, before the stricter cited-ID check added at 15:11. Their run files are not in this repo and these figures have not been re-verified.** The later ethylene run under the stricter check is in the headline above (11 of 12 supported, 217 s).
 One plain-English prompt per incident, naming no answer (prompts below). Each finding comes with a filtered evidence query.
 The reviewer re-runs that query and supports the finding only if the rows prove it. Scored by `eval.py` against `score.py`'s answer keys.
 
@@ -39,10 +40,10 @@ The reviewer re-runs that query and supports the finding only if the rows prove 
 
 **Repeated 3 times per incident (15 runs, same prompts, 14:47 to 14:52): every run found every affected item (recall 1.00 in 15 of 15; EUDR over-flagged 121 lots in 2 of 3 runs).**
 Reviewer: 132 of 144 findings supported (92%); the weakest run had 5 of 9 (compressor trip). EUDR flagged the same 121 extra lots in 2 of 3 runs and none in the third.
-Each run took 90 to 250 s and cost about $0.40 to $1.20 of plan usage.
+Each of these runs took 90 to 250 s and cost about $0.40 to $1.20 of plan usage (as recorded at the time). Runs saved in this repo cost $0.28 to $1.40.
 
 What didn't work, honestly:
-- **EUDR, 121 extra lots:** these were made from palm alcohol received *before* the 30 Dec 2025 EUDR date but shipped to the EU *after* it. The agent applied the date to the shipment; the answer key applies it to raw-material receipt. A person should decide which reading applies.
+- **EUDR, 121 extra lots:** these were made from palm alcohol received *before* the dataset's EUDR date (30 Dec 2025) but shipped to the EU *after* it. The agent applied the date to the shipment; the answer key applies it to raw-material receipt. A person should decide which reading applies.
 - **TEA, 2 findings unsupported:** the reviewer judged that their evidence rows didn't fully prove the summary.
 - **Wording matters:** a vaguer EUDR run at 14:40 found the right supply chain but counted 1,086 lots, and an earlier run that didn't list codes could not be scored. Every run is in `runs/` (not in git), scored with `eval.py --score`.
 - Synthetic data, with stories planted by the dataset author, not us: one company, five incidents.
