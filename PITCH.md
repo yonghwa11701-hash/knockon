@@ -9,16 +9,16 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 "The quick check starts from the batches with a failed lab test. That's **22 batches**, and 2 of those aren't even affected. Notify those customers, close the non-conformance, done."
 
 ## 0:25 Reveal (20 s), click **Knock-on**
-"But the bad ethylene went into 18 intermediate batches, and from those into 98 finished ones: **116 affected batches, 226 shipments, 157 customer sites, 20 countries**. The quick check misses **96** of them: more than four in every five."
+"But the bad ethylene went into 18 intermediate batches, and from those into 98 finished ones: **116 affected batches, 226 shipments, 157 customer sites, 20 countries**. The quick check misses **96** of them: more than four in every five. **61 of those already shipped, to 123 customer sites nobody would call.**"
 
 ## 0:45 What a lot list misses (20 s)
-"A where-used report would give you lot numbers. Knock-on also finds what the auditor will ask about: **8 batches released under concession** after failing colour tests, **13 downgraded batches still shipped**, 7 customer complaints already closed, and a CAPA marked 'effective' while 2 deviations are still open."
+"And batches are only half of it. A where-used report would give you lot numbers. Knock-on also finds what the auditor will ask about: **8 batches released under concession** after failing colour tests, **13 downgraded batches still shipped**, 7 customer complaints already closed, and a CAPA marked 'effective' while 2 deviations are still open."
 
-## 1:05 How (15 s)
-"One agent follows the trail across the plant's records in TuringDB. A second agent and plain code checks re-check every record it cites. A person approves each finding, and every decision is saved for the audit."
+## 1:05 How (15 s), click one finding card, open its evidence, press **Approve** (on the hosted link it shows "demo only, not saved"; say "on our laptop this saves a commit in the graph")
+"So how do we find all that? One agent follows the trail across the plant's records in TuringDB. A second agent and plain code checks re-check every record it cites. A person approves each finding, and every decision is saved for the audit."
 
 ## 1:20 What we found (20 s)
-"On TuringDB's synthetic chemical company, with the answer key hidden, it found **all 116 batches** in **all 10 completed runs**, none wrongly, in about three minutes, for under a dollar. We planted **40 errors** in its findings: the checker **rejected all 40**."
+"Does it work? On TuringDB's synthetic chemical company, with the answer key hidden, it found **all 116 batches** in **all 10 completed runs**, none wrongly, in about three minutes, for under a dollar. We planted **40 errors** in its findings: the checker **rejected all 40**."
 
 ## 1:40 Market and ambition (15 s)
 "We start with quality leads in chemicals, a **five-trillion-euro** industry. Then anyone who ships batches: food, pharma, batteries. Our goal: the layer every manufacturer uses to answer 'what did this touch, and how do we know?'"
@@ -52,7 +52,8 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 - **"Why a graph?"** (TuringDB's slide) SQL rebuilds every link at query time, and vector search only finds similar text. The graph stores the links, so the agent can follow them.
 
 ## Before you say it
-- "8 released under concession, 13 downgraded still shipped, 7 complaints closed, CAPA 'effective' with 2 open deviations": findings 6, 7, 9, 10 of the 15:41 strict-review run (`evidence/run-154115-ethylene-strict-review.json`), all supported by the reviewer. Finding 11 (CWC export declarations) was NOT proven, so it is not in the pitch.
+- "8 released under concession, 13 downgraded still shipped, 7 complaints closed, CAPA 'effective' with 2 open deviations": findings 6, 7, 9, 10 of the 15:41 strict-review run (`evidence/run-154115-ethylene-strict-review.json`), all supported by the reviewer. Finding 11 (CWC export declarations) was NOT proven in that run (its query left out the CWC columns). With them added by the team, the same reviewer supports it (`evidence/rereview-export-cwc-README.md`), but the agent did not prove it, so it stays out of the pitch. If asked: "the claim was true; the agent's evidence left out two columns; the reviewer caught it."
+- "61 of those already shipped, to 123 customer sites": recomputed 18:08 from `web/data.json` (96 missed lots: 61 shipped, 123 distinct sites, 19 countries; matches SUBMISSION.md) [V].
 - "Five-trillion-euro industry": derived from Cefic 2026 Facts and Figures: Europe €621 bn = 12.7% of global chemical sales, so about €4.9 trillion worldwide [V for the two inputs; total derived]. If pressed: "Europe alone is over 600 billion euros, about an eighth of the world." Sources: `sources/README.md`.
 - EUDR fines "at least 4% of EU turnover" = maximum fine floor, Article 25 [V, `sources/eudr-regulation-2023-1115.pdf`]. Not in the spoken pitch: we over-flag on EUDR.
 - "40 errors, all 40 rejected": a 41st planted 'fake' citation turned out to be real (the query does return ssite:halvard:0), so never say 41.
