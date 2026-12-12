@@ -88,7 +88,6 @@ $("jump").onclick=jumpToFindings;
 // Hosted static copy (Modal/Vercel) has no /run server: show that on the button instead of after a click.
 const HOSTED=!["localhost","127.0.0.1",""].includes(location.hostname);
 if(HOSTED) {
-  $("bRun").lastChild.textContent="Run live (local only)";
   $("bRun").title="Live runs need our local server with TuringDB and model access (about 3 minutes). This hosted copy plays recorded runs.";
 }
 function controls() {
