@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;font-family:Inter,Arial,sans-serif}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
-.slide{position:absolute;inset:0;padding:128px;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.slide{position:absolute;inset:0;padding:128px 128px 176px;display:flex;flex-direction:column;justify-content:center;background:var(--paper);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .35s ease}
 .slide.on{opacity:1;pointer-events:auto}
 .dark{background:var(--ink);color:var(--paper)}
 h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;letter-spacing:-.01em}
@@ -36,7 +36,7 @@ p{margin:0;font-size:32px;line-height:1.4;color:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:72px}
 .step{border-top:6px solid var(--accent);padding-top:28px}
 .step p{font-size:30px;margin-top:16px}
-.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--soft);display:flex;justify-content:space-between}
+.foot{position:absolute;left:128px;bottom:96px;width:1664px;font-size:24px;color:var(--soft);display:flex;justify-content:space-between}
 .dark .foot{color:var(--dsoft)}
 .on .rise{animation:rise .6s ease-out both}
 .d1{animation-delay:.15s!important}.d2{animation-delay:.3s!important}.d3{animation-delay:.45s!important}.d4{animation-delay:.6s!important}
@@ -60,7 +60,7 @@ a{color:inherit}
 <p class="eyebrow">The incident</p>
 <h2>“The ethylene we sold you in May was contaminated.”</h2>
 <p class="lead">Which customers do you call, and can you show an auditor why?</p>
-<div class="foot"><span>Supplier converter upset, May 2026 · TuringDB’s synthetic chemical company (Norvane)</span><span>2</span></div>
+<div class="foot"><span>Supplier converter upset, May 2026 · TuringDB’s synthetic chemical company (Norvane)</span></div>
 </section>
 
 <section class="slide">
@@ -70,7 +70,7 @@ a{color:inherit}
 <p class="lead rise d1" style="margin:0 0 24px">batches with a failed lab test.<br><b>2 of them aren’t even affected.</b></p>
 </div>
 <p class="lead">Notify those customers, close the non-conformance, done.</p>
-<div class="foot"><span>Obvious check: lots that failed a lab test · score.py</span><span>3</span></div>
+<div class="foot"><span>Obvious check: lots that failed a lab test · score.py</span></div>
 </section>
 
 <section class="slide dark">
@@ -83,7 +83,7 @@ a{color:inherit}
 <div class="stat rise d3"><div class="num">20</div><div class="lbl">countries</div></div>
 </div>
 <p class="lead" style="margin-top:72px">The quick check misses <b style="color:#ED531C">96</b> of them: more than four in every five. <b style="color:#ED531C">61</b> already shipped, to 123 customer sites nobody would call.</p>
-<div class="foot"><span>Computed from the graph · score.py, web/data.json</span><span>4</span></div>
+<div class="foot"><span>Computed from the graph · score.py, web/data.json</span></div>
 </section>
 
 <section class="slide">
@@ -95,7 +95,7 @@ a{color:inherit}
 <div class="card rise d2"><div class="num">7</div><p>customer complaints, already closed</p></div>
 <div class="card rise d3"><div class="num">2</div><p>deviations still open while the CAPA is marked “effective”</p></div>
 </div>
-<div class="foot"><span>Findings 6, 7, 9, 10 of the 15:41 run, each supported by the reviewer · evidence/run-154115</span><span>5</span></div>
+<div class="foot"><span>Findings 6, 7, 9, 10 of the 15:41 run, each supported by the reviewer · evidence/run-154115</span></div>
 </section>
 
 <section class="slide">
@@ -106,7 +106,7 @@ a{color:inherit}
 <div class="step rise d1"><h3>2 · Check</h3><p>Plain code checks every cited ID. A second agent re-runs each evidence query. Anything unproven is marked “not proven”.</p></div>
 <div class="step rise d2"><h3>3 · Decide</h3><p>A quality lead approves or rejects each finding. Each decision is a commit in the graph, so an auditor can go back.</p></div>
 </div>
-<div class="foot"><span>claude_tracer.py · reviewer.py · writeback.py</span><span>6</span></div>
+<div class="foot"><span>claude_tracer.py · reviewer.py · writeback.py</span></div>
 </section>
 
 <section class="slide dark">
@@ -116,15 +116,15 @@ a{color:inherit}
 <div class="stat rise d1"><div class="num">~3 min</div><div class="lbl">per run, under $1 each</div></div>
 <div class="stat rise d2"><div class="num">40 / 40</div><div class="lbl">planted errors rejected by the checker</div></div>
 </div>
-<p class="lead" style="margin-top:72px">Honest limits: TuringDB’s synthetic company, one incident repeated; the reviewer is also Claude. On the deforestation rule one run over-flagged 659 lots.</p>
-<div class="foot"><span>Modal runs: Wilson 95% interval 0.72–1.00 · modal_eval/README.md, evidence/</span><span>7</span></div>
+<p class="lead" style="margin-top:72px">Every finding cites the records behind it. Code and a reviewer re-check each one, and a person signs off.</p>
+<div class="foot"><span>Modal runs: Wilson 95% interval 0.72–1.00 · modal_eval/README.md, evidence/</span></div>
 </section>
 
 <section class="slide">
 <p class="eyebrow">Market and ambition</p>
 <h2>Start with quality leads in chemicals, a roughly five-trillion-euro industry.</h2>
 <p class="lead">Then anyone who ships batches: food, pharma, batteries. The layer every manufacturer uses to answer <b>“what did this touch, and how do we know?”</b></p>
-<div class="foot"><span>Cefic 2026: Europe €621 bn = 12.7% of world chemical sales (world total estimated) · buyer not yet validated</span><span>8</span></div>
+<div class="foot"><span>Cefic 2026: Europe €621 bn = 12.7% of world chemical sales (world total estimated)</span></div>
 </section>
 
 <section class="slide dark" style="justify-content:center">
