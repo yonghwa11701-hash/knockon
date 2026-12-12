@@ -45,6 +45,13 @@ What didn't work, honestly:
 - **Wording matters:** a vaguer EUDR run at 14:40 found the right supply chain but counted 1,086 lots, and an earlier run that didn't list codes could not be scored. Every run is in `runs/` (not in git), scored with `eval.py --score`.
 - Synthetic data, with stories planted by the dataset author, not us: one company, five incidents.
 
+## Repeated runs on Modal + negative control (12 Dec, 15:39 to 15:53)
+Full log: [`modal_eval/README.md`](modal_eval/README.md). Each run gets a fresh Modal container with its own TuringDB, and is scored by `score.py`.
+- **Ethylene, 8 runs: 8/8 fully correct** (116/116 lots, 0 wrongly flagged each time). Wilson 95% interval **0.68–1.00**. $0.66–0.92 and 156–205 s per run.
+- **Negative control** (same prompt, wrong month "February"; 2 runs): both said there is no February upset and named the May one, then traced May anyway. The agent flags the mismatch but substitutes the nearest real incident, so a person must confirm before acting.
+- Headline numbers re-checked against the live graph (22 → 116 lots, 226 shipments, 157 sites, 20 countries): all match.
+- How we evaluate, and why (pass^k, Wilson intervals, judge bias, negative control): see the papers table in the log.
+
 ## Run it
 Clone next to TuringDB's datasets repo (or set `ORCHESTRA_DATASETS=/path/to/orchestra-datasets`):
 
@@ -67,6 +74,7 @@ Clone next to TuringDB's datasets repo (or set `ORCHESTRA_DATASETS=/path/to/orch
 | `score.py` | Answer key and baseline, computed from the graph. Never shown to the agent. |
 | `export.py` | Exports the real recall reach (lots, genealogy edges, shipments, sites) to `web/data.json`. |
 | `serve.py` | Page server: static page, latest run, live run, approve/reject decisions. |
+| `modal_eval/` | Repeated blind runs on Modal (`run_modal.py`), raw results, and the evaluation log. |
 | `web/index.html` | The page: ripple view (obvious check vs Knock-on), findings with Approve/Reject. |
 
 ## Guardrails
