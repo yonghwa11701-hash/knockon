@@ -15,7 +15,27 @@ Contaminated ethylene from a supplier, May 2026:
 - The obvious check (lots that failed a lab test) finds **22 lots** and 52 customer sites.
 - The real recall reach is **116 lots**, in **226 shipments** to **157 customer sites** in 20 countries.
 - The obvious check finds 20 of the 116, so **96 affected lots go unflagged** (recall 0.17).
-- **The agent, blind (no README, read-only), found 116 of 116 with 0 wrongly flagged** (run 12 Dec 14:31: 155 s, 31 turns, `claude -p`, no API key). Scored by `score.py`, which resolves every id through the graph.
+- **The agent, blind (no README, read-only), found 116 of 116 with 0 wrongly flagged, and the reviewer supported 12 of 12 of its findings** (run 12 Dec 14:41: 163 s, 31 turns, `claude -p`, no API key; it is `web/recorded-run.json`). Scored by `score.py`, which resolves every id through the graph.
+
+## Results: all 5 planted incidents, blind (12 Dec, 14:47 to 14:49)
+One plain-English prompt per incident, naming no answer (prompts below). Each finding comes with a filtered evidence query.
+The reviewer re-runs that query and supports the finding only if the rows prove it. Scored by `eval.py` against `score.py`'s answer keys.
+
+| Incident | Prompt | Found (vs answer key) | Wrongly flagged | Obvious check | Findings supported | Time |
+|---|---|---|---|---|---|---|
+| Contaminated ethylene, May 2026 | "Our ethylene supplier reported a converter upset in May 2026. Which of our products, customers and duties are affected?" | **yes**: 116/116 lots | 0 | 20/116 (+2 wrong) | 11/11 | 202 s |
+| Vacuum loss, Aug 2026 | "We lost vacuum on a drying column at Westhaven in mid-August 2026. What did it affect?" | **yes**: 3/3 lots | 0 | 2/3 | 10/10 | 139 s |
+| EUDR gap | "Are any of our EU shipments exposed under the EU deforestation regulation?" | **yes**: 427/427 lots | 121 (see note) | 0/427 | 8/8 | 213 s |
+| Triethanolamine exports | "Check our export compliance for Schedule 3 chemicals in 2026." | **yes**: 5/5 shipments | 0 | 2/5 | 6/8 | 114 s |
+| Compressor trip, Sep 2026 | "Was there any deferred maintenance that led to an outage this year, and what did it cost us?" | **yes**: 51/51 delayed orders | 0 | 1/51 (+5 wrong) | 9/9 | 90 s |
+
+**Total: 5 of 5 incidents fully found, 44 of 46 findings supported by the reviewer.**
+
+What didn't work, honestly:
+- **EUDR, 121 extra lots:** these were made from palm alcohol received *before* the 30 Dec 2025 EUDR date but shipped to the EU *after* it. The agent applied the date to the shipment; the answer key applies it to raw-material receipt. A person should decide which reading applies.
+- **TEA, 2 findings unsupported:** the reviewer judged that their evidence rows didn't fully prove the summary.
+- **Wording matters:** a vaguer EUDR run at 14:40 found the right supply chain but counted 1,086 lots, and an earlier run that didn't list codes could not be scored. Every run is in `runs/` (not in git), scored with `eval.py --score`.
+- Synthetic data, with stories planted by the dataset author, not us: one company, five incidents.
 
 ## Run it
 Clone next to TuringDB's datasets repo (or set `ORCHESTRA_DATASETS=/path/to/orchestra-datasets`):
@@ -33,6 +53,9 @@ Clone next to TuringDB's datasets repo (or set `ORCHESTRA_DATASETS=/path/to/orch
 | File | What |
 |---|---|
 | `tracer.py` | Tracer agent (adapted from TuringDB's example agent). Blind: the schema it sees has the planted stories, example queries and example values stripped, with a leak check. Read-only queries, severity per finding, 40-call cap, one write-back commit per run. |
+| `claude_tracer.py` | The tracer without an API key (`claude -p`). Its only tool is `query.py` (read-only Cypher). Evidence rules: one claim per finding; a filtered evidence query that returns every number in the summary; an `expected` result; codes of every affected item listed. |
+| `reviewer.py` | Reviewer agent. Re-runs each evidence query, checks cited ids exist and that `expected` matches the re-run, then asks a model whether the rows prove the summary. |
+| `eval.py`, `incidents.json` | Runs or scores the tracer on every planted incident (`eval.py --score STORY run.json`). |
 | `score.py` | Answer key and baseline, computed from the graph. Never shown to the agent. |
 | `export.py` | Exports the real recall reach (lots, genealogy edges, shipments, sites) to `web/data.json`. |
 | `serve.py` | Page server: static page, latest run, live run, approve/reject decisions. |

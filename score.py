@@ -77,8 +77,11 @@ def agent_ids(run: dict, entity: str = "lot") -> set:
     return {i for i in ids if i}
 
 def score_run(run: dict, story: str) -> dict:
+    """Score what the agent listed as affected. Ids it only mentions in findings are a fallback for runs that list none:
+    findings also name items the agent cleared (e.g. TEA shipments whose certificate was received), which aren't flags."""
     entity = KEY[story].get("entity", "lot")
-    return score(resolve(agent_ids(run, entity), entity), KEY[story]["truth"])
+    listed = resolve(set(run.get("affected_lot_codes", [])), entity)
+    return score(listed or resolve(agent_ids(run, entity), entity), KEY[story]["truth"])
 
 def to_codes(ids) -> set:
     """Resolve whatever the agent named (sid like lot:X or a code) to Lot codes via the graph; non-lots are dropped."""
