@@ -20,6 +20,15 @@ KEY = {
   },
 }
 
+def to_codes(ids) -> set:
+    """Resolve whatever the agent named (sid like lot:X or a code) to Lot codes via the graph; non-lots are dropped."""
+    out = set()
+    for i in ids:
+        r = db.query("MATCH (l:Lot) WHERE l.sid = $i OR l.code = $i RETURN l.code AS c", {"i": i})
+        out |= set(r["c"].tolist()) if len(r) else set()
+    return out
+
+
 def score(found: set, truth: set) -> dict:
     hit = found & truth
     return {"found": len(found), "truth": len(truth), "correct": len(hit),
@@ -31,11 +40,7 @@ if __name__ == "__main__":
         print(k, "baseline:", score(v["baseline"], v["truth"]))
     if len(sys.argv) > 1:
         run = json.load(open(sys.argv[1]))
-        text = json.dumps(run)
         story = sys.argv[2] if len(sys.argv) > 2 else "s2_contaminated_ethylene"
-        truth = KEY[story]["truth"]
-        found = {c for c in truth | KEY[story]["baseline"] if c in text}
-        # lots the agent named that are NOT in truth: any lot-code-looking token
-        import re
-        named = set(re.findall(r"\b[A-Z]{2,6}-(?:WH|TM)-\d{4}-\d{4}\b|\bEO-(?:WH|TM)-\d{8}\b", text))
-        print("AGENT", story, score(named, truth))
+        named = to_codes(run.get("affected_lot_codes", []))
+        print("AGENT", story, score(named, KEY[story]["truth"]),
+              f"(+{len(run.get('affected_lot_codes', [])) - len(named)} non-lot ids, e.g. supplier raw lots, not scored)")

@@ -15,6 +15,7 @@ Contaminated ethylene from a supplier, May 2026:
 - The obvious check (lots that failed a lab test) finds **22 lots** and 52 customer sites.
 - The real recall reach is **116 lots**, in **226 shipments** to **157 customer sites** in 20 countries.
 - The obvious check finds 20 of the 116, so **96 affected lots go unflagged** (recall 0.17).
+- **The agent, blind (no README, read-only), found 116 of 116 with 0 wrongly flagged** (run 12 Dec 14:31: 155 s, 31 turns, `claude -p`, no API key). Scored by `score.py`, which resolves every id through the graph.
 
 ## Run it
 Clone next to TuringDB's datasets repo (or set `ORCHESTRA_DATASETS=/path/to/orchestra-datasets`):
