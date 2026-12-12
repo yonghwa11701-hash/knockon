@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knock-on · incident tracer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1b2230; --soft:#5b6472; --line:#d9dbe0; --paper:#f6f5f1; --card:#ffffff; --accent:#d9480f; --ok:#2f7d4f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; color:var(--ink); background:var(--paper); }
+  header { display:flex; align-items:stretch; border-bottom:1px solid var(--line); background:var(--card); }
+  .brand { padding:14px 22px; border-right:1px solid var(--line); min-width:250px; }
+  .brand b { font-size:22px; letter-spacing:-.3px; display:block; }
+  .brand span { color:var(--soft); font-size:13px; }
+  .tile { padding:12px 20px; border-right:1px solid var(--line); }
+  .tile small { color:var(--soft); font-size:12px; display:block; }
+  .tile strong { font-size:24px; font-weight:600; }
+  .tile em { font-style:normal; color:var(--soft); font-size:12px; display:block; }
+  .tile.hot strong { color:var(--accent); }
+  main { display:grid; grid-template-columns: 1fr 420px; height: calc(100vh - 74px); }
+  #stage { position:relative; padding:18px 22px; overflow:hidden; }
+  .toggle { display:inline-flex; border:1px solid var(--ink); border-radius:6px; overflow:hidden; }
+  .toggle button { border:0; background:var(--card); padding:8px 14px; font:inherit; cursor:pointer; }
+  .toggle button.on { background:var(--ink); color:#fff; }
+  .legend { display:inline-flex; gap:16px; margin-left:18px; color:var(--soft); font-size:13px; vertical-align:middle; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  svg { width:100%; height:calc(100% - 110px); display:block; }
+  .colhead { font-size:12px; fill:var(--soft); text-transform:uppercase; letter-spacing:.06em; }
+  .colnum { font-size:22px; font-weight:600; fill:var(--ink); }
+  .colnum.hot { fill:var(--accent); }
+  .caption { color:var(--soft); font-size:13px; margin-top:6px; }
+  aside { border-left:1px solid var(--line); background:var(--card); overflow-y:auto; padding:18px 20px; }
+  h2 { font-size:19px; margin:0 0 4px; }
+  .sub { color:var(--soft); font-size:13px; margin-bottom:14px; }
+  .incident { border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:16px; }
+  .incident p { margin:6px 0 12px; }
+  .btn { font:inherit; padding:8px 14px; border-radius:6px; cursor:pointer; border:1px solid var(--ink); background:var(--card); }
+  .btn.primary { background:var(--ink); color:#fff; }
+  .status { color:var(--soft); font-size:12px; margin-top:8px; min-height:16px; }
+  .finding { border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:10px; }
+  .finding.high { border-left:4px solid var(--accent); }
+  .sev { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--soft); }
+  .finding.high .sev { color:var(--accent); font-weight:600; }
+  .path { font-family: ui-monospace, Menlo, monospace; font-size:12px; color:var(--soft); margin:6px 0; word-break:break-word; }
+  .verdict { font-size:12px; margin:4px 0 8px; }
+  .actions button { margin-right:6px; }
+  .decided { font-size:12px; font-weight:600; }
+  .decided.approved { color:var(--ok); } .decided.rejected { color:var(--soft); }
+  .log { border-top:1px solid var(--line); margin-top:16px; padding-top:12px; font-size:13px; color:var(--soft); }
+  .log li { margin-bottom:4px; }
+  .empty { color:var(--soft); font-size:13px; border:1px dashed var(--line); border-radius:8px; padding:12px; }
+  .foot { position:absolute; bottom:10px; left:22px; color:var(--soft); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Knock-on</b><span>Norvane Chemicals · fictional data</span></div>
+  <div class="tile"><small>Lots to recall</small><strong id="tLots">–</strong><em id="tLotsNaive"></em></div>
+  <div class="tile hot"><small>Missed by the obvious check</small><strong id="tMissed">–</strong><em>affected lots with no failed test</em></div>
+  <div class="tile"><small>Shipments</small><strong id="tShips">–</strong><em id="tShipsNaive"></em></div>
+  <div class="tile"><small>Customer sites</small><strong id="tSites">–</strong><em id="tCountries"></em></div>
+  <div class="tile hot"><small>Need your decision</small><strong id="tDecide">0</strong></div>
+</header>
+<main>
+  <section id="stage">
+    <div>
+      <div class="toggle">
+        <button id="bNaive">Obvious check</button>
+        <button id="bFull" class="on">Knock-on</button>
+      </div>
+      <span class="legend">
+        <span><i class="dot" style="background:var(--ink)"></i>found by the obvious check (off-spec lots)</span>
+        <span><i class="dot" style="background:var(--accent)"></i>only found by tracing the genealogy</span>
+      </span>
+    </div>
+    <svg id="flow" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="caption" id="caption"></div>
+    <div class="foot">Every dot is a real record in the TuringDB graph petrochem_ops. Synthetic company; real substances and regulations.</div>
+  </section>
+  <aside>
+    <h2 id="incTitle">Incident</h2>
+    <div class="sub" id="incSub"></div>
+    <div class="incident">
+      <small class="sev">Reported by quality</small>
+      <p id="incPrompt"></p>
+      <button class="btn primary" id="bRun">Run agent live</button>
+      <button class="btn" id="bReplay">Play recorded run</button>
+      <div class="status" id="status"></div>
+    </div>
+    <h2 style="font-size:16px">Findings for review</h2>
+    <div class="sub">The tracer proposes; the reviewer checks each finding against the rule it cites; you decide. Nothing is acted on until you approve.</div>
+    <div id="findings"><div class="empty">No run loaded yet. Run the agent or play the recorded run.</div></div>
+    <div class="log"><b style="color:var(--ink)">Agent log</b><ul id="log"></ul></div>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let D, mode = "full", decisions = {};
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+
+async function load() {
+  D = (await (await fetch("data.json")).json()).incidents[0];
+  const naive = new Set(D.naive_lots);
+  const lots = new Set([...D.eo.map(l => l.code), ...D.finished.map(l => l.code)]);
+  const ships = new Set(D.shipments.map(s => s.ship)), sites = new Set(D.shipments.map(s => s.site));
+  const nShips = new Set(D.naive_shipments.map(s => s.ship)), nSites = new Set(D.naive_shipments.map(s => s.site));
+  const countries = new Set(D.shipments.map(s => s.country));
+  const missed = [...lots].filter(c => !naive.has(c)).length;
+  $("tLots").textContent = lots.size; $("tLotsNaive").textContent = `obvious check: ${naive.size}`;
+  $("tMissed").textContent = missed;
+  $("tShips").textContent = ships.size; $("tShipsNaive").textContent = `obvious check: ${nShips.size}`;
+  $("tSites").textContent = sites.size; $("tCountries").textContent = `${countries.size} countries · obvious check: ${nSites.size}`;
+  $("incTitle").textContent = D.title; $("incSub").textContent = `${D.date} · source: ${D.source.map(s => s.name).join(", ")}`;
+  $("incPrompt").textContent = "“" + D.prompt + "”";
+  D._naive = naive; D._nSites = nSites;
+  draw();
+}
+
+function column(items, x, h0, h1) { // place items evenly in a column
+  const n = items.length, step = (h1 - h0) / Math.max(n, 1);
+  return items.map((it, i) => ({ ...it, x, y: h0 + step * (i + 0.5) }));
+}
+
+function draw() {
+  const svg = $("flow"); svg.innerHTML = "";
+  const top = 70, bot = 540, naive = D._naive;
+  const src = column(D.source.map(s => ({ code: s.name })), 60, top, bot);
+  const raw = column(D.raw, 230, top, bot);
+  const eo = column(D.eo, 420, top, bot);
+  const fin = column([...D.finished].sort((a, b) => (naive.has(b.code) - naive.has(a.code)) || a.grade.localeCompare(b.grade)), 640, top, bot);
+  const siteList = [...new Set(D.shipments.map(s => s.site))].sort((a, b) => (D._nSites.has(b) - D._nSites.has(a)) || a.localeCompare(b));
+  const sites = column(siteList.map(s => ({ code: s })), 900, top, bot);
+  const pos = {}; [...src, ...raw, ...eo, ...fin, ...sites].forEach(n => pos[n.code] = n);
+
+  const heads = [[60, "Supplier", src.length], [230, "Ethylene lots", raw.length], [420, "EO lots", eo.length],
+                 [640, "Finished lots", fin.length], [900, "Customer sites", sites.length]];
+  heads.forEach(([x, t, n], i) => {
+    el("text", { x, y: 22, "text-anchor": "middle", class: "colhead" }, svg).textContent = t;
+    const shown = mode === "naive" ? ({ 3: fin.filter(f => naive.has(f.code)).length, 4: D._nSites.size, 2: eo.filter(f => naive.has(f.code)).length }[i] ?? n) : n;
+    el("text", { x, y: 50, "text-anchor": "middle", class: "colnum" + (mode === "full" && i >= 2 ? " hot" : "") }, svg).textContent = shown;
+  });
+
+  const g = el("g", {}, svg);
+  const link = (a, b, hot) => {
+    if (!a || !b) return;
+    const mx = (a.x + b.x) / 2;
+    el("path", { d: `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`, fill: "none",
+                 stroke: hot ? "var(--accent)" : "var(--ink)", "stroke-opacity": hot ? .18 : .28, "stroke-width": .8 }, g);
+  };
+  const isNaive = c => naive.has(c);
+  raw.forEach(r => link(src[0], r, false));
+  D.eo_raw.forEach(e => link(pos[e.b], pos[e.a], !isNaive(e.a)));
+  D.fin_eo.forEach(e => { const hot = !isNaive(e.a); if (mode === "naive" && hot) return; link(pos[e.b], pos[e.a], hot); });
+  D.shipments.forEach(s => { const hot = !isNaive(s.lot); if (mode === "naive" && hot) return; link(pos[s.lot], pos[s.site], hot); });
+
+  const dot = (n, hot, r = 3.2) => {
+    if (mode === "naive" && hot) { el("circle", { cx: n.x, cy: n.y, r, fill: "none", stroke: "var(--line)" }, svg); return; }
+    const c = el("circle", { cx: n.x, cy: n.y, r, fill: hot ? "var(--accent)" : "var(--ink)" }, svg);
+    el("title", {}, c).textContent = n.code + (n.grade ? ` · ${n.grade}` : "") + (n.day ? ` · ${n.day}` : "");
+  };
+  src.forEach(n => dot(n, false, 6)); raw.forEach(n => dot(n, false, 4));
+  eo.forEach(n => dot(n, !isNaive(n.code), 4)); fin.forEach(n => dot(n, !isNaive(n.code), 2.6));
+  sites.forEach(n => dot(n, !D._nSites.has(n.code), 2.2));
+
+  $("caption").textContent = mode === "naive"
+    ? `The obvious check: lots that failed a lab test (deviations under NC-2026-014). ${D._naive.size} lots, ${D._nSites.size} customer sites.`
+    : `Knock-on: every lot made from the contaminated ethylene, followed through the lot genealogy to every shipment and customer site.`;
+}
+
+$("bNaive").onclick = () => { mode = "naive"; $("bNaive").classList.add("on"); $("bFull").classList.remove("on"); draw(); };
+$("bFull").onclick = () => { mode = "full"; $("bFull").classList.add("on"); $("bNaive").classList.remove("on"); draw(); };
+
+function renderRun(run) {
+  const box = $("findings"); box.innerHTML = "";
+  const f = run.findings || [];
+  if (!f.length) { box.innerHTML = '<div class="empty">This run recorded no findings.</div>'; return; }
+  f.sort((a, b) => ({ high: 0, medium: 1, low: 2 }[a.props.severity] ?? 3) - ({ high: 0, medium: 1, low: 2 }[b.props.severity] ?? 3));
+  f.forEach(x => {
+    const p = x.props, d = document.createElement("div");
+    d.className = "finding " + (p.severity || "");
+    d.innerHTML = `<div class="sev">${p.severity || "unrated"} · ${p.kind} · confidence ${Math.round((p.confidence || 0) * 100)}%</div>
+      <div>${p.summary}</div>
+      <div class="path">on ${x.record} · step ${x.step}${x.cites.length ? " · cites " + x.cites.join(", ") : ""}</div>
+      <div class="verdict">${x.review ? (x.review.supported ? "Reviewer: supported. " : "Reviewer: NOT supported. ") + x.review.reason : "Reviewer: pending"}</div>
+      <div class="actions"></div>`;
+    const a = d.querySelector(".actions");
+    const show = () => { a.innerHTML = decisions[p.sid] ? `<span class="decided ${decisions[p.sid]}">${decisions[p.sid]}</span>` : ""; if (!decisions[p.sid]) addBtns(); count(); };
+    const addBtns = () => ["approve", "reject"].forEach(k => { const b = document.createElement("button"); b.className = "btn" + (k === "approve" ? " primary" : ""); b.textContent = k === "approve" ? "Approve" : "Reject";
+      b.onclick = () => { decisions[p.sid] = k + "d"; fetch("/decide", { method: "POST", body: JSON.stringify({ sid: p.sid, decision: k + "d" }) }).catch(() => {}); show(); }; a.appendChild(b); });
+    show(); box.appendChild(d);
+  });
+  $("log").innerHTML = (run.log || []).map(l => `<li>${l}</li>`).join("") || "<li>Run saved " + (run.saved || "") + "</li>";
+  count();
+}
+function count() { const n = document.querySelectorAll(".finding").length - Object.keys(decisions).length; $("tDecide").textContent = Math.max(n, 0); }
+
+$("bReplay").onclick = async () => {
+  $("status").textContent = "Loading the latest recorded run…";
+  try { const r = await fetch("/runs/latest.json"); if (!r.ok) throw 0; renderRun(await r.json()); $("status").textContent = "Recorded real run (replay)."; }
+  catch { $("status").textContent = "No recorded run yet."; }
+};
+$("bRun").onclick = async () => {
+  $("status").textContent = "Agent running on the live graph (read-only)…";
+  try { const r = await fetch("/run", { method: "POST", body: JSON.stringify({ prompt: D.prompt }) }); if (!r.ok) throw 0; renderRun(await r.json()); $("status").textContent = "Live run finished."; }
+  catch { $("status").textContent = "Couldn't reach the agent. Use the recorded run."; }
+};
+load();
+</script>
+</body>
+</html>

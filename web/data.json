@@ -1,0 +1,3260 @@
+{
+ "generated": "from TuringDB petrochem_ops, 12 Dec 2026",
+ "incidents": [
+  {
+   "id": "s2",
+   "title": "Contaminated ethylene from a supplier",
+   "date": "May 2026",
+   "prompt": "Our ethylene supplier reported a converter upset in May 2026. Which of our products, customers and duties are affected?",
+   "source": [
+    {
+     "name": "Halvard Rafnes cracker",
+     "incident": "Acetylene converter upset, May 2026",
+     "country": "NO"
+    }
+   ],
+   "raw": [
+    {
+     "code": "RM-00363",
+     "name": "ETHYLENE-TM-00363",
+     "day": "2026-05-15"
+    },
+    {
+     "code": "RM-00362",
+     "name": "ETHYLENE-TM-00362",
+     "day": "2026-05-12"
+    },
+    {
+     "code": "RM-00361",
+     "name": "ETHYLENE-TM-00361",
+     "day": "2026-05-09"
+    },
+    {
+     "code": "RM-00360",
+     "name": "ETHYLENE-TM-00360",
+     "day": "2026-05-07"
+    },
+    {
+     "code": "RM-00359",
+     "name": "ETHYLENE-TM-00359",
+     "day": "2026-05-06"
+    },
+    {
+     "code": "RM-00365",
+     "name": "ETHYLENE-TM-00365",
+     "day": "2026-05-19"
+    },
+    {
+     "code": "RM-00364",
+     "name": "ETHYLENE-TM-00364",
+     "day": "2026-05-17"
+    }
+   ],
+   "eo": [
+    {
+     "code": "EO-TM-20260516",
+     "grade": "EO intermediate",
+     "day": "2026-05-16"
+    },
+    {
+     "code": "EO-TM-20260515",
+     "grade": "EO intermediate",
+     "day": "2026-05-15"
+    },
+    {
+     "code": "EO-TM-20260514",
+     "grade": "EO intermediate",
+     "day": "2026-05-14"
+    },
+    {
+     "code": "EO-TM-20260518",
+     "grade": "EO intermediate",
+     "day": "2026-05-18"
+    },
+    {
+     "code": "EO-TM-20260513",
+     "grade": "EO intermediate",
+     "day": "2026-05-13"
+    },
+    {
+     "code": "EO-TM-20260512",
+     "grade": "EO intermediate",
+     "day": "2026-05-12"
+    },
+    {
+     "code": "EO-TM-20260509",
+     "grade": "EO intermediate",
+     "day": "2026-05-09"
+    },
+    {
+     "code": "EO-TM-20260510",
+     "grade": "EO intermediate",
+     "day": "2026-05-10"
+    },
+    {
+     "code": "EO-TM-20260511",
+     "grade": "EO intermediate",
+     "day": "2026-05-11"
+    },
+    {
+     "code": "EO-TM-20260508",
+     "grade": "EO intermediate",
+     "day": "2026-05-08"
+    },
+    {
+     "code": "EO-TM-20260507",
+     "grade": "EO intermediate",
+     "day": "2026-05-07"
+    },
+    {
+     "code": "EO-TM-20260506",
+     "grade": "EO intermediate",
+     "day": "2026-05-06"
+    },
+    {
+     "code": "EO-TM-20260521",
+     "grade": "EO intermediate",
+     "day": "2026-05-21"
+    },
+    {
+     "code": "EO-TM-20260519",
+     "grade": "EO intermediate",
+     "day": "2026-05-19"
+    },
+    {
+     "code": "EO-TM-20260520",
+     "grade": "EO intermediate",
+     "day": "2026-05-20"
+    },
+    {
+     "code": "EO-TM-20260522",
+     "grade": "EO intermediate",
+     "day": "2026-05-22"
+    },
+    {
+     "code": "EO-TM-20260525",
+     "grade": "EO intermediate",
+     "day": "2026-05-25"
+    },
+    {
+     "code": "EO-TM-20260517",
+     "grade": "EO intermediate",
+     "day": "2026-05-17"
+    }
+   ],
+   "finished": [
+    {
+     "code": "AE7-TM-2605-1022",
+     "grade": "ae7",
+     "day": "2026-05-26"
+    },
+    {
+     "code": "AE7-TM-2605-1020",
+     "grade": "ae7",
+     "day": "2026-05-25"
+    },
+    {
+     "code": "MEGAG-TM-2605-0146",
+     "grade": "meg_ag",
+     "day": "2026-05-25"
+    },
+    {
+     "code": "MEA99-TM-2605-0292",
+     "grade": "mea_99",
+     "day": "2026-05-26"
+    },
+    {
+     "code": "TEA99-TM-2605-0146",
+     "grade": "tea_99",
+     "day": "2026-05-25"
+    },
+    {
+     "code": "AE3-TM-2605-0511",
+     "grade": "ae3",
+     "day": "2026-05-26"
+    },
+    {
+     "code": "AE7-TM-2605-1021",
+     "grade": "ae7",
+     "day": "2026-05-26"
+    },
+    {
+     "code": "AE7-TM-2605-1018",
+     "grade": "ae7",
+     "day": "2026-05-25"
+    },
+    {
+     "code": "AE3-TM-2605-0510",
+     "grade": "ae3",
+     "day": "2026-05-25"
+    },
+    {
+     "code": "AE7-TM-2605-1019",
+     "grade": "ae7",
+     "day": "2026-05-25"
+    },
+    {
+     "code": "MEGFG-TM-2605-0292",
+     "grade": "meg_fg",
+     "day": "2026-05-25"
+    },
+    {
+     "code": "MEA99-TM-2605-0290",
+     "grade": "mea_99",
+     "day": "2026-05-23"
+    },
+    {
+     "code": "TEA99-TM-2605-0145",
+     "grade": "tea_99",
+     "day": "2026-05-22"
+    },
+    {
+     "code": "AE7-TM-2605-1013",
+     "grade": "ae7",
+     "day": "2026-05-22"
+    },
+    {
+     "code": "AE3-TM-2605-0508",
+     "grade": "ae3",
+     "day": "2026-05-23"
+    },
+    {
+     "code": "AE7-TM-2605-1015",
+     "grade": "ae7",
+     "day": "2026-05-23"
+    },
+    {
+     "code": "AE3-TM-2605-0507",
+     "grade": "ae3",
+     "day": "2026-05-22"
+    },
+    {
+     "code": "AE7-TM-2605-1016",
+     "grade": "ae7",
+     "day": "2026-05-23"
+    },
+    {
+     "code": "AE7-TM-2605-1014",
+     "grade": "ae7",
+     "day": "2026-05-22"
+    },
+    {
+     "code": "MEGAG-TM-2605-0145",
+     "grade": "meg_ag",
+     "day": "2026-05-22"
+    },
+    {
+     "code": "MEGFG-TM-2605-0290",
+     "grade": "meg_fg",
+     "day": "2026-05-22"
+    },
+    {
+     "code": "AE3-TM-2605-0506",
+     "grade": "ae3",
+     "day": "2026-05-21"
+    },
+    {
+     "code": "MEGFG-TM-2605-0289",
+     "grade": "meg_fg",
+     "day": "2026-05-21"
+    },
+    {
+     "code": "AE7-TM-2605-1010",
+     "grade": "ae7",
+     "day": "2026-05-21"
+    },
+    {
+     "code": "AE7-TM-2605-1011",
+     "grade": "ae7",
+     "day": "2026-05-21"
+    },
+    {
+     "code": "AE7-TM-2605-1012",
+     "grade": "ae7",
+     "day": "2026-05-21"
+    },
+    {
+     "code": "AE7-TM-2605-1008",
+     "grade": "ae7",
+     "day": "2026-05-20"
+    },
+    {
+     "code": "MEA99-TM-2605-0289",
+     "grade": "mea_99",
+     "day": "2026-05-20"
+    },
+    {
+     "code": "AE7-TM-2605-1009",
+     "grade": "ae7",
+     "day": "2026-05-20"
+    },
+    {
+     "code": "AE3-TM-2605-0505",
+     "grade": "ae3",
+     "day": "2026-05-20"
+    },
+    {
+     "code": "MEGAG-TM-2605-0144",
+     "grade": "meg_ag",
+     "day": "2026-05-19"
+    },
+    {
+     "code": "MEGFG-TM-2605-0288",
+     "grade": "meg_fg",
+     "day": "2026-05-19"
+    },
+    {
+     "code": "MEA99-TM-2605-0288",
+     "grade": "mea_99",
+     "day": "2026-05-19"
+    },
+    {
+     "code": "AE7-TM-2605-1007",
+     "grade": "ae7",
+     "day": "2026-05-19"
+    },
+    {
+     "code": "AE3-TM-2605-0504",
+     "grade": "ae3",
+     "day": "2026-05-19"
+    },
+    {
+     "code": "TEA99-TM-2605-0144",
+     "grade": "tea_99",
+     "day": "2026-05-18"
+    },
+    {
+     "code": "AE3-TM-2605-0503",
+     "grade": "ae3",
+     "day": "2026-05-18"
+    },
+    {
+     "code": "AE7-TM-2605-1006",
+     "grade": "ae7",
+     "day": "2026-05-18"
+    },
+    {
+     "code": "AE7-TM-2605-1005",
+     "grade": "ae7",
+     "day": "2026-05-18"
+    },
+    {
+     "code": "MEA99-TM-2605-0287",
+     "grade": "mea_99",
+     "day": "2026-05-17"
+    },
+    {
+     "code": "AE7-TM-2605-1004",
+     "grade": "ae7",
+     "day": "2026-05-17"
+    },
+    {
+     "code": "AE3-TM-2605-0502",
+     "grade": "ae3",
+     "day": "2026-05-17"
+    },
+    {
+     "code": "DEA99-TM-2605-0072",
+     "grade": "dea_99",
+     "day": "2026-05-17"
+    },
+    {
+     "code": "AE7-TM-2605-1002",
+     "grade": "ae7",
+     "day": "2026-05-17"
+    },
+    {
+     "code": "AE7-TM-2605-1003",
+     "grade": "ae7",
+     "day": "2026-05-17"
+    },
+    {
+     "code": "MEGFG-TM-2605-0287",
+     "grade": "meg_fg",
+     "day": "2026-05-17"
+    },
+    {
+     "code": "AE7-TM-2605-1001",
+     "grade": "ae7",
+     "day": "2026-05-16"
+    },
+    {
+     "code": "AE3-TM-2605-0501",
+     "grade": "ae3",
+     "day": "2026-05-16"
+    },
+    {
+     "code": "AE7-TM-2605-1000",
+     "grade": "ae7",
+     "day": "2026-05-16"
+    },
+    {
+     "code": "MEGFG-TM-2605-0286",
+     "grade": "meg_fg",
+     "day": "2026-05-15"
+    },
+    {
+     "code": "MEGAG-TM-2605-0143",
+     "grade": "meg_ag",
+     "day": "2026-05-15"
+    },
+    {
+     "code": "AE7-TM-2605-0999",
+     "grade": "ae7",
+     "day": "2026-05-15"
+    },
+    {
+     "code": "AE7-TM-2605-0998",
+     "grade": "ae7",
+     "day": "2026-05-15"
+    },
+    {
+     "code": "AE3-TM-2605-0500",
+     "grade": "ae3",
+     "day": "2026-05-15"
+    },
+    {
+     "code": "MEA99-TM-2605-0286",
+     "grade": "mea_99",
+     "day": "2026-05-15"
+    },
+    {
+     "code": "AE7-TM-2605-0997",
+     "grade": "ae7",
+     "day": "2026-05-14"
+    },
+    {
+     "code": "TEA99-TM-2605-0143",
+     "grade": "tea_99",
+     "day": "2026-05-14"
+    },
+    {
+     "code": "AE7-TM-2605-0996",
+     "grade": "ae7",
+     "day": "2026-05-14"
+    },
+    {
+     "code": "MEA99-TM-2605-0285",
+     "grade": "mea_99",
+     "day": "2026-05-14"
+    },
+    {
+     "code": "AE3-TM-2605-0499",
+     "grade": "ae3",
+     "day": "2026-05-14"
+    },
+    {
+     "code": "AE7-TM-2605-0995",
+     "grade": "ae7",
+     "day": "2026-05-13"
+    },
+    {
+     "code": "AE3-TM-2605-0498",
+     "grade": "ae3",
+     "day": "2026-05-13"
+    },
+    {
+     "code": "MEGFG-TM-2605-0285",
+     "grade": "meg_fg",
+     "day": "2026-05-13"
+    },
+    {
+     "code": "AE7-TM-2605-0994",
+     "grade": "ae7",
+     "day": "2026-05-13"
+    },
+    {
+     "code": "AE7-TM-2605-0992",
+     "grade": "ae7",
+     "day": "2026-05-12"
+    },
+    {
+     "code": "AE3-TM-2605-0497",
+     "grade": "ae3",
+     "day": "2026-05-12"
+    },
+    {
+     "code": "MEA99-TM-2605-0284",
+     "grade": "mea_99",
+     "day": "2026-05-12"
+    },
+    {
+     "code": "AE7-TM-2605-0993",
+     "grade": "ae7",
+     "day": "2026-05-12"
+    },
+    {
+     "code": "MEGFG-TM-2605-0284",
+     "grade": "meg_fg",
+     "day": "2026-05-12"
+    },
+    {
+     "code": "AE3-TM-2605-0496",
+     "grade": "ae3",
+     "day": "2026-05-11"
+    },
+    {
+     "code": "MEGAG-TM-2605-0142",
+     "grade": "meg_ag",
+     "day": "2026-05-11"
+    },
+    {
+     "code": "AE7-TM-2605-0991",
+     "grade": "ae7",
+     "day": "2026-05-11"
+    },
+    {
+     "code": "TEA99-TM-2605-0142",
+     "grade": "tea_99",
+     "day": "2026-05-11"
+    },
+    {
+     "code": "AE7-TM-2605-0989",
+     "grade": "ae7",
+     "day": "2026-05-10"
+    },
+    {
+     "code": "AE7-TM-2605-0990",
+     "grade": "ae7",
+     "day": "2026-05-10"
+    },
+    {
+     "code": "MEGFG-TM-2605-0283",
+     "grade": "meg_fg",
+     "day": "2026-05-10"
+    },
+    {
+     "code": "AE7-TM-2605-0988",
+     "grade": "ae7",
+     "day": "2026-05-10"
+    },
+    {
+     "code": "MEA99-TM-2605-0283",
+     "grade": "mea_99",
+     "day": "2026-05-10"
+    },
+    {
+     "code": "AE3-TM-2605-0495",
+     "grade": "ae3",
+     "day": "2026-05-10"
+    },
+    {
+     "code": "DEA99-TM-2605-0071",
+     "grade": "dea_99",
+     "day": "2026-05-10"
+    },
+    {
+     "code": "AE7-TM-2605-0987",
+     "grade": "ae7",
+     "day": "2026-05-09"
+    },
+    {
+     "code": "AE7-TM-2605-0986",
+     "grade": "ae7",
+     "day": "2026-05-09"
+    },
+    {
+     "code": "AE3-TM-2605-0494",
+     "grade": "ae3",
+     "day": "2026-05-09"
+    },
+    {
+     "code": "MEGAG-TM-2605-0141",
+     "grade": "meg_ag",
+     "day": "2026-05-08"
+    },
+    {
+     "code": "AE3-TM-2605-0493",
+     "grade": "ae3",
+     "day": "2026-05-08"
+    },
+    {
+     "code": "MEGFG-TM-2605-0282",
+     "grade": "meg_fg",
+     "day": "2026-05-08"
+    },
+    {
+     "code": "AE7-TM-2605-0985",
+     "grade": "ae7",
+     "day": "2026-05-08"
+    },
+    {
+     "code": "MEA99-TM-2605-0282",
+     "grade": "mea_99",
+     "day": "2026-05-08"
+    },
+    {
+     "code": "TEA99-TM-2605-0141",
+     "grade": "tea_99",
+     "day": "2026-05-08"
+    },
+    {
+     "code": "AE7-TM-2605-0982",
+     "grade": "ae7",
+     "day": "2026-05-07"
+    },
+    {
+     "code": "MEGFG-TM-2605-0281",
+     "grade": "meg_fg",
+     "day": "2026-05-07"
+    },
+    {
+     "code": "AE3-TM-2605-0492",
+     "grade": "ae3",
+     "day": "2026-05-07"
+    },
+    {
+     "code": "AE7-TM-2605-0984",
+     "grade": "ae7",
+     "day": "2026-05-07"
+    },
+    {
+     "code": "AE7-TM-2605-0983",
+     "grade": "ae7",
+     "day": "2026-05-07"
+    },
+    {
+     "code": "MEA99-TM-2605-0281",
+     "grade": "mea_99",
+     "day": "2026-05-07"
+    },
+    {
+     "code": "AE7-TM-2605-0980",
+     "grade": "ae7",
+     "day": "2026-05-06"
+    },
+    {
+     "code": "AE3-TM-2605-0491",
+     "grade": "ae3",
+     "day": "2026-05-06"
+    },
+    {
+     "code": "AE7-TM-2605-0981",
+     "grade": "ae7",
+     "day": "2026-05-06"
+    }
+   ],
+   "naive_lots": [
+    "MEA99-TM-2605-0280",
+    "MEA99-TM-2605-0281",
+    "MEA99-TM-2605-0282",
+    "MEA99-TM-2605-0283",
+    "MEA99-TM-2605-0284",
+    "MEA99-TM-2605-0285",
+    "MEA99-TM-2605-0286",
+    "MEA99-TM-2605-0287",
+    "MEA99-TM-2605-0288",
+    "MEA99-TM-2605-0289",
+    "MEA99-TM-2605-0290",
+    "MEGFG-TM-2605-0280",
+    "MEGFG-TM-2605-0281",
+    "MEGFG-TM-2605-0282",
+    "MEGFG-TM-2605-0283",
+    "MEGFG-TM-2605-0284",
+    "MEGFG-TM-2605-0285",
+    "MEGFG-TM-2605-0286",
+    "MEGFG-TM-2605-0287",
+    "MEGFG-TM-2605-0288",
+    "MEGFG-TM-2605-0289",
+    "MEGFG-TM-2605-0290"
+   ],
+   "shipments": [
+    {
+     "ship": "DL-809409",
+     "lot": "AE7-TM-2605-1020",
+     "site": "Sarvik Chemie Distribution site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809374",
+     "lot": "MEGAG-TM-2605-0146",
+     "site": "Orrin Autochem site 3",
+     "country": "SE"
+    },
+    {
+     "ship": "DL-809360",
+     "lot": "MEGAG-TM-2605-0146",
+     "site": "Garrow Autochem site 1",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809400",
+     "lot": "MEA99-TM-2605-0292",
+     "site": "Yarrow Energy Chemicals site 2",
+     "country": "PT"
+    },
+    {
+     "ship": "DL-809397",
+     "lot": "MEA99-TM-2605-0292",
+     "site": "Wexley Crop Science site 1",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809410",
+     "lot": "MEA99-TM-2605-0292",
+     "site": "Pendle Agro Formulations site 2",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809408",
+     "lot": "MEA99-TM-2605-0292",
+     "site": "Pendle Agro Formulations site 2",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809319",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Esker Personal Care site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809309",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Haldane Cosmetics site 3",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809334",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Ravensworth Chemicals Trading site 1",
+     "country": "AT"
+    },
+    {
+     "ship": "DL-809327",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Jarrow Building Materials site 3",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809325",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Jarrow Building Materials site 3",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809296",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Ravensworth Building Materials site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809390",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Ravensworth Building Materials site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809377",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Stanmore Building Materials site 2",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809375",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Lindell Personal Care site 1",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809406",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Elvaston Cosmetics site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809393",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Rosling Cement site 2",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809367",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Jarrow Building Materials site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809364",
+     "lot": "TEA99-TM-2605-0146",
+     "site": "Elvaston Personal Care site 1",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809405",
+     "lot": "AE3-TM-2605-0511",
+     "site": "Elvaston Cosmetics site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809424",
+     "lot": "AE3-TM-2605-0511",
+     "site": "Elvaston Cosmetics site 2",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809421",
+     "lot": "AE3-TM-2605-0511",
+     "site": "Lowther Personal Care site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809411",
+     "lot": "AE3-TM-2605-0511",
+     "site": "Ardena Home Care site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809427",
+     "lot": "AE3-TM-2605-0511",
+     "site": "Pellar Home Care site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809417",
+     "lot": "AE7-TM-2605-1021",
+     "site": "Marisco Chemicals Trading site 3",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809416",
+     "lot": "AE7-TM-2605-1021",
+     "site": "Pendle Agro Formulations site 2",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809426",
+     "lot": "AE7-TM-2605-1021",
+     "site": "Pellar Home Care site 3",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809396",
+     "lot": "AE7-TM-2605-1018",
+     "site": "Wexley Crop Science site 1",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809395",
+     "lot": "AE7-TM-2605-1018",
+     "site": "Wenlock Agro Formulations site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809394",
+     "lot": "AE7-TM-2605-1018",
+     "site": "Elvaston Detergents site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809382",
+     "lot": "AE3-TM-2605-0510",
+     "site": "Haldane Cosmetics site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809405",
+     "lot": "AE3-TM-2605-0510",
+     "site": "Elvaston Cosmetics site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809407",
+     "lot": "AE7-TM-2605-1019",
+     "site": "Pendle Agro Formulations site 1",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809403",
+     "lot": "AE7-TM-2605-1019",
+     "site": "Quarry Detergents site 1",
+     "country": "CH"
+    },
+    {
+     "ship": "DL-809402",
+     "lot": "AE7-TM-2605-1019",
+     "site": "Pellar Home Care site 2",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809404",
+     "lot": "MEGFG-TM-2605-0292",
+     "site": "Oakhurst Composites site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809353",
+     "lot": "MEA99-TM-2605-0290",
+     "site": "Garrow Gas Services site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809369",
+     "lot": "MEA99-TM-2605-0290",
+     "site": "Ravensworth Crop Science site 2",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809362",
+     "lot": "MEA99-TM-2605-0290",
+     "site": "Tamsin Gas Services site 1",
+     "country": "PT"
+    },
+    {
+     "ship": "DL-809259",
+     "lot": "TEA99-TM-2605-0145",
+     "site": "Elvaston Cosmetics site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809232",
+     "lot": "TEA99-TM-2605-0145",
+     "site": "Lowther Building Materials site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809313",
+     "lot": "TEA99-TM-2605-0145",
+     "site": "Tamsin Cement site 4",
+     "country": "SE"
+    },
+    {
+     "ship": "DL-809312",
+     "lot": "TEA99-TM-2605-0145",
+     "site": "Ardena Building Materials site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809309",
+     "lot": "TEA99-TM-2605-0145",
+     "site": "Haldane Cosmetics site 3",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809289",
+     "lot": "TEA99-TM-2605-0145",
+     "site": "Kestrel Personal Care site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809306",
+     "lot": "TEA99-TM-2605-0145",
+     "site": "Morven Chemicals Trading site 2",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809297",
+     "lot": "TEA99-TM-2605-0145",
+     "site": "Zennor Building Materials site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809296",
+     "lot": "TEA99-TM-2605-0145",
+     "site": "Ravensworth Building Materials site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809351",
+     "lot": "AE7-TM-2605-1013",
+     "site": "Yarrow Finishing site 4",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809346",
+     "lot": "AE7-TM-2605-1013",
+     "site": "Ravensworth Crop Science site 2",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809365",
+     "lot": "AE3-TM-2605-0508",
+     "site": "Elvaston Personal Care site 1",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809352",
+     "lot": "AE3-TM-2605-0507",
+     "site": "Rundell Home Care site 2",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809349",
+     "lot": "AE3-TM-2605-0507",
+     "site": "Ardena Home Care site 3",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809348",
+     "lot": "AE3-TM-2605-0507",
+     "site": "Ingleby Detergents site 2",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809358",
+     "lot": "AE3-TM-2605-0507",
+     "site": "Ardena Home Care site 2",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809256",
+     "lot": "MEGAG-TM-2605-0145",
+     "site": "Wexley Chemie Distribution site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809253",
+     "lot": "MEGAG-TM-2605-0145",
+     "site": "Aldous Fluids site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809323",
+     "lot": "MEGAG-TM-2605-0145",
+     "site": "Lowther Coolants site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809356",
+     "lot": "MEGFG-TM-2605-0290",
+     "site": "Dornoch Composites site 1",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809345",
+     "lot": "MEGFG-TM-2605-0290",
+     "site": "Brennmoor Resins site 4",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809329",
+     "lot": "AE3-TM-2605-0506",
+     "site": "Ardena Home Care site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809342",
+     "lot": "AE3-TM-2605-0506",
+     "site": "Kestrel Personal Care site 2",
+     "country": "ES"
+    },
+    {
+     "ship": "DL-809315",
+     "lot": "MEGFG-TM-2605-0289",
+     "site": "Yarrow Composites site 1",
+     "country": "MA"
+    },
+    {
+     "ship": "DL-809310",
+     "lot": "MEGFG-TM-2605-0289",
+     "site": "Pemberton PET site 2",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809339",
+     "lot": "AE7-TM-2605-1010",
+     "site": "Yarrow Finishing site 4",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809332",
+     "lot": "AE7-TM-2605-1010",
+     "site": "Garrow Agro Formulations site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809332",
+     "lot": "AE7-TM-2605-1011",
+     "site": "Garrow Agro Formulations site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809318",
+     "lot": "AE7-TM-2605-1008",
+     "site": "Elvaston Crop Science site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809317",
+     "lot": "MEA99-TM-2605-0289",
+     "site": "Elvaston Crop Science site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809320",
+     "lot": "AE3-TM-2605-0505",
+     "site": "Esker Personal Care site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809305",
+     "lot": "AE3-TM-2605-0505",
+     "site": "Rosling Detergents site 1",
+     "country": "AT"
+    },
+    {
+     "ship": "DL-809256",
+     "lot": "MEGAG-TM-2605-0144",
+     "site": "Wexley Chemie Distribution site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809253",
+     "lot": "MEGAG-TM-2605-0144",
+     "site": "Aldous Fluids site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809246",
+     "lot": "MEGAG-TM-2605-0144",
+     "site": "Tamsin Coolants site 4",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809268",
+     "lot": "MEGAG-TM-2605-0144",
+     "site": "Zennor Coolants site 2",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809260",
+     "lot": "MEGFG-TM-2605-0288",
+     "site": "Brennmoor PET site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809280",
+     "lot": "MEGFG-TM-2605-0288",
+     "site": "Marisco Resins site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809302",
+     "lot": "MEGFG-TM-2605-0288",
+     "site": "Norland Resins site 4",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809300",
+     "lot": "MEGFG-TM-2605-0288",
+     "site": "Esker Fibres site 2",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809293",
+     "lot": "MEGFG-TM-2605-0288",
+     "site": "Brennmoor Resins site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809281",
+     "lot": "MEA99-TM-2605-0288",
+     "site": "Kaldvik Agro Formulations site 1",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809304",
+     "lot": "MEA99-TM-2605-0288",
+     "site": "Ulvern Agro Formulations site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809299",
+     "lot": "MEA99-TM-2605-0288",
+     "site": "Pendle Energy Chemicals site 2",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809291",
+     "lot": "MEA99-TM-2605-0288",
+     "site": "Vexford Energy Chemicals site 2",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809298",
+     "lot": "AE7-TM-2605-1007",
+     "site": "Isling Home Care site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809290",
+     "lot": "AE3-TM-2605-0504",
+     "site": "Kestrel Personal Care site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809288",
+     "lot": "AE3-TM-2605-0504",
+     "site": "Pellar Home Care site 3",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809250",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Rosling Cement site 3",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809242",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Kaldvik Chemicals Trading site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809267",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Ravensworth Building Materials site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809263",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Pendle Personal Care site 2",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809259",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Elvaston Cosmetics site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809257",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Wexley Chemie Distribution site 3",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809222",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Carrick Personal Care site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809218",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Kaldvik Personal Care site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809211",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Glenmore Building Materials site 2",
+     "country": "ES"
+    },
+    {
+     "ship": "DL-809236",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Haldane Personal Care site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809232",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Lowther Building Materials site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809228",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Brisco Cement site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809286",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Alvero Chemicals Trading site 1",
+     "country": "CH"
+    },
+    {
+     "ship": "DL-809285",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Norland Cosmetics site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809282",
+     "lot": "TEA99-TM-2605-0144",
+     "site": "Sarvik Chemicals Trading site 1",
+     "country": "EG"
+    },
+    {
+     "ship": "DL-809254",
+     "lot": "AE3-TM-2605-0503",
+     "site": "Juniper Detergents site 3",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809273",
+     "lot": "AE3-TM-2605-0503",
+     "site": "Stanmore Home Care site 1",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809258",
+     "lot": "AE3-TM-2605-0503",
+     "site": "Elvaston Cosmetics site 2",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809284",
+     "lot": "AE3-TM-2605-0503",
+     "site": "Norland Cosmetics site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809272",
+     "lot": "AE7-TM-2605-1005",
+     "site": "Stanmore Home Care site 1",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809287",
+     "lot": "AE7-TM-2605-1005",
+     "site": "Sarvik Chemie Distribution site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809244",
+     "lot": "MEA99-TM-2605-0287",
+     "site": "Kaldvik Chemicals Trading site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809271",
+     "lot": "MEA99-TM-2605-0287",
+     "site": "Jarrow Energy Chemicals site 1",
+     "country": "ES"
+    },
+    {
+     "ship": "DL-809254",
+     "lot": "AE3-TM-2605-0502",
+     "site": "Juniper Detergents site 3",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809264",
+     "lot": "AE3-TM-2605-0502",
+     "site": "Elvaston Cosmetics site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809262",
+     "lot": "AE3-TM-2605-0502",
+     "site": "Pendle Personal Care site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809258",
+     "lot": "AE3-TM-2605-0502",
+     "site": "Elvaston Cosmetics site 2",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809059",
+     "lot": "DEA99-TM-2605-0072",
+     "site": "Garrow Gas Services site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809033",
+     "lot": "DEA99-TM-2605-0072",
+     "site": "Quarry Energy Chemicals site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809089",
+     "lot": "DEA99-TM-2605-0072",
+     "site": "Garrow Gas Services site 2",
+     "country": "PT"
+    },
+    {
+     "ship": "DL-809248",
+     "lot": "MEGFG-TM-2605-0287",
+     "site": "Tessaro Fibres site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809247",
+     "lot": "MEGFG-TM-2605-0287",
+     "site": "Netherby Fibres site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809241",
+     "lot": "AE7-TM-2605-1001",
+     "site": "Zennor Chemicals Trading site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809252",
+     "lot": "AE3-TM-2605-0501",
+     "site": "Elvaston Cosmetics site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809251",
+     "lot": "AE7-TM-2605-1000",
+     "site": "Pellar Home Care site 3",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809245",
+     "lot": "AE7-TM-2605-1000",
+     "site": "Orrin Textile Auxiliaries site 1",
+     "country": "SE"
+    },
+    {
+     "ship": "DL-809241",
+     "lot": "AE7-TM-2605-1000",
+     "site": "Zennor Chemicals Trading site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809237",
+     "lot": "AE7-TM-2605-1000",
+     "site": "Ulvern Detergents site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809230",
+     "lot": "MEGFG-TM-2605-0286",
+     "site": "Lindell Composites site 1",
+     "country": "IE"
+    },
+    {
+     "ship": "DL-809213",
+     "lot": "MEGAG-TM-2605-0143",
+     "site": "Marisco Chemie Distribution site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809210",
+     "lot": "MEGAG-TM-2605-0143",
+     "site": "Netherby Autochem site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809227",
+     "lot": "MEGAG-TM-2605-0143",
+     "site": "Kaldvik Coolants site 2",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809186",
+     "lot": "MEGAG-TM-2605-0143",
+     "site": "Alvero Fluids site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809206",
+     "lot": "MEGAG-TM-2605-0143",
+     "site": "Orrin Autochem site 2",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809204",
+     "lot": "MEGAG-TM-2605-0143",
+     "site": "Lindell Autochem site 1",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809199",
+     "lot": "MEGAG-TM-2605-0143",
+     "site": "Ravensworth Chemie Distribution site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809197",
+     "lot": "MEGAG-TM-2605-0143",
+     "site": "Wenlock Autochem site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809220",
+     "lot": "AE7-TM-2605-0998",
+     "site": "Ingleby Textile Auxiliaries site 1",
+     "country": "SE"
+    },
+    {
+     "ship": "DL-809234",
+     "lot": "AE7-TM-2605-0998",
+     "site": "Hexham Crop Science site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809223",
+     "lot": "AE3-TM-2605-0500",
+     "site": "Carrick Personal Care site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809214",
+     "lot": "MEA99-TM-2605-0286",
+     "site": "Marisco Chemie Distribution site 3",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809235",
+     "lot": "MEA99-TM-2605-0286",
+     "site": "Hexham Crop Science site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809225",
+     "lot": "MEA99-TM-2605-0286",
+     "site": "Velmar Gas Services site 1",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809167",
+     "lot": "MEA99-TM-2605-0286",
+     "site": "Varden Gas Services site 2",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809217",
+     "lot": "AE7-TM-2605-0997",
+     "site": "Marisco Chemicals Trading site 2",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809211",
+     "lot": "TEA99-TM-2605-0143",
+     "site": "Glenmore Building Materials site 2",
+     "country": "ES"
+    },
+    {
+     "ship": "DL-809205",
+     "lot": "TEA99-TM-2605-0143",
+     "site": "Jarrow Building Materials site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809169",
+     "lot": "TEA99-TM-2605-0143",
+     "site": "Coriant Cement site 2",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809215",
+     "lot": "AE7-TM-2605-0996",
+     "site": "Stanmore Chemicals Trading site 2",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809214",
+     "lot": "MEA99-TM-2605-0285",
+     "site": "Marisco Chemie Distribution site 3",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809209",
+     "lot": "MEA99-TM-2605-0285",
+     "site": "Falkner Energy Chemicals site 1",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809180",
+     "lot": "MEA99-TM-2605-0285",
+     "site": "Wenlock Agro Formulations site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809179",
+     "lot": "MEA99-TM-2605-0285",
+     "site": "Esker Agro Formulations site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809203",
+     "lot": "MEA99-TM-2605-0285",
+     "site": "Pendle Agro Formulations site 1",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809167",
+     "lot": "MEA99-TM-2605-0285",
+     "site": "Varden Gas Services site 2",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809181",
+     "lot": "AE3-TM-2605-0498",
+     "site": "Isling Home Care site 3",
+     "country": "AE"
+    },
+    {
+     "ship": "DL-809175",
+     "lot": "MEGFG-TM-2605-0285",
+     "site": "Brisco Polymers site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809171",
+     "lot": "MEGFG-TM-2605-0285",
+     "site": "Isling Polymers site 1",
+     "country": "AT"
+    },
+    {
+     "ship": "DL-809198",
+     "lot": "AE7-TM-2605-0994",
+     "site": "Ravensworth Chemie Distribution site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809196",
+     "lot": "AE7-TM-2605-0994",
+     "site": "Brennmoor Finishing site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809182",
+     "lot": "AE7-TM-2605-0992",
+     "site": "Isling Home Care site 2",
+     "country": "CZ"
+    },
+    {
+     "ship": "DL-809178",
+     "lot": "AE7-TM-2605-0992",
+     "site": "Marisco Chemicals Trading site 2",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809176",
+     "lot": "AE7-TM-2605-0992",
+     "site": "Carrick Textile Auxiliaries site 2",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809181",
+     "lot": "AE3-TM-2605-0497",
+     "site": "Isling Home Care site 3",
+     "country": "AE"
+    },
+    {
+     "ship": "DL-809163",
+     "lot": "AE3-TM-2605-0497",
+     "site": "Tessaro Personal Care site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809137",
+     "lot": "MEA99-TM-2605-0284",
+     "site": "Wenlock Crop Science site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809153",
+     "lot": "MEA99-TM-2605-0284",
+     "site": "Garrow Agro Formulations site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809151",
+     "lot": "MEA99-TM-2605-0284",
+     "site": "Yarrow Energy Chemicals site 1",
+     "country": "CZ"
+    },
+    {
+     "ship": "DL-809146",
+     "lot": "MEA99-TM-2605-0284",
+     "site": "Garrow Agro Formulations site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809145",
+     "lot": "MEA99-TM-2605-0284",
+     "site": "Haldane Crop Science site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809144",
+     "lot": "MEA99-TM-2605-0284",
+     "site": "Yarrow Energy Chemicals site 2",
+     "country": "PT"
+    },
+    {
+     "ship": "DL-809178",
+     "lot": "AE7-TM-2605-0993",
+     "site": "Marisco Chemicals Trading site 2",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809175",
+     "lot": "MEGFG-TM-2605-0284",
+     "site": "Brisco Polymers site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809174",
+     "lot": "MEGFG-TM-2605-0284",
+     "site": "Netherby Fibres site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809171",
+     "lot": "MEGFG-TM-2605-0284",
+     "site": "Isling Polymers site 1",
+     "country": "AT"
+    },
+    {
+     "ship": "DL-809165",
+     "lot": "AE3-TM-2605-0496",
+     "site": "Ardena Home Care site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809164",
+     "lot": "AE3-TM-2605-0496",
+     "site": "Ostrand Home Care site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809163",
+     "lot": "AE3-TM-2605-0496",
+     "site": "Tessaro Personal Care site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809112",
+     "lot": "MEGAG-TM-2605-0142",
+     "site": "Marisco Chemicals Trading site 2",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809076",
+     "lot": "MEGAG-TM-2605-0142",
+     "site": "Kaldvik Coolants site 1",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809160",
+     "lot": "AE7-TM-2605-0991",
+     "site": "Stanmore Chemicals Trading site 3",
+     "country": "CZ"
+    },
+    {
+     "ship": "DL-809072",
+     "lot": "TEA99-TM-2605-0142",
+     "site": "Lowther Building Materials site 3",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809122",
+     "lot": "TEA99-TM-2605-0142",
+     "site": "Alvero Personal Care site 2",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809136",
+     "lot": "TEA99-TM-2605-0142",
+     "site": "Zennor Building Materials site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809128",
+     "lot": "TEA99-TM-2605-0142",
+     "site": "Fenwick Personal Care site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809157",
+     "lot": "TEA99-TM-2605-0142",
+     "site": "Haldane Cosmetics site 2",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809156",
+     "lot": "TEA99-TM-2605-0142",
+     "site": "Marisco Chemie Distribution site 2",
+     "country": "CH"
+    },
+    {
+     "ship": "DL-809169",
+     "lot": "TEA99-TM-2605-0142",
+     "site": "Coriant Cement site 2",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809162",
+     "lot": "TEA99-TM-2605-0142",
+     "site": "Tessaro Personal Care site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809158",
+     "lot": "TEA99-TM-2605-0142",
+     "site": "Lowther Building Materials site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809147",
+     "lot": "AE7-TM-2605-0989",
+     "site": "Garrow Agro Formulations site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809139",
+     "lot": "MEGFG-TM-2605-0283",
+     "site": "Brisco Resins site 3",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809133",
+     "lot": "MEGFG-TM-2605-0283",
+     "site": "Brisco Polymers site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809141",
+     "lot": "AE7-TM-2605-0988",
+     "site": "Yarrow Finishing site 2",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809147",
+     "lot": "AE7-TM-2605-0988",
+     "site": "Garrow Agro Formulations site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809124",
+     "lot": "MEA99-TM-2605-0283",
+     "site": "Velmar Gas Services site 1",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809120",
+     "lot": "MEA99-TM-2605-0283",
+     "site": "Belmont Chemicals Trading site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809127",
+     "lot": "MEA99-TM-2605-0283",
+     "site": "Falkner Energy Chemicals site 2",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-808987",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Brisco Energy Chemicals site 1",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809001",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Belmont Gas Services site 2",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-808968",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Ardena Energy Chemicals site 2",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809056",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Tessaro Energy Chemicals site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809044",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Yarrow Energy Chemicals site 2",
+     "country": "PT"
+    },
+    {
+     "ship": "DL-809063",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Belmont Gas Services site 2",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809059",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Garrow Gas Services site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809033",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Quarry Energy Chemicals site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809027",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Ingleby Gas Services site 1",
+     "country": "SE"
+    },
+    {
+     "ship": "DL-808817",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Velmar Gas Services site 3",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809079",
+     "lot": "DEA99-TM-2605-0071",
+     "site": "Velmar Energy Chemicals site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809110",
+     "lot": "AE7-TM-2605-0986",
+     "site": "Wenlock Agro Formulations site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809138",
+     "lot": "AE7-TM-2605-0986",
+     "site": "Rundell Home Care site 2",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809135",
+     "lot": "AE7-TM-2605-0986",
+     "site": "Yarrow Finishing site 2",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809123",
+     "lot": "AE3-TM-2605-0494",
+     "site": "Alvero Personal Care site 3",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809119",
+     "lot": "AE3-TM-2605-0494",
+     "site": "Rosling Detergents site 1",
+     "country": "AT"
+    },
+    {
+     "ship": "DL-809103",
+     "lot": "AE3-TM-2605-0494",
+     "site": "Delamere Detergents site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809053",
+     "lot": "MEGAG-TM-2605-0141",
+     "site": "Glenmore Coolants site 1",
+     "country": "CH"
+    },
+    {
+     "ship": "DL-809052",
+     "lot": "MEGAG-TM-2605-0141",
+     "site": "Oakhurst Chemicals Trading site 2",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809112",
+     "lot": "MEGAG-TM-2605-0141",
+     "site": "Marisco Chemicals Trading site 2",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809077",
+     "lot": "MEGAG-TM-2605-0141",
+     "site": "Wenlock Autochem site 1",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809076",
+     "lot": "MEGAG-TM-2605-0141",
+     "site": "Kaldvik Coolants site 1",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809106",
+     "lot": "MEGAG-TM-2605-0141",
+     "site": "Quarry Fluids site 1",
+     "country": "CH"
+    },
+    {
+     "ship": "DL-809119",
+     "lot": "AE3-TM-2605-0493",
+     "site": "Rosling Detergents site 1",
+     "country": "AT"
+    },
+    {
+     "ship": "DL-809118",
+     "lot": "AE3-TM-2605-0493",
+     "site": "Ingleby Detergents site 2",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809103",
+     "lot": "AE3-TM-2605-0493",
+     "site": "Delamere Detergents site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809080",
+     "lot": "MEGFG-TM-2605-0282",
+     "site": "Brennmoor PET site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809107",
+     "lot": "MEGFG-TM-2605-0282",
+     "site": "Morven Resins site 3",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809110",
+     "lot": "AE7-TM-2605-0985",
+     "site": "Wenlock Agro Formulations site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809115",
+     "lot": "MEA99-TM-2605-0282",
+     "site": "Varden Gas Services site 1",
+     "country": "AT"
+    },
+    {
+     "ship": "DL-809109",
+     "lot": "MEA99-TM-2605-0282",
+     "site": "Wenlock Agro Formulations site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809108",
+     "lot": "MEA99-TM-2605-0282",
+     "site": "Ravensworth Chemicals Trading site 1",
+     "country": "AT"
+    },
+    {
+     "ship": "DL-808992",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Haldane Personal Care site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809051",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Oakhurst Chemicals Trading site 2",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809046",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Marisco Chemie Distribution site 1",
+     "country": "TR"
+    },
+    {
+     "ship": "DL-809073",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Ingleby Cosmetics site 1",
+     "country": "IE"
+    },
+    {
+     "ship": "DL-809072",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Lowther Building Materials site 3",
+     "country": "PL"
+    },
+    {
+     "ship": "DL-809070",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Kestrel Personal Care site 2",
+     "country": "ES"
+    },
+    {
+     "ship": "DL-809068",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Lowther Building Materials site 2",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809061",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Rundell Cement site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809039",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Thornby Chemie Distribution site 1",
+     "country": "PT"
+    },
+    {
+     "ship": "DL-809035",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Oakhurst Personal Care site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809034",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Haldane Cosmetics site 2",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809028",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Belmont Chemicals Trading site 1",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809111",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Ravensworth Chemicals Trading site 1",
+     "country": "AT"
+    },
+    {
+     "ship": "DL-809104",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Glenmore Building Materials site 1",
+     "country": "DK"
+    },
+    {
+     "ship": "DL-809098",
+     "lot": "TEA99-TM-2605-0141",
+     "site": "Lowther Building Materials site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809086",
+     "lot": "AE7-TM-2605-0982",
+     "site": "Pellar Home Care site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809085",
+     "lot": "AE7-TM-2605-0982",
+     "site": "Quarry Detergents site 2",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809080",
+     "lot": "MEGFG-TM-2605-0281",
+     "site": "Brennmoor PET site 1",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809092",
+     "lot": "AE3-TM-2605-0492",
+     "site": "Juniper Detergents site 2",
+     "country": "ES"
+    },
+    {
+     "ship": "DL-809090",
+     "lot": "AE7-TM-2605-0984",
+     "site": "Pellar Home Care site 2",
+     "country": "FR"
+    },
+    {
+     "ship": "DL-809102",
+     "lot": "AE7-TM-2605-0984",
+     "site": "Ravensworth Crop Science site 2",
+     "country": "GB"
+    },
+    {
+     "ship": "DL-809093",
+     "lot": "AE7-TM-2605-0984",
+     "site": "Juniper Detergents site 3",
+     "country": "DE"
+    },
+    {
+     "ship": "DL-809086",
+     "lot": "AE7-TM-2605-0983",
+     "site": "Pellar Home Care site 1",
+     "country": "IT"
+    },
+    {
+     "ship": "DL-809088",
+     "lot": "MEA99-TM-2605-0281",
+     "site": "Garrow Gas Services site 3",
+     "country": "CH"
+    },
+    {
+     "ship": "DL-809084",
+     "lot": "MEA99-TM-2605-0281",
+     "site": "Isling Crop Science site 1",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809078",
+     "lot": "MEA99-TM-2605-0281",
+     "site": "Stanmore Energy Chemicals site 4",
+     "country": "NO"
+    },
+    {
+     "ship": "DL-809095",
+     "lot": "MEA99-TM-2605-0281",
+     "site": "Yarrow Energy Chemicals site 1",
+     "country": "CZ"
+    },
+    {
+     "ship": "DL-809083",
+     "lot": "AE7-TM-2605-0980",
+     "site": "Isling Crop Science site 1",
+     "country": "BE"
+    },
+    {
+     "ship": "DL-809082",
+     "lot": "AE7-TM-2605-0980",
+     "site": "Pemberton Chemicals Trading site 1",
+     "country": "NL"
+    },
+    {
+     "ship": "DL-809083",
+     "lot": "AE7-TM-2605-0981",
+     "site": "Isling Crop Science site 1",
+     "country": "BE"
+    }
+   ],
+   "eo_raw": [
+    {
+     "a": "EO-TM-20260516",
+     "b": "RM-00363"
+    },
+    {
+     "a": "EO-TM-20260515",
+     "b": "RM-00363"
+    },
+    {
+     "a": "EO-TM-20260514",
+     "b": "RM-00362"
+    },
+    {
+     "a": "EO-TM-20260518",
+     "b": "RM-00362"
+    },
+    {
+     "a": "EO-TM-20260513",
+     "b": "RM-00362"
+    },
+    {
+     "a": "EO-TM-20260512",
+     "b": "RM-00362"
+    },
+    {
+     "a": "EO-TM-20260509",
+     "b": "RM-00361"
+    },
+    {
+     "a": "EO-TM-20260510",
+     "b": "RM-00361"
+    },
+    {
+     "a": "EO-TM-20260511",
+     "b": "RM-00361"
+    },
+    {
+     "a": "EO-TM-20260508",
+     "b": "RM-00360"
+    },
+    {
+     "a": "EO-TM-20260507",
+     "b": "RM-00360"
+    },
+    {
+     "a": "EO-TM-20260506",
+     "b": "RM-00359"
+    },
+    {
+     "a": "EO-TM-20260521",
+     "b": "RM-00365"
+    },
+    {
+     "a": "EO-TM-20260519",
+     "b": "RM-00365"
+    },
+    {
+     "a": "EO-TM-20260520",
+     "b": "RM-00365"
+    },
+    {
+     "a": "EO-TM-20260522",
+     "b": "RM-00365"
+    },
+    {
+     "a": "EO-TM-20260525",
+     "b": "RM-00365"
+    },
+    {
+     "a": "EO-TM-20260517",
+     "b": "RM-00364"
+    },
+    {
+     "a": "EO-TM-20260518",
+     "b": "RM-00364"
+    }
+   ],
+   "fin_eo": [
+    {
+     "a": "AE7-TM-2605-1022",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "AE7-TM-2605-1020",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "MEGAG-TM-2605-0146",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "MEA99-TM-2605-0292",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "TEA99-TM-2605-0146",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "AE3-TM-2605-0511",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "AE7-TM-2605-1021",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "AE7-TM-2605-1018",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "AE3-TM-2605-0510",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "AE7-TM-2605-1019",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "MEGFG-TM-2605-0292",
+     "b": "EO-TM-20260525"
+    },
+    {
+     "a": "MEA99-TM-2605-0290",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "TEA99-TM-2605-0145",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "TEA99-TM-2605-0145",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "AE7-TM-2605-1013",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "AE7-TM-2605-1013",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "AE3-TM-2605-0508",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "AE7-TM-2605-1015",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "AE3-TM-2605-0507",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "AE3-TM-2605-0507",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "AE7-TM-2605-1016",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "AE7-TM-2605-1014",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "AE7-TM-2605-1014",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "MEGAG-TM-2605-0145",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "MEGAG-TM-2605-0145",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "MEGFG-TM-2605-0290",
+     "b": "EO-TM-20260522"
+    },
+    {
+     "a": "MEGFG-TM-2605-0290",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "AE3-TM-2605-0506",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "AE3-TM-2605-0506",
+     "b": "EO-TM-20260520"
+    },
+    {
+     "a": "MEGFG-TM-2605-0289",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "MEGFG-TM-2605-0289",
+     "b": "EO-TM-20260520"
+    },
+    {
+     "a": "AE7-TM-2605-1010",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "AE7-TM-2605-1010",
+     "b": "EO-TM-20260520"
+    },
+    {
+     "a": "AE7-TM-2605-1011",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "AE7-TM-2605-1011",
+     "b": "EO-TM-20260520"
+    },
+    {
+     "a": "AE7-TM-2605-1012",
+     "b": "EO-TM-20260521"
+    },
+    {
+     "a": "AE7-TM-2605-1012",
+     "b": "EO-TM-20260520"
+    },
+    {
+     "a": "AE7-TM-2605-1008",
+     "b": "EO-TM-20260520"
+    },
+    {
+     "a": "AE7-TM-2605-1008",
+     "b": "EO-TM-20260519"
+    },
+    {
+     "a": "MEA99-TM-2605-0289",
+     "b": "EO-TM-20260520"
+    },
+    {
+     "a": "MEA99-TM-2605-0289",
+     "b": "EO-TM-20260519"
+    },
+    {
+     "a": "AE7-TM-2605-1009",
+     "b": "EO-TM-20260520"
+    },
+    {
+     "a": "AE7-TM-2605-1009",
+     "b": "EO-TM-20260519"
+    },
+    {
+     "a": "AE3-TM-2605-0505",
+     "b": "EO-TM-20260520"
+    },
+    {
+     "a": "AE3-TM-2605-0505",
+     "b": "EO-TM-20260519"
+    },
+    {
+     "a": "MEGAG-TM-2605-0144",
+     "b": "EO-TM-20260519"
+    },
+    {
+     "a": "MEGAG-TM-2605-0144",
+     "b": "EO-TM-20260518"
+    },
+    {
+     "a": "MEGFG-TM-2605-0288",
+     "b": "EO-TM-20260519"
+    },
+    {
+     "a": "MEGFG-TM-2605-0288",
+     "b": "EO-TM-20260518"
+    },
+    {
+     "a": "MEA99-TM-2605-0288",
+     "b": "EO-TM-20260519"
+    },
+    {
+     "a": "MEA99-TM-2605-0288",
+     "b": "EO-TM-20260518"
+    },
+    {
+     "a": "AE7-TM-2605-1007",
+     "b": "EO-TM-20260519"
+    },
+    {
+     "a": "AE7-TM-2605-1007",
+     "b": "EO-TM-20260518"
+    },
+    {
+     "a": "AE3-TM-2605-0504",
+     "b": "EO-TM-20260519"
+    },
+    {
+     "a": "AE3-TM-2605-0504",
+     "b": "EO-TM-20260518"
+    },
+    {
+     "a": "TEA99-TM-2605-0144",
+     "b": "EO-TM-20260518"
+    },
+    {
+     "a": "TEA99-TM-2605-0144",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "AE3-TM-2605-0503",
+     "b": "EO-TM-20260518"
+    },
+    {
+     "a": "AE3-TM-2605-0503",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "AE7-TM-2605-1006",
+     "b": "EO-TM-20260518"
+    },
+    {
+     "a": "AE7-TM-2605-1006",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "AE7-TM-2605-1005",
+     "b": "EO-TM-20260518"
+    },
+    {
+     "a": "AE7-TM-2605-1005",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "MEA99-TM-2605-0287",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "MEA99-TM-2605-0287",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "AE7-TM-2605-1004",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "AE7-TM-2605-1004",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "AE3-TM-2605-0502",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "AE3-TM-2605-0502",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "DEA99-TM-2605-0072",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "DEA99-TM-2605-0072",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "AE7-TM-2605-1002",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "AE7-TM-2605-1002",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "AE7-TM-2605-1003",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "AE7-TM-2605-1003",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "MEGFG-TM-2605-0287",
+     "b": "EO-TM-20260517"
+    },
+    {
+     "a": "MEGFG-TM-2605-0287",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "AE7-TM-2605-1001",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "AE7-TM-2605-1001",
+     "b": "EO-TM-20260515"
+    },
+    {
+     "a": "AE3-TM-2605-0501",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "AE3-TM-2605-0501",
+     "b": "EO-TM-20260515"
+    },
+    {
+     "a": "AE7-TM-2605-1000",
+     "b": "EO-TM-20260516"
+    },
+    {
+     "a": "AE7-TM-2605-1000",
+     "b": "EO-TM-20260515"
+    },
+    {
+     "a": "MEGFG-TM-2605-0286",
+     "b": "EO-TM-20260515"
+    },
+    {
+     "a": "MEGFG-TM-2605-0286",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "MEGAG-TM-2605-0143",
+     "b": "EO-TM-20260515"
+    },
+    {
+     "a": "MEGAG-TM-2605-0143",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "AE7-TM-2605-0999",
+     "b": "EO-TM-20260515"
+    },
+    {
+     "a": "AE7-TM-2605-0999",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "AE7-TM-2605-0998",
+     "b": "EO-TM-20260515"
+    },
+    {
+     "a": "AE7-TM-2605-0998",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "AE3-TM-2605-0500",
+     "b": "EO-TM-20260515"
+    },
+    {
+     "a": "AE3-TM-2605-0500",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "MEA99-TM-2605-0286",
+     "b": "EO-TM-20260515"
+    },
+    {
+     "a": "MEA99-TM-2605-0286",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "AE7-TM-2605-0997",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "AE7-TM-2605-0997",
+     "b": "EO-TM-20260513"
+    },
+    {
+     "a": "TEA99-TM-2605-0143",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "TEA99-TM-2605-0143",
+     "b": "EO-TM-20260513"
+    },
+    {
+     "a": "AE7-TM-2605-0996",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "AE7-TM-2605-0996",
+     "b": "EO-TM-20260513"
+    },
+    {
+     "a": "MEA99-TM-2605-0285",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "MEA99-TM-2605-0285",
+     "b": "EO-TM-20260513"
+    },
+    {
+     "a": "AE3-TM-2605-0499",
+     "b": "EO-TM-20260514"
+    },
+    {
+     "a": "AE3-TM-2605-0499",
+     "b": "EO-TM-20260513"
+    },
+    {
+     "a": "AE7-TM-2605-0995",
+     "b": "EO-TM-20260513"
+    },
+    {
+     "a": "AE7-TM-2605-0995",
+     "b": "EO-TM-20260512"
+    },
+    {
+     "a": "AE3-TM-2605-0498",
+     "b": "EO-TM-20260513"
+    },
+    {
+     "a": "AE3-TM-2605-0498",
+     "b": "EO-TM-20260512"
+    },
+    {
+     "a": "MEGFG-TM-2605-0285",
+     "b": "EO-TM-20260513"
+    },
+    {
+     "a": "MEGFG-TM-2605-0285",
+     "b": "EO-TM-20260512"
+    },
+    {
+     "a": "AE7-TM-2605-0994",
+     "b": "EO-TM-20260513"
+    },
+    {
+     "a": "AE7-TM-2605-0994",
+     "b": "EO-TM-20260512"
+    },
+    {
+     "a": "AE7-TM-2605-0992",
+     "b": "EO-TM-20260512"
+    },
+    {
+     "a": "AE7-TM-2605-0992",
+     "b": "EO-TM-20260511"
+    },
+    {
+     "a": "AE3-TM-2605-0497",
+     "b": "EO-TM-20260512"
+    },
+    {
+     "a": "AE3-TM-2605-0497",
+     "b": "EO-TM-20260511"
+    },
+    {
+     "a": "MEA99-TM-2605-0284",
+     "b": "EO-TM-20260512"
+    },
+    {
+     "a": "MEA99-TM-2605-0284",
+     "b": "EO-TM-20260511"
+    },
+    {
+     "a": "AE7-TM-2605-0993",
+     "b": "EO-TM-20260512"
+    },
+    {
+     "a": "AE7-TM-2605-0993",
+     "b": "EO-TM-20260511"
+    },
+    {
+     "a": "MEGFG-TM-2605-0284",
+     "b": "EO-TM-20260512"
+    },
+    {
+     "a": "MEGFG-TM-2605-0284",
+     "b": "EO-TM-20260511"
+    },
+    {
+     "a": "AE3-TM-2605-0496",
+     "b": "EO-TM-20260511"
+    },
+    {
+     "a": "AE3-TM-2605-0496",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "MEGAG-TM-2605-0142",
+     "b": "EO-TM-20260511"
+    },
+    {
+     "a": "MEGAG-TM-2605-0142",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "AE7-TM-2605-0991",
+     "b": "EO-TM-20260511"
+    },
+    {
+     "a": "AE7-TM-2605-0991",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "TEA99-TM-2605-0142",
+     "b": "EO-TM-20260511"
+    },
+    {
+     "a": "TEA99-TM-2605-0142",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "AE7-TM-2605-0989",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "AE7-TM-2605-0989",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "AE7-TM-2605-0990",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "AE7-TM-2605-0990",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "MEGFG-TM-2605-0283",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "MEGFG-TM-2605-0283",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "AE7-TM-2605-0988",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "AE7-TM-2605-0988",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "MEA99-TM-2605-0283",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "MEA99-TM-2605-0283",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "AE3-TM-2605-0495",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "AE3-TM-2605-0495",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "DEA99-TM-2605-0071",
+     "b": "EO-TM-20260510"
+    },
+    {
+     "a": "DEA99-TM-2605-0071",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "AE7-TM-2605-0987",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "AE7-TM-2605-0987",
+     "b": "EO-TM-20260508"
+    },
+    {
+     "a": "AE7-TM-2605-0986",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "AE7-TM-2605-0986",
+     "b": "EO-TM-20260508"
+    },
+    {
+     "a": "AE3-TM-2605-0494",
+     "b": "EO-TM-20260509"
+    },
+    {
+     "a": "AE3-TM-2605-0494",
+     "b": "EO-TM-20260508"
+    },
+    {
+     "a": "MEGAG-TM-2605-0141",
+     "b": "EO-TM-20260508"
+    },
+    {
+     "a": "MEGAG-TM-2605-0141",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "AE3-TM-2605-0493",
+     "b": "EO-TM-20260508"
+    },
+    {
+     "a": "AE3-TM-2605-0493",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "MEGFG-TM-2605-0282",
+     "b": "EO-TM-20260508"
+    },
+    {
+     "a": "MEGFG-TM-2605-0282",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "AE7-TM-2605-0985",
+     "b": "EO-TM-20260508"
+    },
+    {
+     "a": "AE7-TM-2605-0985",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "MEA99-TM-2605-0282",
+     "b": "EO-TM-20260508"
+    },
+    {
+     "a": "MEA99-TM-2605-0282",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "TEA99-TM-2605-0141",
+     "b": "EO-TM-20260508"
+    },
+    {
+     "a": "TEA99-TM-2605-0141",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "AE7-TM-2605-0982",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "AE7-TM-2605-0982",
+     "b": "EO-TM-20260506"
+    },
+    {
+     "a": "MEGFG-TM-2605-0281",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "MEGFG-TM-2605-0281",
+     "b": "EO-TM-20260506"
+    },
+    {
+     "a": "AE3-TM-2605-0492",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "AE3-TM-2605-0492",
+     "b": "EO-TM-20260506"
+    },
+    {
+     "a": "AE7-TM-2605-0984",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "AE7-TM-2605-0984",
+     "b": "EO-TM-20260506"
+    },
+    {
+     "a": "AE7-TM-2605-0983",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "AE7-TM-2605-0983",
+     "b": "EO-TM-20260506"
+    },
+    {
+     "a": "MEA99-TM-2605-0281",
+     "b": "EO-TM-20260507"
+    },
+    {
+     "a": "MEA99-TM-2605-0281",
+     "b": "EO-TM-20260506"
+    },
+    {
+     "a": "AE7-TM-2605-0980",
+     "b": "EO-TM-20260506"
+    },
+    {
+     "a": "AE3-TM-2605-0491",
+     "b": "EO-TM-20260506"
+    },
+    {
+     "a": "AE7-TM-2605-0981",
+     "b": "EO-TM-20260506"
+    }
+   ],
+   "naive_shipments": [
+    {
+     "ship": "DL-809078",
+     "site": "Stanmore Energy Chemicals site 4"
+    },
+    {
+     "ship": "DL-809088",
+     "site": "Garrow Gas Services site 3"
+    },
+    {
+     "ship": "DL-809084",
+     "site": "Isling Crop Science site 1"
+    },
+    {
+     "ship": "DL-809095",
+     "site": "Yarrow Energy Chemicals site 1"
+    },
+    {
+     "ship": "DL-809055",
+     "site": "Tessaro Energy Chemicals site 1"
+    },
+    {
+     "ship": "DL-809005",
+     "site": "Stanmore Energy Chemicals site 4"
+    },
+    {
+     "ship": "DL-809064",
+     "site": "Belmont Gas Services site 2"
+    },
+    {
+     "ship": "DL-809057",
+     "site": "Holcombe Gas Services site 2"
+    },
+    {
+     "ship": "DL-809065",
+     "site": "Garrow Agro Formulations site 1"
+    },
+    {
+     "ship": "DL-809049",
+     "site": "Velmar Gas Services site 2"
+    },
+    {
+     "ship": "DL-809047",
+     "site": "Marisco Chemie Distribution site 2"
+    },
+    {
+     "ship": "DL-809041",
+     "site": "Esker Fibres site 2"
+    },
+    {
+     "ship": "DL-809037",
+     "site": "Glenmore Composites site 1"
+    },
+    {
+     "ship": "DL-809045",
+     "site": "Pemberton PET site 2"
+    },
+    {
+     "ship": "DL-809209",
+     "site": "Falkner Energy Chemicals site 1"
+    },
+    {
+     "ship": "DL-809214",
+     "site": "Marisco Chemie Distribution site 3"
+    },
+    {
+     "ship": "DL-809180",
+     "site": "Wenlock Agro Formulations site 1"
+    },
+    {
+     "ship": "DL-809179",
+     "site": "Esker Agro Formulations site 1"
+    },
+    {
+     "ship": "DL-809167",
+     "site": "Varden Gas Services site 2"
+    },
+    {
+     "ship": "DL-809203",
+     "site": "Pendle Agro Formulations site 1"
+    },
+    {
+     "ship": "DL-809345",
+     "site": "Brennmoor Resins site 4"
+    },
+    {
+     "ship": "DL-809356",
+     "site": "Dornoch Composites site 1"
+    },
+    {
+     "ship": "DL-809080",
+     "site": "Brennmoor PET site 1"
+    },
+    {
+     "ship": "DL-809107",
+     "site": "Morven Resins site 3"
+    },
+    {
+     "ship": "DL-809139",
+     "site": "Brisco Resins site 3"
+    },
+    {
+     "ship": "DL-809133",
+     "site": "Brisco Polymers site 1"
+    },
+    {
+     "ship": "DL-809153",
+     "site": "Garrow Agro Formulations site 1"
+    },
+    {
+     "ship": "DL-809151",
+     "site": "Yarrow Energy Chemicals site 1"
+    },
+    {
+     "ship": "DL-809144",
+     "site": "Yarrow Energy Chemicals site 2"
+    },
+    {
+     "ship": "DL-809145",
+     "site": "Haldane Crop Science site 1"
+    },
+    {
+     "ship": "DL-809146",
+     "site": "Garrow Agro Formulations site 1"
+    },
+    {
+     "ship": "DL-809137",
+     "site": "Wenlock Crop Science site 1"
+    },
+    {
+     "ship": "DL-809171",
+     "site": "Isling Polymers site 1"
+    },
+    {
+     "ship": "DL-809175",
+     "site": "Brisco Polymers site 1"
+    },
+    {
+     "ship": "DL-809174",
+     "site": "Netherby Fibres site 1"
+    },
+    {
+     "ship": "DL-809124",
+     "site": "Velmar Gas Services site 1"
+    },
+    {
+     "ship": "DL-809120",
+     "site": "Belmont Chemicals Trading site 1"
+    },
+    {
+     "ship": "DL-809127",
+     "site": "Falkner Energy Chemicals site 2"
+    },
+    {
+     "ship": "DL-809108",
+     "site": "Ravensworth Chemicals Trading site 1"
+    },
+    {
+     "ship": "DL-809109",
+     "site": "Wenlock Agro Formulations site 1"
+    },
+    {
+     "ship": "DL-809115",
+     "site": "Varden Gas Services site 1"
+    },
+    {
+     "ship": "DL-809230",
+     "site": "Lindell Composites site 1"
+    },
+    {
+     "ship": "DL-809248",
+     "site": "Tessaro Fibres site 1"
+    },
+    {
+     "ship": "DL-809247",
+     "site": "Netherby Fibres site 1"
+    },
+    {
+     "ship": "DL-809280",
+     "site": "Marisco Resins site 1"
+    },
+    {
+     "ship": "DL-809293",
+     "site": "Brennmoor Resins site 1"
+    },
+    {
+     "ship": "DL-809302",
+     "site": "Norland Resins site 4"
+    },
+    {
+     "ship": "DL-809300",
+     "site": "Esker Fibres site 2"
+    },
+    {
+     "ship": "DL-809260",
+     "site": "Brennmoor PET site 1"
+    },
+    {
+     "ship": "DL-809315",
+     "site": "Yarrow Composites site 1"
+    },
+    {
+     "ship": "DL-809310",
+     "site": "Pemberton PET site 2"
+    },
+    {
+     "ship": "DL-809369",
+     "site": "Ravensworth Crop Science site 2"
+    },
+    {
+     "ship": "DL-809353",
+     "site": "Garrow Gas Services site 1"
+    },
+    {
+     "ship": "DL-809362",
+     "site": "Tamsin Gas Services site 1"
+    },
+    {
+     "ship": "DL-809317",
+     "site": "Elvaston Crop Science site 1"
+    },
+    {
+     "ship": "DL-809235",
+     "site": "Hexham Crop Science site 1"
+    },
+    {
+     "ship": "DL-809225",
+     "site": "Velmar Gas Services site 1"
+    },
+    {
+     "ship": "DL-809271",
+     "site": "Jarrow Energy Chemicals site 1"
+    },
+    {
+     "ship": "DL-809244",
+     "site": "Kaldvik Chemicals Trading site 1"
+    },
+    {
+     "ship": "DL-809299",
+     "site": "Pendle Energy Chemicals site 2"
+    },
+    {
+     "ship": "DL-809281",
+     "site": "Kaldvik Agro Formulations site 1"
+    },
+    {
+     "ship": "DL-809304",
+     "site": "Ulvern Agro Formulations site 1"
+    },
+    {
+     "ship": "DL-809291",
+     "site": "Vexford Energy Chemicals site 2"
+    }
+   ],
+   "deviations": 22
+  }
+ ]
+}
