@@ -54,7 +54,10 @@ system = tracer.SYSTEM.format(agent="knockon_tracer", graph="petrochem_ops").rep
 FINDINGS = {"type": "object", "required": ["verdict", "findings", "affected_lot_codes", "not_confirmed", "needs_clarification"], "properties": {
     "needs_clarification": {"type": "boolean"},
     "verdict": {"type": "string"},
-    "counts": {"type": "object", "properties": {"lots": {"type": "integer"}, "shipments": {"type": "integer"}, "customer_sites": {"type": "integer"}}},
+    "counts": {"type": "object", "description": "Each count must equal the number of distinct codes of that kind in affected_lot_codes.",
+               "properties": {"lots": {"type": "integer", "description": "Distinct Lot codes listed in affected_lot_codes, all genealogy levels (intermediate and finished)."},
+                              "shipments": {"type": "integer", "description": "Distinct shipment codes listed in affected_lot_codes."},
+                              "customer_sites": {"type": "integer", "description": "Distinct customer sites the listed shipments went to."}}},
     "affected_lot_codes": {"type": "array", "items": {"type": "string"}},
     "findings": {"type": "array", "items": {"type": "object",
         "required": ["record_sid", "step_code", "kind", "summary", "outcome", "cites", "confidence", "severity", "evidence_query", "expected"],
@@ -91,8 +94,17 @@ def run(incident: str, model: str = "opus") -> Path:
                              "findings": findings, "engine": "claude -p (no API key)", "seconds": round(time.time() - t0),
                              "turns": out.get("num_turns"), "cost_usd": out.get("total_cost_usd"),
                              "log": [f"{len(findings)} findings in {round(time.time()-t0)} s, {out.get('num_turns')} turns"],
-                             "raw_error": None}, indent=2, default=str))
+                             "raw_error": None, "code_versions": code_versions()}, indent=2, default=str))
     return p
+
+def code_versions() -> dict:
+    """Last commit of each file that decides a result, so every saved number can be traced to code."""
+    out = {}
+    for f in ("claude_tracer.py", "query.py", "reviewer.py", "score.py"):
+        r = subprocess.run(["git", "log", "-1", "--format=%h", "--", f], cwd=HERE, capture_output=True, text=True)
+        dirty = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", f], cwd=HERE).returncode != 0
+        out[f] = (r.stdout.strip() or "unknown") + ("+uncommitted" if dirty else "")
+    return out
 
 def format_findings(res: dict, t0: float) -> list:
     """Convert a structured tracer response into the review and replay format."""
