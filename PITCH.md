@@ -1,6 +1,6 @@
 # Knock-on: 2-minute pitch (Yong)
 
-First-round judging at 18:15 (at the table); final pitches at 19:15. Every number below comes from the graph (`score.py`). Fill [AGENT] only from a real run.
+First-round judging at 18:15 (judges come to the table, then pick a top 10, as heard; confirm at the desk); final pitches at 19:15. Every number below comes from the graph (`score.py`) or a saved run file. About 2.5 spoken words a second: each section's word count fits its time.
 
 ## 0:00 Hook (10 s)
 "A supplier tells you the ethylene they sold you in May was contaminated. Which customers do you call?"
@@ -9,32 +9,42 @@ First-round judging at 18:15 (at the table); final pitches at 19:15. Every numbe
 "Today your quality team checks the batches that failed a lab test. That flags **22 batches**, going to 52 customer sites, and 2 of those aren't even affected. They recall those, and they think they're done."
 
 ## 0:30 Reveal (20 s), click **Knock-on**
-"This is what's actually out there. The contaminated ethylene went into 18 intermediate batches, and those went into everything made after them: **116 batches, 226 shipments, 157 customer sites in 20 countries**. **96 affected batches** never failed a test, so nobody flagged them."
+"This is what's actually out there. The bad ethylene went into 18 intermediate batches, and those went into everything made from them: **116 batches, 226 shipments, 157 customer sites in 20 countries**. **96 affected batches** never failed a test, so nobody flagged them."
 
-## 0:50 How (30 s)
-"Knock-on is two agents on TuringDB.
-- The **tracer** *follows the trail* through the company's graph, from supplier to batches to shipments to customers to legal duties. That's TuringDB's own idea: agents that *see knock-on effects*.
-- The **reviewer** re-runs every piece of evidence and checks it against the rule it cites.
-- Then **people step in where judgement matters**: the quality lead approves or rejects each finding. Nothing is acted on without them.
-- Every decision is saved as a version of the graph, so an auditor can **time travel** back and see exactly what the agent knew when it decided."
+## 0:50 How (25 s)
+"Knock-on is two agents on TuringDB. The **tracer** follows the trail: supplier, batches, shipments, customers, legal duties. The **reviewer** re-checks every piece of evidence. Then the quality lead approves or rejects each finding: **nothing is acted on without a person**. Every decision is saved as a version of the graph, so an auditor can time travel back to what the agent knew."
 
-## 1:20 What we found (20 s)
-"We tested it blind: the agent never sees the answers. From one plain-English sentence, in under 3 minutes, it found **all 116 batches, with none wrongly flagged**. The obvious check found 20. It also flagged things nobody asked about: the supplier's ISO 9001 certificate expired in January, months before the incident; 8 batches made from contaminated feed were released under concession; and two major deviations are still open while the corrective action is marked 'effective'. A second agent re-runs every piece of evidence: on our latest run it supported 11 of 12 findings and flagged the 12th as not proven, so the person sees that too. And it said what it could NOT confirm instead of guessing."
+## 1:15 What we found (25 s)
+"We tested it blind: the agent never sees the answer key. From one plain-English sentence, in about 3 to 4 minutes, it found **all 116 batches, none wrongly flagged**. Across all 5 incidents in the dataset, 3 runs each, it found every affected item every time. The reviewer backed 11 of 12 findings and marked the 12th *not proven*, so the person sees that too."
 
 ## 1:40 Who buys it (15 s)
 "The buyer is the quality and compliance lead at a chemical manufacturer. Recalls, the EU deforestation rule and export controls all need an answer *and* a trail an auditor can check. Today that work is spread across separate systems."
 
 ## 1:55 Close (5 s)
-"Knock-on: when something goes wrong, find everything it touched, with the evidence."
+"Knock-on: when something goes wrong, find everything it touched, and prove it."
 
 ---
 
 ## Hard questions
 - **"Couldn't a good query do this?"** Yes, if you already knew which path through the data to follow. After an incident nobody does. The agent works it out from a plain-English report, and every step can be replayed.
+- **"Did it ever flag too much?"** Yes, once. On the deforestation rule it flagged 121 extra lots in 2 of 3 runs: palm alcohol received before the cut-off date but shipped after it. The agent dated it by shipment, the answer key by receipt. That's a legal reading a person should make, and the trail shows exactly why it flagged them.
+- **"What else did it find?"** Things nobody asked about: the supplier's ISO 9001 certificate expired in January, months before the incident; 8 batches made from contaminated feed were released under concession; two major deviations are still open while the corrective action is marked 'effective'.
+- **"Doesn't an engineer still have to check it?"** Yes, by design. Today they start from 22 batches and nothing else. With Knock-on they start from 116, each with its evidence, and sign off or reject.
+- **"Isn't this what Faraday (YC) does?"** Faraday builds AI for running factory operations. Knock-on does one job: when something goes wrong, it finds everything affected and proves each finding, so a compliance lead can sign it off.
+- **"Don't Veeva, TrackWise or Siemens already do this?"** They hold the records: batch genealogy, recall workflows, complaints and deviations. Knock-on starts from a plain-English incident report, follows the links across those records to customers and legal duties, and hands back findings with evidence for sign-off. We'd read from those systems, not replace them.
+- **"Any start-up doing this?"** The closest we found is Cognitio Labs (YC), doing traceability records for food under the US FSMA 204 rule. That's food, not chemicals, and it shows regulators already expect fast trace-back.
+- **"Why not fine-tune a model?"** We don't train a model. We build the checks around it: the graph, the reviewer, the sign-off. So when a better model comes out, we switch to it without retraining anything.
+- **"What does it cost?"** About $0.40 to $1.30 of model usage per incident (latest run $1.26), 1.5 to 5 minutes. Next step: a nightly sweep in code, so the agents only run where something looks wrong.
+- **"How sure are you, from so few runs?"** The ethylene incident: 8 of 8 fresh runs on Modal found everything (95% interval 0.68 to 1.00). We count runs, not batches, because the 116 batches all come from one incident. The reviewer rejected 40 of 41 planted false findings.
 - **"What if the agent is wrong?"** It only proposes. The reviewer checks the evidence, a person approves, and every version is kept.
+- **"Isn't a second AI just marking its own homework?"** We planted 41 false findings: the reviewer rejected 40. Code checks caught about half (wrong counts, wrong IDs) and the AI reviewer caught the rest (changed numbers, extra claims). When we tried a cheaper model as the tracer, it found the same 116 lots in 77 s, but the reviewer rejected 6 of its 7 findings because the evidence didn't hold up (one run, 16:31).
+- **"Opus and Sonnet are both Claude. Same blind spots?"** Possibly, which is why the code checks don't depend on any model. A reviewer from a different model family is our next step.
 - **"Your prompt says 'May' and names the site. Isn't that a hint?"** A real incident report says that too. The agent never sees the answer key, and the schema it reads has the planted stories stripped out.
 - **"Is the data real?"** No. It's TuringDB's synthetic company; the substances and regulations are real. Limits: one company, scenarios planted by the dataset author.
 - **"Why a graph?"** (TuringDB's slide) SQL rebuilds every link at query time, and vector search only finds similar text. The graph stores the links, so the agent can follow them.
+
+## Before you say it
+- "All 5 incidents, 3 runs each" comes from Rick's runs (14:47 to 14:52), not re-checked on this machine. If Rick can't point to the run files, drop that sentence and say "8 of 8 repeated runs" instead.
 
 ## Phrases to use (from today's talks)
 - TuringDB: "follows the trail", "sees knock-on effects", "works across silos", "time travel".
