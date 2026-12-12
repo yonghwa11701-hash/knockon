@@ -191,10 +191,20 @@ function setupMap(data) {
     get("caption").textContent = full
       ? "Select a grade or country to explore its shipments, sites and lot codes."
       : "The lab flagged "+failed.size+" lots. Only "+matched.length+" belong to this incident. The map shows those lots and their destinations.";
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-      wireGroup.animate([{opacity:.1},{opacity:1}],{duration:360});
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (full && ripple) {
+        // Knock-on ripple: the paths only tracing finds draw in from left to right.
+        for (const path of wireGroup.querySelectorAll('path[stroke="'+hot+'"]')) {
+          path.setAttribute("pathLength","1");
+          const delay = (Number(path.getAttribute("d").split(" ")[0].slice(1)) - xs[2]) * 1.6;
+          path.animate([{strokeDasharray:"1 1",strokeDashoffset:1},{strokeDasharray:"1 1",strokeDashoffset:0}],
+            {duration:650,delay,easing:"ease-out",fill:"backwards"});
+        }
+      } else wireGroup.animate([{opacity:.1},{opacity:1}],{duration:360});
+    }
   }
-  get("bFull").onclick=()=>draw(true);
+  let ripple=false;
+  get("bFull").onclick=()=>{ ripple=get("bFull").getAttribute("aria-pressed")!=="true"; draw(true); ripple=false; };
   get("bNaive").onclick=()=>draw(false);
   draw(true);
 }

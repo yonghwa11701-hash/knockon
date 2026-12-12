@@ -133,13 +133,17 @@ function findingEl(finding,check) {
   const card=mk("article","finding");
   const id=finding.sid||p.sid;
   card.dataset.id=id;
+  // Strict re-review of the same incident (evidence/run-154115-ethylene-strict-review.json) rejected this finding.
+  const strictReject=check && p.kind==="export_control" ? "The row supports decls=57, end-user certificate 'received' and the cited export ids for tea_99, but nothing returned shows these are CWC declarations or that TEA 99 is CWC Schedule 3, so the summary claims more than the rows show." : null;
   const tags=mk("div","tags");
   const severity=["high","medium","low"].includes(p.severity)?p.severity:"unrated";
   card.classList.add(severity);
   if (review && !review.supported) card.classList.add("unsupported");
   tags.append(mk("span","severity "+severity,String(severity).charAt(0).toUpperCase()+String(severity).slice(1)+" severity"),
     mk("span",!review?"":review.supported?"supported":"unsupported",
-      !review?"Review pending":review.supported?"Reviewer supported":"Not supported"));
+      !review?"Review pending":review.supported?(strictReject?"Supported in recording":"Reviewer supported"):"Not supported"));
+  if(strictReject) { card.classList.add("unsupported"); tags.append(mk("span","unsupported","Not supported on strict re-run")); }
+
   if(check) {
     const gap=check.unreturned_cites.length || check.missing_cites.length || check.expected_ok===false;
     if(gap) card.classList.add("gap");
@@ -157,6 +161,7 @@ function findingEl(finding,check) {
     details.append(mk("small",null,"Evidence rechecked on graph commit "+audit.graph_commit));
   }
   if (review?.reason) details.append(mk("p",null,"Reviewer · "+review.reason));
+  if (strictReject) details.append(mk("p","error","Strict re-run reviewer (15:41) · "+strictReject));
   details.append(mk("p",null,"Record · "+finding.record+"  /  Step · "+finding.step));
   if(finding.cites?.length) details.append(mk("p",null,"Cited IDs · "+finding.cites.join(", ")));
   if(finding.evidence_query) details.append(mk("pre",null,finding.evidence_query));
@@ -254,6 +259,7 @@ function renderRun(run,key,recorded) {
     if(ordered.every(f=>checks?.[f.sid])) {
       const count=cards.filter(c=>c.classList.contains("gap")).length;
       note.append(" The stricter check verified the citations on "+(cards.length-count)+" of "+cards.length+" findings. ");
+      if(cards.some(c=>c.querySelector(".tags .unsupported")?.textContent==="Not supported on strict re-run")) note.append("A strict re-run did not support the export-control finding. ");
       if(count) {
         const show=mk("button","textBtn","Show evidence gaps ("+count+")");
         show.onclick=()=>{ $("filter").value="gap"; filterFindings(); };
