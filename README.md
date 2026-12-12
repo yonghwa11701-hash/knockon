@@ -1,6 +1,6 @@
 # Knock-on
 
-Live demo: https://web-tau-indol-90.vercel.app
+Live demo: https://ai-work--knockon-web-web.us-east.modal.run (3D plant tour: https://ai-work--knockon-web-web.us-east.modal.run/plant.html)
 
 **When something goes wrong in a chemical plant, find everything it touched, with the evidence.**
 

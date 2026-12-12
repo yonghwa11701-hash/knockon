@@ -28,8 +28,9 @@ Paste field by field. Check each number against README.md before submitting.
 **Built with:** TuringDB (graph, versioned commits, time travel), Claude (tracer + reviewer), Modal (repeated runs + backup hosting), Vercel.
 
 **Links:**
-- Live demo: https://web-tau-indol-90.vercel.app
-- Backup: https://ai-work--knockon-web-web.us-east.modal.run
+- Live demo: https://ai-work--knockon-web-web.us-east.modal.run
+- 3D plant tour: https://ai-work--knockon-web-web.us-east.modal.run/plant.html
+- Earlier build (Vercel, before the plant tour): https://web-tau-indol-90.vercel.app
 - Repo: https://github.com/yonghwa11701-hash/knockon (private: ask the desk whether judges need access)
 - Video: [add after recording]
 
