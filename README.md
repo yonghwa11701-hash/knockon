@@ -31,6 +31,10 @@ The reviewer re-runs that query and supports the finding only if the rows prove 
 
 **Total: 5 of 5 incidents fully found, 44 of 46 findings supported by the reviewer.**
 
+**Repeated 3 times per incident (15 runs, same prompts, 14:47 to 14:52): every run found every affected item (recall 1.00 in 15 of 15).**
+Reviewer: 132 of 144 findings supported (92%); the weakest run had 5 of 9 (compressor trip). EUDR flagged the same 121 extra lots in 2 of 3 runs and none in the third.
+Each run took 90 to 250 s and cost about $0.40 to $1.20 of plan usage.
+
 What didn't work, honestly:
 - **EUDR, 121 extra lots:** these were made from palm alcohol received *before* the 30 Dec 2025 EUDR date but shipped to the EU *after* it. The agent applied the date to the shipment; the answer key applies it to raw-material receipt. A person should decide which reading applies.
 - **TEA, 2 findings unsupported:** the reviewer judged that their evidence rows didn't fully prove the summary.
