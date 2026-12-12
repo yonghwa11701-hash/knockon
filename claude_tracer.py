@@ -101,9 +101,12 @@ def code_versions() -> dict:
     """Last commit of each file that decides a result, so every saved number can be traced to code."""
     out = {}
     for f in ("claude_tracer.py", "query.py", "reviewer.py", "score.py"):
-        r = subprocess.run(["git", "log", "-1", "--format=%h", "--", f], cwd=HERE, capture_output=True, text=True)
-        dirty = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", f], cwd=HERE).returncode != 0
-        out[f] = (r.stdout.strip() or "unknown") + ("+uncommitted" if dirty else "")
+        try:  # Modal containers have no git or .git: record "unknown" rather than lose the finished run
+            r = subprocess.run(["git", "log", "-1", "--format=%h", "--", f], cwd=HERE, capture_output=True, text=True)
+            dirty = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", f], cwd=HERE, capture_output=True).returncode not in (0,)
+            out[f] = (r.stdout.strip() + ("+uncommitted" if dirty else "")) if r.returncode == 0 and r.stdout.strip() else "unknown"
+        except OSError:
+            out[f] = "unknown"
     return out
 
 def format_findings(res: dict, t0: float) -> list:
