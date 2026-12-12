@@ -1,0 +1,287 @@
+{
+  "incident": "Check our export compliance for Schedule 3 chemicals in 2026.",
+  "answer": "Not compliant: in 2026, 5 Schedule 3 triethanolamine exports from Teesmouth to the distributor Marisco (TR, DK, CH) were shipped, delivered and paid while their end-user certificates were still pending. The audit finding and its remediation are open and past due, and 2026 TEA output is above the registered UK REACH tonnage band.",
+  "counts": {
+    "lots": 5,
+    "shipments": 5,
+    "customer_sites": 3
+  },
+  "affected_lot_codes": [
+    "TEA99-TM-2601-0111",
+    "TEA99-TM-2603-0122",
+    "TEA99-TM-2603-0126",
+    "TEA99-TM-2604-0137",
+    "TEA99-TM-2604-0139",
+    "DL-807257",
+    "DL-807881",
+    "DL-808112",
+    "DL-808856",
+    "DL-808949",
+    "SO-105745",
+    "SO-106250",
+    "SO-106441",
+    "SO-107017",
+    "SO-107090",
+    "EXD-807257",
+    "EXD-807881",
+    "EXD-808112",
+    "EXD-808856",
+    "EXD-808949"
+  ],
+  "not_confirmed": [
+    "No CWC annual production declaration (or a ps_reg_check work item) for 2025 or 2026 exists in the graph, so I could not confirm whether TEA output above 30 t was declared.",
+    "The graph records no CWC party status for any country. Treating Egypt (8 TEA shipments in 2026) as a non-party state relies on knowledge from outside the graph.",
+    "I could not confirm why tc_screen passed and the shipments were released before tc_enduser closed. No release-gate record links the two steps.",
+    "The open tc_enduser work items show sla_breached=False even though they are months past the 72 h SLA. I could not tell from the graph whether this is a data or a flagging error.",
+    "All 2026 TEA export declarations fall under reg:cwc. None is filed under reg:dual_use, so I could not check sanctions screening beyond the completed tc_screen work items.",
+    "Complaint CP-2747 on DL-808949 concerns a short delivery and is unrelated to export compliance."
+  ],
+  "findings": [
+    {
+      "sid": "act:knockon-1797086886-0",
+      "step": "tc_enduser",
+      "record": "customer:marisco",
+      "cites": [
+        "customer:marisco",
+        "export:8856",
+        "export:7881",
+        "export:8949",
+        "export:7257",
+        "export:8112",
+        "req:cwc_export"
+      ],
+      "evidence_query": "MATCH (e:ExportDeclaration)-[:FOR_SHIPMENT]->(sh:Shipment)-[:DELIVERED_TO]->(cs:CustomerSite)<-[:HAS_SITE]-(cu:Customer) MATCH (cs)-[:IN_COUNTRY]->(c:Country) WHERE e.sid IN ['export:8856','export:7881','export:8949','export:7257','export:8112'] RETURN cu.sid, cu.name, count(DISTINCT sh) AS shipments, count(DISTINCT cs) AS sites, collect(DISTINCT c.code) AS countries",
+      "expected": "shipments=5",
+      "props": {
+        "sid": "act:knockon-1797086886-0",
+        "name": "5 TEA-99 (Schedule 3) export declarations dated 2026 still have enduser_certific",
+        "kind": "export_without_enduser_certificate",
+        "summary": "5 TEA-99 (Schedule 3) export declarations dated 2026 still have enduser_certificate='pending'. All 5 are for shipments to Marisco Chemie Distribution, delivered to 3 of its sites in DK, CH and TR.",
+        "outcome": "Possible breach of the CWC requirement that non-prohibited Schedule 3 exports carry an end-user certificate. Get the certificates now or treat this as a breach and report it.",
+        "confidence": 0.95,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:06"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "shipments=5",
+        "expected_ok": true,
+        "supported": false,
+        "reason": "The query returns the Marisco, 5 shipments, 3 sites and DK/CH/TR parts, but it never returns enduser_certificate, the 2026 dates or the Schedule 3 status of TEA-99. The headline claim that all 5 are 'pending' is therefore not shown by these rows."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086886-1",
+      "step": "tc_enduser",
+      "record": "export:7257",
+      "cites": [
+        "wi:10795",
+        "wi:10797",
+        "wi:10799",
+        "wi:10801",
+        "wi:10803",
+        "export:7257",
+        "export:7881",
+        "export:8112",
+        "export:8856",
+        "export:8949"
+      ],
+      "evidence_query": "MATCH (w:WorkItem)-[:ABOUT]->(e:ExportDeclaration) MATCH (w)-[:INSTANCE_OF]->(p:ProcessStep {code:'tc_enduser'}) WHERE e.sid IN ['export:8856','export:7881','export:8949','export:7257','export:8112'] RETURN w.sid, w.code, w.status, w.opened_at, w.closed_at, p.code, p.sla_hours, e.code, e.enduser_certificate",
+      "expected": "5 rows",
+      "props": {
+        "sid": "act:knockon-1797086886-1",
+        "name": "The 5 tc_enduser work items for EXD-807257, EXD-807881, EXD-808112, EXD-808856 a",
+        "kind": "open_work_item_past_sla",
+        "summary": "The 5 tc_enduser work items for EXD-807257, EXD-807881, EXD-808112, EXD-808856 and EXD-808949 are still open. They were opened between 2026-03-13 and 2026-06-18, and the step SLA is 72 hours. The certificate on all 5 is still pending.",
+        "outcome": "The end-user checks have been open for months against a 72-hour SLA. Close them or escalate them. sla_breached is not set on these items, so check the SLA flagging.",
+        "confidence": 0.9,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:06"
+      },
+      "review": {
+        "evidence_rows": 5,
+        "missing_cites": [],
+        "expected": "5 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "All 5 rows (wi:10795/10797/10799/10801/10803) are open and linked to tc_enduser with sla_hours 72. Opened_at runs from 2026-03-13 to 2026-06-18, the codes EXD-807257/807881/808112/808856/808949 match, and each certificate is pending."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086886-2",
+      "step": "cc_trace",
+      "record": "ship:7257",
+      "cites": [
+        "ship:7257",
+        "so:5745",
+        "so:6250",
+        "so:6441",
+        "so:7017",
+        "so:7090",
+        "inv:7257",
+        "inv:7881",
+        "inv:8112",
+        "inv:8856",
+        "inv:8949"
+      ],
+      "evidence_query": "MATCH (e:ExportDeclaration)-[:FOR_SHIPMENT]->(sh:Shipment)-[:FULFILS]->(ol:OrderLine)<-[:HAS_LINE]-(so:SalesOrder) MATCH (i:Invoice)-[:BILLS]->(sh) WHERE e.sid IN ['export:8856','export:7881','export:8949','export:7257','export:8112'] RETURN e.code, sh.code, sh.shipped_on, so.sid, so.code, so.status, i.sid, i.code, i.status, i.amount",
+      "expected": "5 rows",
+      "props": {
+        "sid": "act:knockon-1797086886-2",
+        "name": "The 5 shipments with pending certificates (DL-807257, DL-807881, DL-808112, DL-8",
+        "kind": "goods_delivered_and_invoiced",
+        "summary": "The 5 shipments with pending certificates (DL-807257, DL-807881, DL-808112, DL-808856, DL-808949) shipped between 2026-03-13 and 2026-06-18. Their sales orders SO-105745, SO-106250, SO-106441, SO-107017 and SO-107090 are 'delivered', and all 5 invoices are 'paid'.",
+        "outcome": "The material has already reached the consignee, so it cannot be held back. Trace the end use with the distributor.",
+        "confidence": 0.95,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:06"
+      },
+      "review": {
+        "evidence_rows": 5,
+        "missing_cites": [],
+        "expected": "5 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "All 5 rows match: DL-807257/807881/808112/808856/808949 shipped 2026-03-13 to 2026-06-18, SO-105745/106250/106441/107017/107090 are delivered, and inv:7257/7881/8112/8856/8949 are paid."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086886-3",
+      "step": "tc_enduser",
+      "record": "finding:F-2026-051",
+      "cites": [
+        "finding:F-2026-051",
+        "audit:IA-2026-05",
+        "ctl:enduser_check",
+        "rem:F-2026-051"
+      ],
+      "evidence_query": "MATCH (af:AuditFinding {sid:'finding:F-2026-051'})-[:AGAINST]->(c:Control) MATCH (af)-[:RAISED_IN]->(a:Audit) MATCH (ra:RemediationAction)-[:ADDRESSES]->(af) MATCH (rk:Risk)-[:MITIGATED_BY]->(c) RETURN af.sid, af.severity, af.status, a.sid, a.date, c.sid, c.effectiveness, ra.sid, ra.status, ra.due, rk.sid, rk.rating",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086886-3",
+        "name": "Audit finding F-2026-051 (high, open) from audit IA-2026-05 (2026-07-09) is rais",
+        "kind": "audit_finding_overdue_remediation",
+        "summary": "Audit finding F-2026-051 (high, open) from audit IA-2026-05 (2026-07-09) is raised against ctl:enduser_check. Its remediation rem:F-2026-051 is in_progress with a due date of 2026-10-31.",
+        "outcome": "The remediation is past its due date (today is 2026-12-12). Escalate it to the trade compliance owner.",
+        "confidence": 0.95,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:06"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The single row shows finding:F-2026-051 high/open, audit:IA-2026-05 dated 2026-07-09, ctl:enduser_check, and rem:F-2026-051 in_progress due 2026-10-31."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086886-4",
+      "step": "tc_enduser",
+      "record": "ctl:enduser_check",
+      "cites": [
+        "ctl:enduser_check",
+        "finding:F-2026-051",
+        "risk:r_cwc"
+      ],
+      "evidence_query": "MATCH (af:AuditFinding {sid:'finding:F-2026-051'})-[:AGAINST]->(c:Control) MATCH (af)-[:RAISED_IN]->(a:Audit) MATCH (ra:RemediationAction)-[:ADDRESSES]->(af) MATCH (rk:Risk)-[:MITIGATED_BY]->(c) RETURN af.sid, af.severity, af.status, a.sid, a.date, c.sid, c.effectiveness, ra.sid, ra.status, ra.due, rk.sid, rk.rating",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086886-4",
+        "name": "ctl:enduser_check is still rated 'effective' while high finding F-2026-051 again",
+        "kind": "control_rating_inconsistent",
+        "summary": "ctl:enduser_check is still rated 'effective' while high finding F-2026-051 against it is open. It mitigates risk:r_cwc, which is rated 10.",
+        "outcome": "Re-rate the control as ineffective until the remediation is proven.",
+        "confidence": 0.85,
+        "severity": "medium",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:06"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The row shows ctl:enduser_check effectiveness 'effective' alongside open high finding F-2026-051, and risk:r_cwc with rating 10."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086886-5",
+      "step": "ps_reg_check",
+      "record": "registration:le_gb:tea",
+      "cites": [
+        "registration:le_gb:tea",
+        "ctl:tonnage_monitor",
+        "req:cwc_declare"
+      ],
+      "evidence_query": "MATCH (r:Registration {sid:'registration:le_gb:tea'}) MATCH (l:Lot)-[:OF_GRADE]->(g:ProductGrade {sid:'grade:tea_99'}) MATCH (l)-[:MADE_AT]->(p:Plant) WHERE l.produced_on >= '2026-01-01' AND l.produced_on < '2027-01-01' RETURN r.tonnage_band AS band, r.status AS reg_status, p.code AS plant, count(l) AS lots, sum(l.quantity) AS tonnes",
+      "expected": "lots=93",
+      "props": {
+        "sid": "act:knockon-1797086886-5",
+        "name": "In 2026, Teesmouth (TM) produced 93 TEA-99 lots totalling about 27,204 t. The ac",
+        "kind": "tonnage_above_registered_band",
+        "summary": "In 2026, Teesmouth (TM) produced 93 TEA-99 lots totalling about 27,204 t. The active UK REACH registration for TEA has a tonnage band of 1000-10000 t.",
+        "outcome": "2026 TEA output is above the registered band. Update the registration and check ctl:tonnage_monitor. Output is also far above the 30 t CWC declaration threshold (req:cwc_declare), so an annual CWC declaration is due.",
+        "confidence": 0.85,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:06"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "lots=93",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The single row for plant TM shows 93 lots and about 27,203.8 t in 2026, with registration band '1000-10000 t' and status 'active'."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086886-6",
+      "step": "tc_screen",
+      "record": "country:EG",
+      "cites": [
+        "country:EG",
+        "req:cwc_export",
+        "ctl:export_screen"
+      ],
+      "evidence_query": "MATCH (sh:Shipment)-[:CARRIES_LOT]->(l:Lot)-[:OF_GRADE]->(g:ProductGrade {sid:'grade:tea_99'}) MATCH (sh)-[:DELIVERED_TO]->(cs:CustomerSite)-[:IN_COUNTRY]->(c:Country {code:'EG'}) MATCH (e:ExportDeclaration)-[:FOR_SHIPMENT]->(sh) WHERE sh.shipped_on >= '2026-01-01' AND sh.shipped_on < '2027-01-01' RETURN count(DISTINCT sh) AS shipments, c.name AS country, count(DISTINCT cs) AS sites, collect(DISTINCT e.enduser_certificate) AS certs",
+      "expected": "shipments=8",
+      "props": {
+        "sid": "act:knockon-1797086886-6",
+        "name": "In 2026, 8 TEA-99 shipments went to 3 customer sites in Egypt. Every export decl",
+        "kind": "destination_party_status_check",
+        "summary": "In 2026, 8 TEA-99 shipments went to 3 customer sites in Egypt. Every export declaration for them shows enduser_certificate 'received'.",
+        "outcome": "The graph does not record which countries are CWC parties. Outside the graph, Egypt is understood not to be a party, and req:cwc_export prohibits TEA exports to non-party states. Trade compliance must confirm Egypt's status urgently.",
+        "confidence": 0.5,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:06"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "shipments=8",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The row shows 8 distinct shipments to 3 sites in Egypt, and the only certificate value is ['received']."
+      }
+    }
+  ],
+  "engine": "claude -p (no API key)",
+  "seconds": 121,
+  "turns": 27,
+  "cost_usd": 0.5053993000000001,
+  "log": [
+    "7 findings in 121 s, 27 turns",
+    "reviewer: 6 of 7 findings supported by re-run evidence"
+  ],
+  "raw_error": null
+}

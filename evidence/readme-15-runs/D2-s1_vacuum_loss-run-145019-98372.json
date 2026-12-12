@@ -1,0 +1,405 @@
+{
+  "incident": "We lost vacuum on a drying column at Westhaven in mid-August 2026. What did it affect?",
+  "answer": "The vacuum loss on drying column C-425 at Westhaven (alarm AL-WH-260810-01, 10\u201311 Aug 2026) produced 3 glycol lots that failed the water test. All 3 were released under concession and went out in 26 shipments to 23 customers (24 sites, 15 countries). One customer complaint (CP-2601, Tessaro Fibres) is still open, as are the non-conformance, the corrective action (CAPA) and a high-severity audit finding.",
+  "counts": {
+    "lots": 3,
+    "shipments": 26,
+    "customer_sites": 24
+  },
+  "affected_lot_codes": [
+    "MEGAG-WH-2608-0168",
+    "DEGTG-WH-2608-0252",
+    "TEGTG-WH-2608-0084",
+    "DL-810214",
+    "DL-810167",
+    "DL-810221",
+    "DL-810260",
+    "DL-810262",
+    "DL-810233",
+    "DL-810210",
+    "DL-810202",
+    "DL-810238",
+    "DL-810746",
+    "DL-810394",
+    "DL-810749",
+    "DL-810723",
+    "DL-810721",
+    "DL-810740",
+    "DL-810727",
+    "DL-810735",
+    "DL-810731",
+    "DL-810705",
+    "DL-810293",
+    "DL-810709",
+    "DL-810774",
+    "DL-810730",
+    "DL-810683",
+    "DL-810752",
+    "DL-810771",
+    "SO-108101",
+    "SO-108065",
+    "SO-108107",
+    "SO-108138",
+    "SO-108139",
+    "SO-108116",
+    "SO-108100",
+    "SO-108093",
+    "SO-108120",
+    "SO-108519",
+    "SO-108238",
+    "SO-108522",
+    "SO-108500",
+    "SO-108498",
+    "SO-108514",
+    "SO-108502",
+    "SO-108509",
+    "SO-108506",
+    "SO-108485",
+    "SO-108165",
+    "SO-108488",
+    "SO-108545",
+    "SO-108505",
+    "SO-108468",
+    "SO-108525",
+    "SO-108542"
+  ],
+  "not_confirmed": [
+    "No downstream genealogy: no lot consumed any of the 3 affected lots (CONSUMED*1..4 returned 0 rows).",
+    "No export declarations are linked to the 26 shipments, even though some went to non-EU sites (NO, TR, EG, GB). I could not tell whether declarations were missing or not required.",
+    "The alarm report gives a high limit of 0.36 bar, but the sensor record has limit_high 1.3. This mismatch is unresolved.",
+    "The graph does not show whether the authority notification (inc_notify) actually went out, only that the work item is done.",
+    "Complaint CP-2722 (customer:c216, shipment ship:10202, lot TEGTG-0084) is about the wrong SDS language. It is closed and not related to water.",
+    "Apart from CP-2601, no customer has raised a complaint, and the graph shows no record that the 23 customers were notified about the concession.",
+    "No safety incident, emission report or permit exceedance is linked to the alarm.",
+    "Lot MEGAG-WH-2608-0168 has duplicate sample/test/review/release work items. I could not determine why."
+  ],
+  "findings": [
+    {
+      "sid": "act:knockon-1797086889-0",
+      "step": "inc_investigate",
+      "record": "alarm:WH-2608-vacuum",
+      "cites": [
+        "alarm:WH-2608-vacuum",
+        "equip:WH:C-425",
+        "wo:vac425",
+        "equip:WH:P-VAC-425"
+      ],
+      "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})-[:ON_SENSOR]->(s:Sensor)<-[:HAS_SENSOR]-(e:Equipment) MATCH (a)-[:RESOLVED_BY]->(wo:WorkOrder)-[:ON_EQUIPMENT]->(p:Equipment) RETURN a.sid, a.code, a.started_at, a.ended_at, a.peak, s.limit_high, a.cause, e.sid, wo.sid, wo.status, p.sid",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086889-0",
+        "name": "High-priority alarm AL-WH-260810-01 on column C-425 ran from 2026-08-10T14:20 to",
+        "kind": "root_cause",
+        "summary": "High-priority alarm AL-WH-260810-01 on column C-425 ran from 2026-08-10T14:20 to 2026-08-11T03:05 and peaked at 0.52. The recorded cause is a vacuum pump seal leak with the standby pump slow to hold. Work order WO-VAC-425 on P-VAC-425 resolved it and is done.",
+        "outcome": "Root cause found and corrected. The product made during the excursion needs follow-up.",
+        "confidence": 0.95,
+        "severity": "medium",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": false,
+        "reason": "The row for alarm:WH-2608-vacuum confirms times, peak 0.52, cause, and wo:vac425 done on equip:WH:P-VAC-425, but no priority field is returned, so the claim 'High-priority' is not shown by the rows."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086889-1",
+      "step": "qr_review",
+      "record": "alarm:WH-2608-vacuum",
+      "cites": [
+        "lot:TEGTG-WH-2608-0084",
+        "lot:DEGTG-WH-2608-0252",
+        "lot:MEGAG-WH-2608-0168",
+        "result:TEGTG-WH-2608-0084:2",
+        "result:DEGTG-WH-2608-0252:2",
+        "result:MEGAG-WH-2608-0168:2"
+      ],
+      "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})-[:AFFECTED]->(l:Lot)-[:HAS_RESULT]->(r:LabResult)-[:AGAINST_SPEC]->(sp:SpecLimit) WHERE r.parameter = 'Water' RETURN l.sid, l.code, l.status, l.concession, r.sid, r.value, sp.limit_high, r.status",
+      "expected": "3 rows",
+      "props": {
+        "sid": "act:knockon-1797086889-1",
+        "name": "The alarm affected 3 lots: TEGTG-WH-2608-0084, DEGTG-WH-2608-0252 and MEGAG-WH-2",
+        "kind": "affected_lots",
+        "summary": "The alarm affected 3 lots: TEGTG-WH-2608-0084, DEGTG-WH-2608-0252 and MEGAG-WH-2608-0168. Each failed its Water release test (0.1181 vs limit 0.1; 0.1151 vs 0.1; 0.2185 vs 0.2) and each was 'released under concession'.",
+        "outcome": "Off-spec product reached the market under concession.",
+        "confidence": 0.95,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 3,
+        "missing_cites": [],
+        "expected": "3 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "All 3 rows (lot TEGTG-0084, DEGTG-0252, MEGAG-0168) show Water values 0.1181/0.1151/0.2185 vs limits 0.1/0.1/0.2, status fail, and 'released under concession'."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086889-2",
+      "step": "cc_trace",
+      "record": "alarm:WH-2608-vacuum",
+      "cites": [
+        "alarm:WH-2608-vacuum",
+        "lot:TEGTG-WH-2608-0084",
+        "lot:DEGTG-WH-2608-0252",
+        "lot:MEGAG-WH-2608-0168"
+      ],
+      "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})-[:AFFECTED]->(l:Lot)<-[:CARRIES_LOT]-(s:Shipment)-[:DELIVERED_TO]->(cs:CustomerSite)<-[:HAS_SITE]-(cu:Customer) MATCH (cs)-[:IN_COUNTRY]->(c:Country) RETURN count(DISTINCT l) AS lots, count(DISTINCT s) AS shipments, count(DISTINCT cs) AS sites, count(DISTINCT cu) AS customers, count(DISTINCT c) AS countries",
+      "expected": "shipments=26",
+      "props": {
+        "sid": "act:knockon-1797086889-2",
+        "name": "The 3 affected lots went out in 26 shipments to 24 customer sites of 23 customer",
+        "kind": "customer_exposure",
+        "summary": "The 3 affected lots went out in 26 shipments to 24 customer sites of 23 customers in 15 countries.",
+        "outcome": "All of these customers need notifying, and the concession must be assessed for each one.",
+        "confidence": 0.9,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "shipments=26",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The single row gives lots=3, shipments=26, sites=24, customers=23, countries=15, which matches the finding exactly."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086889-3",
+      "step": "cc_investigate",
+      "record": "complaint:1",
+      "cites": [
+        "complaint:1",
+        "customer:tessaro",
+        "ship:10749",
+        "lot:DEGTG-WH-2608-0252",
+        "wi:14418"
+      ],
+      "evidence_query": "MATCH (c:Complaint {sid:'complaint:1'})-[:ABOUT_SHIPMENT]->(s:Shipment)-[:CARRIES_LOT]->(l:Lot) MATCH (c)-[:FROM_CUSTOMER]->(cu:Customer) MATCH (w:WorkItem {sid:'wi:14418'})-[:ABOUT]->(c) RETURN c.code, c.status, c.received_on, c.text, cu.sid, s.sid, l.sid, w.sid, w.status",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086889-3",
+        "name": "Complaint CP-2601 from customer:tessaro (received 2026-10-01, status open) repor",
+        "kind": "open_complaint",
+        "summary": "Complaint CP-2601 from customer:tessaro (received 2026-10-01, status open) reports hazy DEG with 0.11 percent water against the customer's 0.10 limit. It concerns shipment ship:10749, which carried lot DEGTG-WH-2608-0252. Root-cause work item wi:14418 is still open.",
+        "outcome": "The open complaint should be closed out against this incident.",
+        "confidence": 0.95,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The 1 row shows CP-2601 open, received 2026-10-01, customer:tessaro, ship:10749, lot:DEGTG-WH-2608-0252, wi:14418 open, and text with 0.11 vs 0.10 percent."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086889-4",
+      "step": "qr_review",
+      "record": "nc:2608-vacuum",
+      "cites": [
+        "nc:2608-vacuum",
+        "capa:2608-vacuum"
+      ],
+      "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})<-[:CAUSED_BY]-(d:Deviation)<-[:RAISED_FROM]-(n:NonConformance)<-[:ADDRESSES]-(cp:CAPA) RETURN n.sid, n.code, n.status, n.root_cause, cp.sid, cp.code, cp.due, cp.status, count(DISTINCT d) AS deviations",
+      "expected": "deviations=3",
+      "props": {
+        "sid": "act:knockon-1797086889-4",
+        "name": "Non-conformance NC-2026-031 (open) is raised from the 3 deviations. Its root cau",
+        "kind": "open_nc_capa",
+        "summary": "Non-conformance NC-2026-031 (open) is raised from the 3 deviations. Its root cause is given as vacuum loss on C-425 with lots released under concession without the quality manager's signature. CAPA-2026-017 is open and due 2026-12-20.",
+        "outcome": "The CAPA is due in 8 days and needs driving to closure.",
+        "confidence": 0.95,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "deviations=3",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The row shows NC-2026-031 open with the stated root cause, CAPA-2026-017 open due 2026-12-20, and deviations=3."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086889-5",
+      "step": "qr_review",
+      "record": "dev:1",
+      "cites": [
+        "dev:1",
+        "lot:MEGAG-WH-2608-0168"
+      ],
+      "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})<-[:CAUSED_BY]-(d:Deviation {sid:'dev:1'})-[:ON_LOT]->(l:Lot) RETURN d.sid, d.code, d.severity, d.status, d.raised_on, l.sid",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086889-5",
+        "name": "Major deviation DEV-26001 on lot MEGAG-WH-2608-0168 (raised 2026-08-10) is still",
+        "kind": "open_deviation",
+        "summary": "Major deviation DEV-26001 on lot MEGAG-WH-2608-0168 (raised 2026-08-10) is still open.",
+        "outcome": "The deviation needs closing.",
+        "confidence": 0.95,
+        "severity": "medium",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The row shows dev:1 DEV-26001, major, open, raised 2026-08-10, on lot:MEGAG-WH-2608-0168, linked to the alarm."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086889-6",
+      "step": "qr_release",
+      "record": "finding:F-2025-031",
+      "cites": [
+        "finding:F-2025-031",
+        "ctl:lot_release",
+        "rem:F-2025-031",
+        "capa:2608-vacuum"
+      ],
+      "evidence_query": "MATCH (cp:CAPA {sid:'capa:2608-vacuum'})-[:RELATES_TO]->(af:AuditFinding)-[:AGAINST]->(c:Control) MATCH (ra:RemediationAction)-[:ADDRESSES]->(af) RETURN af.sid, af.code, af.severity, af.status, c.sid, ra.sid, ra.due, ra.status",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086889-6",
+        "name": "The CAPA relates to audit finding F-2025-031 (high, open) against control ctl:lo",
+        "kind": "audit_finding",
+        "summary": "The CAPA relates to audit finding F-2025-031 (high, open) against control ctl:lot_release. Its remediation rem:F-2025-031 was due 2026-03-31 and is overdue.",
+        "outcome": "This is a repeat failure of the concession-release control, and the remediation is overdue.",
+        "confidence": 0.9,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The row shows finding:F-2025-031 (high, open) against ctl:lot_release, with rem:F-2025-031 due 2026-03-31 and status overdue."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086889-7",
+      "step": "qr_review",
+      "record": "lot:MEGAG-WH-2608-0168",
+      "cites": [
+        "lot:MEGAG-WH-2608-0168",
+        "wi:11586",
+        "wi:14406"
+      ],
+      "evidence_query": "MATCH (l:Lot {sid:'lot:MEGAG-WH-2608-0168'})<-[:ABOUT]-(w:WorkItem)-[:INSTANCE_OF]->(ps:ProcessStep) WHERE ps.code = 'qr_review' RETURN l.sid, w.sid, w.code, w.status, w.sla_breached, w.opened_at, w.closed_at, ps.code, ps.sla_hours",
+      "expected": "2 rows",
+      "props": {
+        "sid": "act:knockon-1797086889-7",
+        "name": "Lot MEGAG-WH-2608-0168 has two qr_review work items. wi:11586 breached its SLA (",
+        "kind": "sla_breach",
+        "summary": "Lot MEGAG-WH-2608-0168 has two qr_review work items. wi:11586 breached its SLA (8 h step SLA, opened 2026-08-11T05:17, closed 13:24). wi:14406 did not.",
+        "outcome": "The review records are duplicated and one breached its SLA.",
+        "confidence": 0.85,
+        "severity": "low",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 2,
+        "missing_cites": [],
+        "expected": "2 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "Both qr_review rows are present; wi:11586 has sla_breached True (05:17 to 13:24 is over the 8 h SLA) and wi:14406 has False."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086889-8",
+      "step": "inc_notify",
+      "record": "alarm:WH-2608-vacuum",
+      "cites": [
+        "wi:2892",
+        "ctl:incident_report",
+        "reg:comah",
+        "reg:seveso",
+        "reg:responsible_care"
+      ],
+      "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:WH-2608-vacuum'})<-[:ABOUT]-(w:WorkItem)-[:INSTANCE_OF]->(ps:ProcessStep {code:'inc_notify'})<-[:APPLIES_TO]-(c:Control)<-[:SATISFIED_BY]-(rq:Requirement)<-[:HAS_REQUIREMENT]-(rg:Regulation) RETURN w.sid, w.status, w.closed_at, ps.code, c.sid, rq.sid, rg.sid",
+      "expected": "3 rows",
+      "props": {
+        "sid": "act:knockon-1797086889-8",
+        "name": "The 'notify authority if required' work item wi:2892 is done (closed 2026-08-11T",
+        "kind": "regulatory_duty",
+        "summary": "The 'notify authority if required' work item wi:2892 is done (closed 2026-08-11T02:04:49). It falls under control ctl:incident_report, which satisfies COMAH, Seveso and Responsible Care reporting requirements.",
+        "outcome": "The notification step is recorded as done. The graph does not show whether a notification was actually sent.",
+        "confidence": 0.8,
+        "severity": "low",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 3,
+        "missing_cites": [],
+        "expected": "3 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The 3 rows show wi:2892 done, closed 2026-08-11T02:04:49, under ctl:incident_report, satisfying req:comah_report, req:rc_psm and req:seveso_report (reg:comah, reg:responsible_care, reg:seveso)."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086889-9",
+      "step": "cc_trace",
+      "record": "op:WH:GLY:drying",
+      "cites": [
+        "op:WH:GLY:drying",
+        "lot:MEGFG-WH-2608-0587",
+        "lot:MEGFG-WH-2608-0588"
+      ],
+      "evidence_query": "MATCH (u:UnitOperation {sid:'op:WH:GLY:drying'})<-[:PROCESSED_IN]-(l:Lot)-[:HAS_RESULT]->(r:LabResult)-[:AGAINST_SPEC]->(sp:SpecLimit) WHERE l.produced_on >= '2026-08-10' AND l.produced_on <= '2026-08-11' AND r.parameter = 'Water' AND NOT (:AlarmEvent {sid:'alarm:WH-2608-vacuum'})-[:AFFECTED]->(l) RETURN l.sid, l.produced_on, l.status, r.value, sp.limit_high, r.status",
+      "expected": "2 rows",
+      "props": {
+        "sid": "act:knockon-1797086889-9",
+        "name": "The 2 other lots processed in Westhaven drying on 2026-08-10/11 (MEGFG-WH-2608-0",
+        "kind": "scope_check",
+        "summary": "The 2 other lots processed in Westhaven drying on 2026-08-10/11 (MEGFG-WH-2608-0587 and 0588) passed Water (0.0186 and 0.019 vs 0.05). They are not linked to the alarm.",
+        "outcome": "The impact stays limited to the 3 flagged lots.",
+        "confidence": 0.8,
+        "severity": "low",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:50:19"
+      },
+      "review": {
+        "evidence_rows": 2,
+        "missing_cites": [],
+        "expected": "2 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The 2 rows (MEGFG-0588 and 0587) show Water 0.019 and 0.0186 vs limit 0.05, both pass. The query excludes lots linked to the alarm via AFFECTED."
+      }
+    }
+  ],
+  "engine": "claude -p (no API key)",
+  "seconds": 130,
+  "turns": 31,
+  "cost_usd": 0.6199363,
+  "log": [
+    "10 findings in 130 s, 31 turns",
+    "reviewer: 9 of 10 findings supported by re-run evidence"
+  ],
+  "raw_error": null
+}

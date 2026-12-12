@@ -1,0 +1,488 @@
+{
+  "incident": "Was there any deferred maintenance that led to an outage this year, and what did it cost us?",
+  "answer": "Yes. The thrust-bearing inspection on Teesmouth recycle gas compressor K-210 was put off three times (WO-K210-1/2/3, planned 2026-06-02, 07-14 and 08-25; reason: \"Production priority, no reliability engineer approval\"). The bearing then failed. Alarm AL-TM-260914-02 tripped the compressor from 2026-09-14 02:41 to 2026-09-19 18:00 and caused open Tier 2 incident INC-TM-K210, with flaring. 51 sales orders were delayed, carrying \u20ac575,000 in on-time delivery penalties, across 19 customers in 11 countries. 54 of their 65 shipments were late and 6 complaints are open. Audit finding F-2025-071, which flagged exactly this kind of deferral, is still open past its remediation due date.",
+  "counts": {
+    "lots": 0,
+    "shipments": 65,
+    "customer_sites": 0
+  },
+  "affected_lot_codes": [
+    "SO-108423",
+    "SO-108578",
+    "SO-108399",
+    "SO-108391",
+    "SO-108388",
+    "SO-108387",
+    "SO-108507",
+    "SO-108501",
+    "SO-108496",
+    "SO-108493",
+    "SO-108491",
+    "SO-108490",
+    "SO-108528",
+    "SO-108513",
+    "SO-108463",
+    "SO-108455",
+    "SO-108451",
+    "SO-108450",
+    "SO-108470",
+    "SO-108482",
+    "SO-108473",
+    "SO-108477",
+    "SO-108566",
+    "SO-108565",
+    "SO-108558",
+    "SO-108425",
+    "SO-108557",
+    "SO-108631",
+    "SO-108628",
+    "SO-108622",
+    "SO-108422",
+    "SO-108417",
+    "SO-108415",
+    "SO-108445",
+    "SO-108442",
+    "SO-108406",
+    "SO-108370",
+    "SO-108372",
+    "SO-108381",
+    "SO-108428",
+    "SO-108429",
+    "SO-108432",
+    "SO-108611",
+    "SO-108602",
+    "SO-108401",
+    "SO-108404",
+    "SO-108598",
+    "SO-108596",
+    "SO-108546",
+    "SO-108535",
+    "SO-108569",
+    "DL-810625",
+    "DL-810816",
+    "DL-810817",
+    "DL-810591",
+    "DL-810590",
+    "DL-810580",
+    "DL-810577",
+    "DL-810576",
+    "DL-810732",
+    "DL-810724",
+    "DL-810725",
+    "DL-810718",
+    "DL-810715",
+    "DL-810712",
+    "DL-810713",
+    "DL-810711",
+    "DL-810756",
+    "DL-810739",
+    "DL-810678",
+    "DL-810677",
+    "DL-810667",
+    "DL-810662",
+    "DL-810661",
+    "DL-810686",
+    "DL-810701",
+    "DL-810689",
+    "DL-810695",
+    "DL-810800",
+    "DL-810799",
+    "DL-810789",
+    "DL-810627",
+    "DL-810788",
+    "DL-810876",
+    "DL-810877",
+    "DL-810873",
+    "DL-810866",
+    "DL-810624",
+    "DL-810623",
+    "DL-810616",
+    "DL-810617",
+    "DL-810618",
+    "DL-810614",
+    "DL-810613",
+    "DL-810655",
+    "DL-810654",
+    "DL-810650",
+    "DL-810600",
+    "DL-810559",
+    "DL-810561",
+    "DL-810570",
+    "DL-810630",
+    "DL-810631",
+    "DL-810637",
+    "DL-810636",
+    "DL-810635",
+    "DL-810854",
+    "DL-810842",
+    "DL-810593",
+    "DL-810597",
+    "DL-810838",
+    "DL-810836",
+    "DL-810775",
+    "DL-810763",
+    "DL-810804",
+    "DL-810803",
+    "DL-810574",
+    "DL-810672",
+    "DL-810781",
+    "DL-810741",
+    "DL-810565"
+  ],
+  "not_confirmed": [
+    "Total cost: the only cost recorded is the \u20ac575,000 in on-time delivery penalties. The graph has no value for lost production, the repair (WO-K210-R), spare parts or flaring/carbon cost.",
+    "Whether the penalties were actually invoiced or paid: the \u20ac575,000 comes from SalesOrder.otif_penalty_eur. I did not reconcile it with invoices.",
+    "Production lots: the alarm has no AFFECTED edges to any lot, so I could not confirm that any lot was lost or off-spec.",
+    "Customer sites: I counted customers (19) and countries (11) for the delayed orders, but not delivery sites.",
+    "Emission report timing: ER-TM-FLARE-2026-09 shows submitted_on 2026-09-11, before the 2026-09-14 incident, so whether the authority was told on time is unclear.",
+    "Complaints: 4 of the 6 complaint customers (Oakhurst, Velmar Agro, Pendle, Stanmore Chemicals Trading) are not among the customers on the 51 delayed orders, and any extra penalties for them are not recorded.",
+    "Other outages: only one alarm in the graph has a CAUSED_BY link to a work order. Outages caused by deferred maintenance but not linked this way would not show up."
+  ],
+  "findings": [
+    {
+      "sid": "act:knockon-1797086887-0",
+      "step": "maint_schedule",
+      "record": "equip:TM:K-210",
+      "cites": [
+        "equip:TM:K-210"
+      ],
+      "evidence_query": "MATCH (e:Equipment {sid:'equip:TM:K-210'})<-[:ON_EQUIPMENT]-(w:WorkOrder) WHERE w.deferred = true RETURN count(DISTINCT w) AS deferred_wos, collect(w.code) AS codes, collect(w.planned_on) AS planned",
+      "expected": "deferred_wos=3",
+      "props": {
+        "sid": "act:knockon-1797086887-0",
+        "name": "Three work orders on K-210 were deferred: WO-K210-1, WO-K210-2 and WO-K210-3, pl",
+        "kind": "deferred_maintenance",
+        "summary": "Three work orders on K-210 were deferred: WO-K210-1, WO-K210-2 and WO-K210-3, planned for 2026-06-02, 2026-07-14 and 2026-08-25.",
+        "outcome": "Root cause: the safety-critical inspection was put off three times in a row.",
+        "confidence": 0.95,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "deferred_wos=3",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "Query returns 1 row with deferred_wos=3, codes WO-K210-1/2/3 and planned dates 2026-06-02, 2026-07-14, 2026-08-25, exactly as stated."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-1",
+      "step": "inc_investigate",
+      "record": "alarm:TM-2609-k210",
+      "cites": [
+        "alarm:TM-2609-k210",
+        "wo:k210:2"
+      ],
+      "evidence_query": "MATCH (a:AlarmEvent {sid:'alarm:TM-2609-k210'})-[:CAUSED_BY]->(w:WorkOrder) RETURN a.sid, a.code, a.cause, a.started_at, a.ended_at, a.priority, w.sid, w.code, w.deferred, w.deferral_reason, w.planned_on, w.status",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086887-1",
+        "name": "Emergency alarm AL-TM-260914-02 (high vibration trip on K-210, 2026-09-14T02:41 ",
+        "kind": "outage_cause",
+        "summary": "Emergency alarm AL-TM-260914-02 (high vibration trip on K-210, 2026-09-14T02:41 to 2026-09-19T18:00) is CAUSED_BY deferred work order WO-K210-3. WO-K210-3 is overdue, and its deferral reason reads 'Production priority, no reliability engineer approval'.",
+        "outcome": "The deferral led directly to a five-day compressor outage.",
+        "confidence": 0.97,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The single row links alarm:TM-2609-k210 (AL-TM-260914-02, emergency, 2026-09-14T02:41 to 2026-09-19T18:00) to wo:k210:2 (WO-K210-3, deferred True, status overdue, reason as quoted)."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-2",
+      "step": "inc_investigate",
+      "record": "incident:k210",
+      "cites": [
+        "incident:k210",
+        "op:TM:EO:reaction"
+      ],
+      "evidence_query": "MATCH (i:SafetyIncident {sid:'incident:k210'})-[:TRIGGERED_BY]->(a:AlarmEvent {sid:'alarm:TM-2609-k210'}) MATCH (i)-[:AT_OPERATION]->(u:UnitOperation) RETURN i.sid, i.code, i.occurred_on, i.pse_tier, i.status, u.sid, u.name",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086887-2",
+        "name": "Safety incident INC-TM-K210 (Tier 2, occurred 2026-09-14, at the Teesmouth EO re",
+        "kind": "safety_incident",
+        "summary": "Safety incident INC-TM-K210 (Tier 2, occurred 2026-09-14, at the Teesmouth EO reaction step) was triggered by the K-210 trip and is still open.",
+        "outcome": "The incident investigation needs to be closed.",
+        "confidence": 0.95,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "One row shows incident:k210 INC-TM-K210, Tier 2, occurred 2026-09-14, status open, TRIGGERED_BY the alarm and at op:TM:EO:reaction."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-3",
+      "step": "env_report",
+      "record": "ereport:TM:flare:2026-09",
+      "cites": [
+        "ereport:TM:flare:2026-09",
+        "pcond:TM:flare",
+        "incident:k210"
+      ],
+      "evidence_query": "MATCH (i:SafetyIncident {sid:'incident:k210'})-[:LED_TO]->(er:EmissionReport)-[:AGAINST_CONDITION]->(pc:PermitCondition) RETURN er.sid, er.code, er.measured, er.limit_value, er.exceedance, er.notified_late, er.submitted_on, pc.sid, pc.code, pc.notify_within_hours",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086887-3",
+        "name": "The incident led to flare emission report ER-TM-FLARE-2026-09. It shows 3.2 meas",
+        "kind": "permit_exceedance",
+        "summary": "The incident led to flare emission report ER-TM-FLARE-2026-09. It shows 3.2 measured against a 2.0 limit (exceedance=true) under permit condition TM-COND-FLARE, which requires notice within 24 hours. notified_late is false and submitted_on is 2026-09-11.",
+        "outcome": "A flare permit exceedance is tied to the outage. The record says it was submitted before the incident date, which needs checking.",
+        "confidence": 0.8,
+        "severity": "medium",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": false,
+        "reason": "The row shows ER-TM-FLARE-2026-09 submitted_on 2026-09-11, three days before the incident occurred on 2026-09-14, so the claim that the incident led to it conflicts with the dates, even though the LED_TO edge exists."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-4",
+      "step": "cc_trace",
+      "record": "alarm:TM-2609-k210",
+      "cites": [
+        "alarm:TM-2609-k210"
+      ],
+      "evidence_query": "MATCH (so:SalesOrder)-[:DELAYED_BY]->(a:AlarmEvent {sid:'alarm:TM-2609-k210'}) RETURN count(DISTINCT so) AS orders, sum(so.otif_penalty_eur) AS penalty_eur, min(so.ordered_on) AS first, max(so.ordered_on) AS last",
+      "expected": "orders=51",
+      "props": {
+        "sid": "act:knockon-1797086887-4",
+        "name": "51 sales orders (ordered 2026-09-12 to 2026-09-30) are DELAYED_BY the K-210 alar",
+        "kind": "financial_cost",
+        "summary": "51 sales orders (ordered 2026-09-12 to 2026-09-30) are DELAYED_BY the K-210 alarm. Their on-time delivery penalties total \u20ac575,000.",
+        "outcome": "The cost of the outage recorded in the graph is \u20ac575,000 in on-time delivery penalties.",
+        "confidence": 0.93,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "orders=51",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The row shows orders=51, penalty_eur=575000.0, first 2026-09-12 and last 2026-09-30, matching the finding."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-5",
+      "step": "cc_trace",
+      "record": "alarm:TM-2609-k210",
+      "cites": [
+        "alarm:TM-2609-k210"
+      ],
+      "evidence_query": "MATCH (so:SalesOrder)-[:DELAYED_BY]->(a:AlarmEvent {sid:'alarm:TM-2609-k210'}) MATCH (so)-[:PLACED_BY]->(c:Customer) RETURN count(DISTINCT c) AS customers, count(DISTINCT c.country) AS countries",
+      "expected": "customers=19",
+      "props": {
+        "sid": "act:knockon-1797086887-5",
+        "name": "The 51 delayed orders were placed by 19 distinct customers in 11 countries.",
+        "kind": "customer_impact",
+        "summary": "The 51 delayed orders were placed by 19 distinct customers in 11 countries.",
+        "outcome": "Account managers need to contact 19 customers.",
+        "confidence": 0.93,
+        "severity": "medium",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "customers=19",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The row shows customers=19 and countries=11 for the delayed orders, matching the finding."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-6",
+      "step": "cc_trace",
+      "record": "alarm:TM-2609-k210",
+      "cites": [
+        "alarm:TM-2609-k210"
+      ],
+      "evidence_query": "MATCH (sh:Shipment)-[:FULFILS]->(:OrderLine)<-[:HAS_LINE]-(so:SalesOrder)-[:DELAYED_BY]->(a:AlarmEvent {sid:'alarm:TM-2609-k210'}) WHERE sh.late = true RETURN count(DISTINCT sh) AS late_shipments, count(DISTINCT so) AS orders",
+      "expected": "late_shipments=54",
+      "props": {
+        "sid": "act:knockon-1797086887-6",
+        "name": "54 shipments fulfilling the 51 delayed orders were flagged late.",
+        "kind": "late_shipments",
+        "summary": "54 shipments fulfilling the 51 delayed orders were flagged late.",
+        "outcome": "54 deliveries were late, out of 65 shipments for those orders.",
+        "confidence": 0.92,
+        "severity": "medium",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "late_shipments=54",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The row shows late_shipments=54 across orders=51, matching the finding."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-7",
+      "step": "qr_review",
+      "record": "alarm:TM-2609-k210",
+      "cites": [
+        "complaint:170",
+        "complaint:171",
+        "complaint:172",
+        "complaint:173",
+        "complaint:174",
+        "complaint:175"
+      ],
+      "evidence_query": "MATCH (cp:Complaint)-[:TRACED_TO]->(a:AlarmEvent {sid:'alarm:TM-2609-k210'}) MATCH (cp)-[:FROM_CUSTOMER]->(c:Customer) MATCH (cp)-[:ABOUT_SHIPMENT]->(sh:Shipment) RETURN cp.sid, cp.code, cp.status, cp.received_on, c.sid, c.name, sh.sid, sh.code, sh.shipped_on, sh.late",
+      "expected": "6 rows",
+      "props": {
+        "sid": "act:knockon-1797086887-7",
+        "name": "6 complaints (CP-2770 to CP-2775, all received 2026-10-06, all open) are TRACED_",
+        "kind": "complaints",
+        "summary": "6 complaints (CP-2770 to CP-2775, all received 2026-10-06, all open) are TRACED_TO the K-210 alarm. Each is about a late shipment.",
+        "outcome": "6 complaints need a response. Their text says the customers invoked on-time clauses.",
+        "confidence": 0.95,
+        "severity": "medium",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 6,
+        "missing_cites": [],
+        "expected": "6 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The 6 rows are CP-2770 to CP-2775 (complaint:170-175), all open, all received 2026-10-06, each about a shipment with late=True."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-8",
+      "step": "maint_schedule",
+      "record": "finding:F-2025-071",
+      "cites": [
+        "finding:F-2025-071",
+        "audit:IA-2025-07",
+        "rem:F-2025-071"
+      ],
+      "evidence_query": "MATCH (af:AuditFinding {sid:'finding:F-2025-071'}) OPTIONAL MATCH (af)-[:RAISED_IN]->(au:Audit) OPTIONAL MATCH (ra:RemediationAction)-[:ADDRESSES]->(af) RETURN af.sid, af.code, af.severity, af.status, af.text, au.sid, au.date, ra.sid, ra.code, ra.due, ra.status",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086887-8",
+        "name": "Audit finding F-2025-071 (high, open; audit dated 2025-11-04) says safety-critic",
+        "kind": "audit_finding",
+        "summary": "Audit finding F-2025-071 (high, open; audit dated 2025-11-04) says safety-critical work orders at Teesmouth were deferred without reliability engineer approval. Remediation action REM-F-2025-071 was due 2026-02-28 and is still in_progress.",
+        "outcome": "The company knew about this failure mode before the outage. The fix was not finished, and it is past due.",
+        "confidence": 0.95,
+        "severity": "high",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The row shows F-2025-071 as high and open, raised in audit:IA-2025-07 dated 2025-11-04, with REM-F-2025-071 due 2026-02-28 and in_progress."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-9",
+      "step": "maint_schedule",
+      "record": "wo:k210:2",
+      "cites": [
+        "wi:1289",
+        "wo:k210:2"
+      ],
+      "evidence_query": "MATCH (wi:WorkItem)-[:ABOUT]->(w:WorkOrder {sid:'wo:k210:2'}) MATCH (wi)-[:INSTANCE_OF]->(ps:ProcessStep) RETURN wi.sid, wi.code, wi.status, wi.opened_at, ps.code, w.code, w.status",
+      "expected": "1 rows",
+      "props": {
+        "sid": "act:knockon-1797086887-9",
+        "name": "Work item WI-0001289 (maint_schedule) for WO-K210-3 has been blocked since 2026-",
+        "kind": "open_work_item",
+        "summary": "Work item WI-0001289 (maint_schedule) for WO-K210-3 has been blocked since 2026-08-25T08:00:00, and WO-K210-3 is still overdue.",
+        "outcome": "The deferred inspection work order is still open and has not been closed out.",
+        "confidence": 0.9,
+        "severity": "medium",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 1,
+        "missing_cites": [],
+        "expected": "1 rows",
+        "expected_ok": true,
+        "supported": false,
+        "reason": "The row shows WI-0001289 with status blocked and opened_at 2026-08-25T08:00:00, but opened_at is when it was opened, not when it became blocked, so 'blocked since' claims more than the data shows (WO-K210-3 is overdue, which is supported)."
+      }
+    },
+    {
+      "sid": "act:knockon-1797086887-10",
+      "step": "maint_schedule",
+      "record": "ctl:psv_inspection",
+      "cites": [
+        "ctl:psv_inspection",
+        "req:seveso_sms",
+        "req:comah_mapp",
+        "reg:seveso",
+        "reg:comah",
+        "finding:F-2025-071"
+      ],
+      "evidence_query": "MATCH (c:Control {sid:'ctl:psv_inspection'})-[:APPLIES_TO]->(ps:ProcessStep {code:'maint_schedule'}) MATCH (r:Requirement)-[:SATISFIED_BY]->(c) MATCH (g:Regulation)-[:HAS_REQUIREMENT]->(r) MATCH (af:AuditFinding)-[:AGAINST]->(c) RETURN c.sid, c.name, c.effectiveness, r.sid, g.sid, af.sid, af.severity, af.status",
+      "expected": "2 rows",
+      "props": {
+        "sid": "act:knockon-1797086887-10",
+        "name": "Control psv_inspection ('Safety-critical equipment inspection on schedule') cove",
+        "kind": "control_gap",
+        "summary": "Control psv_inspection ('Safety-critical equipment inspection on schedule') covers requirements under Seveso (seveso_sms) and COMAH (comah_mapp). It is rated 'effective', yet it has open high-severity finding F-2025-071 against it.",
+        "outcome": "The control's 'effective' rating conflicts with an open high finding and the K-210 failure, so it should be reassessed.",
+        "confidence": 0.85,
+        "severity": "medium",
+        "review_status": "pending_review",
+        "at": "2026-12-12T14:49:38"
+      },
+      "review": {
+        "evidence_rows": 2,
+        "missing_cites": [],
+        "expected": "2 rows",
+        "expected_ok": true,
+        "supported": true,
+        "reason": "The 2 rows show ctl:psv_inspection rated effective, satisfying req:seveso_sms (reg:seveso) and req:comah_mapp (reg:comah), with finding:F-2025-071 high and open against it."
+      }
+    }
+  ],
+  "engine": "claude -p (no API key)",
+  "seconds": 91,
+  "turns": 18,
+  "cost_usd": 0.4096559,
+  "log": [
+    "11 findings in 91 s, 18 turns",
+    "reviewer: 9 of 11 findings supported by re-run evidence"
+  ],
+  "raw_error": null
+}
