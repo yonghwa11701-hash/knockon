@@ -15,7 +15,7 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 "Knock-on is two agents on TuringDB. The **tracer** follows the trail: supplier, batches, shipments, customers, legal duties. The **reviewer** re-checks every piece of evidence. Then the quality lead approves or rejects each finding: **nothing is acted on without a person**. Every decision is saved as a version of the graph, so an auditor can time travel back to what the agent knew."
 
 ## 1:15 What we found (25 s)
-"We tested it blind: the agent never sees the answer key. From one plain-English sentence, in about 3 to 4 minutes, it found **all 116 batches, none wrongly flagged**. Across all 5 incidents in the dataset, 3 runs each, it found every affected item every time. The reviewer backed 11 of 12 findings and marked the 12th *not proven*, so the person sees that too."
+"We tested it blind: the agent never sees the answer key. From one plain-English sentence, in about 3 to 4 minutes, it found **all 116 batches, none wrongly flagged**. We ran it 8 more times, each on a fresh machine: 8 out of 8 found all 116. The reviewer backed 11 of 12 findings and marked the 12th *not proven*, so the person sees that too."
 
 ## 1:40 Who buys it (15 s)
 "The buyer is the quality and compliance lead at a chemical manufacturer. Recalls, the EU deforestation rule and export controls all need an answer *and* a trail an auditor can check. Today that work is spread across separate systems."
@@ -44,7 +44,7 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 - **"Why a graph?"** (TuringDB's slide) SQL rebuilds every link at query time, and vector search only finds similar text. The graph stores the links, so the agent can follow them.
 
 ## Before you say it
-- "All 5 incidents, 3 runs each" comes from Rick's runs (14:47 to 14:52), not re-checked on this machine. If Rick can't point to the run files, drop that sentence and say "8 of 8 repeated runs" instead.
+- "8 out of 8" re-scored at 16:50 from `modal_eval/results/*.json` with `score.py`: all 116/116, 0 wrongly flagged, 156 to 205 s, $0.66 to $0.92. Say "all 5 incidents, 3 runs each" only if Rick shows the run files (14:47 to 14:52); they are not on this machine.
 
 ## Phrases to use (from today's talks)
 - TuringDB: "follows the trail", "sees knock-on effects", "works across silos", "time travel".

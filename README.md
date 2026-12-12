@@ -17,9 +17,11 @@ Contaminated ethylene from a supplier, May 2026:
 - The obvious check (lots that failed a lab test) finds **22 lots** and 52 customer sites.
 - The real recall reach is **116 lots**, in **226 shipments** to **157 customer sites** in 20 countries.
 - The obvious check finds 20 of the 116, so **96 affected lots go unflagged** (recall 0.17).
-- **The agent, blind (no README, read-only), found 116 of 116 with 0 wrongly flagged, and the reviewer supported 12 of 12 of its findings at the time; under the stricter cited-ID check added at 15:11, 7 of those 12 pass. **A fresh run under the stricter check (15:41, 217 s, 39 turns): 116 of 116 again, 0 wrongly flagged, reviewer supported 11 of 12** (the unsupported one: CWC export declarations, whose rows did not show the link to the affected lots). File: `evidence/run-154115-ethylene-strict-review.json`; score: `eval.py --score s2_contaminated_ethylene`.** (run 12 Dec 14:41, the run the demo replays; the table below is a separate run of the same incident: 163 s, 31 turns, `claude -p`, no API key; it is `web/recorded-run.json`). Scored by `score.py`, which resolves every id through the graph.
-
-The reviewer scores here reflect the original runs. The reviewer now also checks that each cited ID appears in the evidence query result. In a read-only replay, 7 of the 12 recorded findings passed this citation check. Findings 1, 2, 4, 11 and 12 omitted cited IDs from their results. This check is separate from the affected lot score.
+- **The agent, blind** (no README, read-only access), found **116 of 116 with 0 wrongly flagged**.
+  - Fresh run under the stricter reviewer (15:41, 217 s): the reviewer supported **11 of 12** findings and marked the 12th (CWC export declarations) *not proven*. File: `evidence/run-154115-ethylene-strict-review.json`.
+  - **8 more fresh runs on Modal: 8 of 8 found all 116** (Wilson 95% interval 0.68 to 1.00). See `modal_eval/README.md`.
+  - The demo replays an earlier run (14:41, `web/recorded-run.json`). Its reviewer supported 12 of 12 at the time; 7 of 12 pass the stricter cited-ID check added at 15:11 (findings 1, 2, 4, 11 and 12 cite IDs their query did not return).
+- Every lot is scored by `score.py`, which resolves each id through the graph.
 
 ## Results: all 5 planted incidents, blind (12 Dec, 14:47 to 14:49)
 One plain-English prompt per incident, naming no answer (prompts below). Each finding comes with a filtered evidence query.
