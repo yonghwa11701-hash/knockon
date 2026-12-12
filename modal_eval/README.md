@@ -12,7 +12,7 @@ Re-computed against the live `petrochem_ops` graph with `score.py`, or read from
 | Agent 116/116, 0 wrongly flagged | `score.py web/recorded-run.json` | ✅ recall 1.0 |
 | 163 s, 31 turns | `web/recorded-run.json` | ✅ (cost $0.87) |
 | Reviewer supported 12 of 12 | `review.supported` in the recorded file | ✅ in the file. Under the later, stricter citation check: 7/12, then 11/12 in the fresh 15:41 run |
-| Reviewer rejects planted false findings | `evidence/reviewer-check-152632.json` | ✅ 40 of 41 fakes rejected (one fake citation got through); 0 of 11 real findings rejected |
+| Reviewer rejects planted false findings | `evidence/reviewer-check-152632.json` | ✅ all 40 planted errors rejected; a 41st change added a citation the query really returned (`ssite:halvard:0`) and was rightly accepted; 0 of 11 real findings rejected |
 | Unit tests | `pytest test_reviewer.py` | ✅ 3 passed |
 | 5-incident table (44/46, 15 runs, 132/144) | run files from 14:47–14:52 | ⚠️ Not on this machine (Rick's runs). Not re-checked here |
 

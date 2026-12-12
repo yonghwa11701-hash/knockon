@@ -22,10 +22,10 @@ After an incident, a lab check alone caught 20 of the 116 affected lots in Turin
 
 **Results (blind; the agent never sees the answer key):**
 - We tested one planted ethylene incident 10 times on Modal. All 10 runs identified all 116 affected lots with zero other lots flagged (Wilson 95% interval 0.72 to 1.00).
-- In a separate ethylene run at 15:41, the reviewer supported 11 of 12 findings. It rejected 40 of 41 false findings planted in an earlier run (evidence/reviewer-check-152632.json).
-- Single runs cost $0.28 to $1.40 in model usage and took about 1 to 4 minutes.
+- In a separate ethylene run at 15:41, the reviewer supported 11 of 12 findings. It rejected all 40 errors we planted in an earlier run's findings (evidence/reviewer-check-152632.json).
+- Single runs cost $0.28 to $1.40 in model usage and took about 1.5 to 6 minutes.
 
-**Limits (honest):** Synthetic data (one fictional company, scenarios planted by the dataset author). On the EU deforestation incident the agent over-flagged: 121 extra lots in 2 of 3 early runs and 659 in a later run, because it read the date rule differently (the later run applied no start date); a person decides. The reviewer is also Claude; a different model family is the next step.
+**Limits (honest):** Synthetic data (one fictional company, scenarios planted by the dataset author). On the EU deforestation incident the agent over-flagged: in one saved run it flagged 659 lots beyond the answer key, because it said the regulation's start date is not in the graph and applied none to the main supplier's lots; a person decides. The reviewer is also Claude; a different model family is the next step.
 
 **Built with:** TuringDB (graph, versioned commits, time travel), Claude (tracer + reviewer), Modal (repeated runs + backup hosting), Vercel.
 
