@@ -125,7 +125,6 @@ input,select {padding:8px 10px;font-size:14px}
 .finding {padding:18px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .finding p {max-width:100ch;margin:8px 0}
 .tags {gap:8px;flex-wrap:wrap}
-.tags .severity {}
 .tags .high,.tags .unsupported,.error {color:var(--rust);background:var(--peach)}
 .error {padding:8px 12px;border-radius:6px}
 .tags .supported {color:#26654a;background:#e9f6ee}

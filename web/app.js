@@ -141,10 +141,10 @@ function findingEl(finding,check) {
   const severity=["high","medium","low"].includes(p.severity)?p.severity:"unrated";
   card.classList.add(severity);
   if (review && !review.supported) card.classList.add("unsupported");
-  tags.append(mk("span","severity "+severity,String(severity).charAt(0).toUpperCase()+String(severity).slice(1)+" severity"),
+  tags.append(mk("span","severity "+severity,severity[0].toUpperCase()+severity.slice(1)+" severity"),
     mk("span",!review?"":review.supported?"supported":"unsupported",
       !review?"Review pending":review.supported?(strictReject?"Supported in recording":"Reviewer supported"):"Not supported"));
-  if(strictReject) tags.append(mk("span","supported","Strict re-review: supported after query fix"));
+  if(strictReject) { card.dataset.strict="fixed"; tags.append(mk("span","supported","Strict re-review: supported after query fix")); }
 
   if(check) {
     const gap=check.unreturned_cites.length || check.missing_cites.length || check.expected_ok===false;
@@ -164,8 +164,8 @@ function findingEl(finding,check) {
   }
   if (review?.reason) details.append(mk("p",null,"Reviewer · "+review.reason));
   if (strictReject) {
-    details.append(mk("p","error","Strict re-run reviewer (15:41) · "+strictReject));
-    details.append(mk("p",null,"Strict re-review (17:54), with the CWC schedule and regulation added to the agent's query by the team · "+strictFixed));
+    details.append(mk("p","error","Same CWC claim in the 15:41 strict run, rejected · "+strictReject));
+    details.append(mk("p",null,"Re-reviewed 17:54 by the same reviewer after the team added the CWC schedule and regulation to that query (agent unchanged; the 17-country split was not part of this check) · "+strictFixed));
   }
   details.append(mk("p",null,"Record · "+finding.record+"  /  Step · "+finding.step));
   if(finding.cites?.length) details.append(mk("p",null,"Cited IDs · "+finding.cites.join(", ")));
@@ -264,7 +264,7 @@ function renderRun(run,key,recorded) {
     if(ordered.every(f=>checks?.[f.sid])) {
       const count=cards.filter(c=>c.classList.contains("gap")).length;
       note.append(" The stricter check verified the citations on "+(cards.length-count)+" of "+cards.length+" findings. ");
-      if(cards.some(c=>[...c.querySelectorAll(".tags span")].some(t=>t.textContent.startsWith("Strict re-review")))) note.append("The export-control finding failed the strict re-run because its query left out the CWC columns; with them added by the team it is supported. ");
+      if(cards.some(c=>c.dataset.strict==="fixed")) note.append("The export-control finding failed the strict re-run because its query left out the CWC columns; with them added by the team it is supported. ");
       if(count) {
         const show=mk("button","textBtn","Show evidence gaps ("+count+")");
         show.onclick=()=>{ $("filter").value="gap"; filterFindings(); };

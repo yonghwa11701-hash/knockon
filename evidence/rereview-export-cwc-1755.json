@@ -1,11 +1,5 @@
 {
   "incident": "Our ethylene supplier reported a converter upset in May 2026. Which of our products, customers and duties are affected?",
-  "answer": "Halvard Olefins' acetylene converter upset (Rafnes cracker) reached Teesmouth through 7 ethylene lots received 6\u201319 May 2026. All 7 failed the incoming acetylene test but were still consumed. They went into 18 EO lots and 98 finished lots across 7 grades. 81 of those lots left the plant on 226 shipments to 122 customers (157 sites, 20 countries), including 13 downgraded and 8 concession lots. NC-2026-014 and its CAPA are closed, but 2 major deviations are still open and audit finding F-2025-031 on the lot-release control is open.",
-  "counts": {
-    "lots": 98,
-    "shipments": 226,
-    "customer_sites": 157
-  },
   "engine": "claude -p (no API key)",
   "findings": [
     {
@@ -46,8 +40,8 @@
     }
   ],
   "log": [
-    "reviewer: 11 of 12 findings supported by re-run evidence",
     "reviewer: 1 of 1 findings supported by re-run evidence"
   ],
-  "note": "Re-review of finding 11 (export_control) from run-154115 only. The agent's evidence query did not return the CWC schedule or regulation; the team added those two columns (graph unchanged, same finding text, same cites, same strict reviewer). This is a team-amended query, not an agent run."
+  "note": "Re-review of finding 11 (export_control) from run-154115 only. The agent's evidence query did not return the CWC schedule or regulation; the team added those two columns (graph unchanged, same finding text, same cites, same strict reviewer). This is a team-amended query, not an agent run.",
+  "source_run": "evidence/run-154115-ethylene-strict-review.json"
 }
