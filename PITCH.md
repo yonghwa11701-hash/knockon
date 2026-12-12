@@ -9,13 +9,13 @@ First-round judging at 18:15 (judges come to the table, then pick a top 10, as h
 "Today the quality team checks the batches that failed a lab test. That flags **22 batches**, and 2 of those aren't even affected. They recall them, and they think they're done."
 
 ## 0:30 Reveal (20 s), click **Knock-on**
-"But the bad ethylene went into 18 intermediate batches, and from those into **116 finished batches: 226 shipments, 157 customer sites, 20 countries**. The obvious check misses **96** of them: more than four in every five."
+"But the bad ethylene went into 18 intermediate batches, and from those into 98 finished ones: **116 affected batches, 226 shipments, 157 customer sites, 20 countries**. The obvious check misses **96** of them: more than four in every five."
 
 ## 0:50 How (20 s)
-"So we built Knock-on on TuringDB. One agent follows the trail from a one-sentence incident report. A second agent and plain code checks re-test every piece of evidence. Then the quality lead approves or rejects each finding: **nothing happens without a person**, and every decision is saved, so an auditor can go back to exactly what was known."
+"So we built Knock-on on TuringDB. One agent follows the trail from a two-line incident report. A second agent and plain code checks re-test every piece of evidence. Then the quality lead approves or rejects each finding: **nothing happens without a person**, and every decision is saved, so an auditor can go back to exactly what was known."
 
 ## 1:10 What we found (25 s)
-"We kept the answer key hidden. In **10 out of 10 runs** it found **all 116 batches**, flagged none wrongly, in about three minutes, for under a dollar a run. Then we tested the checker: we planted **40 errors** in the agent's findings, and it **rejected all 40**."
+"We kept the answer key hidden. In **all 10 runs that completed** it found **all 116 batches**, flagged none wrongly, in about three minutes, for under a dollar a run. Then we tested the checker: we planted **40 errors** in the agent's findings, and it **rejected all 40**."
 
 ## 1:35 Who buys it (15 s)
 "The buyer is the quality and compliance lead at a chemical manufacturer. Recalls, the EU deforestation rule and export controls all need an answer *and* a trail an auditor can check. Today that work is spread across separate systems."
