@@ -36,7 +36,7 @@ OUT = Path(__file__).resolve().parent / "runs"
 MAX_TOOL_CALLS = 40
 BLOCKED_SECTIONS = ("## Stories planted in the data", "## Questions it answers", "## Linking to the enterprise layer", "## Writing back")
 MAX_ROWS = 200
-WRITE_WORDS = re.compile(r"\b(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|LOAD|COMMIT|CHANGE|DROP)\b", re.I)
+from readonly import refusal
 
 db: TuringDB
 GRAPH = ""
@@ -99,8 +99,8 @@ def run_cypher(query: str) -> str:
     Args:
         query: A single MATCH ... RETURN query. Writes are refused here; use record_agent_action.
     """
-    if WRITE_WORDS.search(query):
-        return "Refused: run_cypher is read-only. Use record_agent_action to write."
+    if (why := refusal(query)):
+        return f"Refused ({why}). run_cypher is read-only and takes one query; use record_agent_action to write."
     try:
         df = db.query(query)
     except Exception as e:  # engine errors go back to the model so it can fix the query
