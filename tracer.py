@@ -28,7 +28,10 @@ from anthropic import beta_tool
 from turingdb import TuringDB
 
 import os
-ROOT = Path(os.environ.get("ORCHESTRA_DATASETS", Path(__file__).resolve().parent.parent / "orchestra-datasets"))
+_here = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get("ORCHESTRA_DATASETS") or next(
+    (p for p in (_here.parent / "orchestra-datasets", _here.parent / "turingdb-src" / "orchestra-datasets") if p.exists()),
+    _here.parent / "orchestra-datasets"))
 OUT = Path(__file__).resolve().parent / "runs"
 MAX_TOOL_CALLS = 40
 BLOCKED_SECTIONS = ("## Stories planted in the data", "## Questions it answers", "## Linking to the enterprise layer", "## Writing back")
