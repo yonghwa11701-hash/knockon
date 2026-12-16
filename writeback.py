@@ -53,24 +53,67 @@ def run_tag(run) -> str:  # "act:knockon-1797086303-0" -> "act:knockon-179708630
     return run["findings"][0]["sid"].rsplit("-", 1)[0] + "-"
 
 
+def finding_sids(run) -> list:
+    """The run's finding sids, refusing a run that repeats one (it would be written twice)."""
+    sids = [x["sid"] for x in run["findings"]]
+    dupes = sorted({s for s in sids if sids.count(s) > 1})
+    if dupes:
+        sys.exit(f"Run file repeats finding sids, nothing written: {dupes}")
+    return sids
+
+
+def resolve_lots(db, entries):
+    """affected_lot_codes may hold Lot.sid values, Lot.code values or ids that are not lots (shipments, orders).
+    Returns (unique Lot.sid list in input order, entries that matched no Lot)."""
+    sids, skipped = {}, []
+    for e in entries:
+        sid = one(db, "MATCH (l:Lot {sid: $s}) RETURN l.sid", {"s": e}) or one(db, "MATCH (l:Lot {code: $s}) RETURN l.sid", {"s": e})
+        if sid:
+            sids[str(sid)] = True
+        else:
+            skipped.append(e)
+    if skipped:
+        print(f"Note: {len(skipped)} affected entries are not lots and are left unchanged: {skipped[:5]}{' ...' if len(skipped) > 5 else ''}")
+    return list(sids), skipped
+
+
+def check_counts(commit, got: dict, want: dict):
+    """Exit 1 (before the trail is written) if what the graph reports differs from the run file."""
+    bad = {k: (got[k], want[k]) for k in want if got[k] != want[k]}
+    if bad:
+        detail = "; ".join(f"{k}: graph has {g}, run file expects {w}" for k, (g, w) in bad.items())
+        sys.exit(f"ERROR: commit {commit} does not match the run file ({detail}). web/trail.json was NOT updated.")
+
+
+def merge_trail(commits: list, entry) -> list:
+    """Replace, not append: drop this run's entry for the same step and any later step (a rewritten step 1 makes the
+    old step 2 point at a commit that no longer follows it), then add the new entry."""
+    keep = [c for c in commits if not (c.get("run") == entry["run"] and c.get("step", 0) >= entry["step"])]
+    return keep + [entry]
+
+
 def add_trail(entry):
     trail = json.loads(TRAIL.read_text()) if TRAIL.exists() else {"graph": "petrochem_ops", "commits": []}
-    trail["commits"].append(entry)
+    trail["commits"] = merge_trail(trail["commits"], entry)
     TRAIL.write_text(json.dumps(trail, indent=1, default=str))
     print(f"Trail: {TRAIL.relative_to(HERE)} ({len(trail['commits'])} entries)")
 
 
 def write_run(db, run_file: Path):
     run = json.loads(run_file.read_text())
-    findings, lots = run["findings"], run.get("affected_lot_codes", [])
+    findings, sids = run["findings"], finding_sids(run)
     tag, at = run_tag(run), time.strftime("%Y-%m-%dT%H:%M:%S")
     db.checkout("main")
-    if exists(db, "MATCH (a:AgentAction) WHERE a.sid = $s RETURN count(a)", {"s": findings[0]["sid"]}):
+    present = [s for s in sids if exists(db, "MATCH (a:AgentAction {sid: $s}) RETURN count(a)", {"s": s})]
+    if len(present) == len(sids):
         sys.exit(f"Run {tag}* is already in the graph; nothing written. Use --decision to record the review.")
+    if present:
+        sys.exit(f"Run {tag}* is partly in the graph ({len(present)}/{len(sids)} findings: {present[:3]}...); nothing written.")
     labels = {s: label_of(db, s) for x in findings for s in [x["record"], *x.get("cites", [])]}
     missing = [x["record"] for x in findings if not labels[x["record"]]]
     if missing:
         sys.exit(f"Records not found in the graph, nothing written: {missing}")
+    lots, _ = resolve_lots(db, run.get("affected_lot_codes", []))
 
     db.new_change()
     try:
@@ -101,16 +144,17 @@ def write_run(db, run_file: Path):
                 match.append(f"(c{i}:{labels[c]} {{sid: $c{i}}})")
                 create.append(f"(a)-[:CITES]->(c{i})")
             db.query(f"MATCH {', '.join(match)} CREATE {', '.join(create)}", params)
-        for sid in lots:  # mark each affected lot; same change, so still one commit
+        for sid in lots:  # mark each affected lot (unique Lot.sid); same change, so still one commit
             db.query("MATCH (l:Lot {sid: $s}) SET l.recall_status = 'flagged_by_agent', l.flagged_at = $at, l.flagged_by_run = $run",
                      {"s": sid, "at": at, "run": tag})
         db.query("CHANGE SUBMIT")
     finally:
         db.checkout("main")
-    flagged = int(one(db, "MATCH (l:Lot) WHERE l.flagged_by_run = $r RETURN count(l)", {"r": tag}) or 0)
-    n_act = int(one(db, "MATCH (a:AgentAction) WHERE a.written_at = $t RETURN count(a)", {"t": at}) or 0)
+    flagged = int(one(db, "MATCH (l:Lot) WHERE l.flagged_by_run = $r AND l.flagged_at = $t RETURN count(l)", {"r": tag, "t": at}) or 0)
+    n_act = int(one(db, "MATCH (a:AgentAction) WHERE a.written_at = $t AND a.sid STARTS WITH $r RETURN count(a)", {"t": at, "r": tag}) or 0)
     commit = head(db)
     print(f"Commit {commit}: Agent run: {flagged} lots flagged, {n_act} findings pending review.")
+    check_counts(commit, {"findings": n_act, "lots": flagged}, {"findings": len(sids), "lots": len(lots)})
     add_trail({"commit": commit, "step": 1, "title": f"Agent run: {flagged} lots flagged",
                "detail": f"{n_act} findings written as pending_review; {flagged} lots marked flagged_by_agent",
                "by": f"agent {AGENT}", "at": at, "run": tag, "source": run_file.name})
@@ -121,28 +165,34 @@ def decide(db, run_file: Path, decision: str, by: str):
     tag, at = run_tag(run), time.strftime("%Y-%m-%dT%H:%M:%S")
     status = {"approve": "approved", "reject": "rejected"}[decision]
     db.checkout("main")
-    pending = int(one(db, "MATCH (a:AgentAction) WHERE a.review_status = 'pending_review' AND a.sid STARTS WITH $t RETURN count(a)", {"t": tag}) or 0)
+    sids = finding_sids(run)
+    pending = [s for s in sids if exists(db, "MATCH (a:AgentAction {sid: $s}) WHERE a.review_status = 'pending_review' RETURN count(a)", {"s": s})]
     if not pending:
-        sys.exit(f"No pending findings for run {tag}* in the graph. Write the run first: python writeback.py")
-    sids = [x["sid"] for x in run["findings"]]
+        sys.exit(f"No pending findings for run {tag}* in the graph (already decided, or not written yet: python writeback.py).")
+    if len(pending) != len(sids):
+        sys.exit(f"Only {len(pending)}/{len(sids)} findings of run {tag}* are pending review; nothing written.")
+    lots, _ = resolve_lots(db, run.get("affected_lot_codes", []))
+    lot_status = "recall_approved" if status == "approved" else "recall_rejected"
     db.new_change()
     try:
         for sid in sids:  # one review session = one change = one commit
             db.query("MATCH (a:AgentAction {sid: $s}) WHERE a.review_status = 'pending_review' "
                      "SET a.review_status = $st, a.reviewed_by = $by, a.reviewed_at = $at", {"s": sid, "st": status, "by": by, "at": at})
-        lot_status = "recall_approved" if status == "approved" else "recall_rejected"
-        for sid in run.get("affected_lot_codes", []):
+        for sid in lots:
             db.query("MATCH (l:Lot {sid: $s}) SET l.recall_status = $st, l.recall_decided_by = $by, l.recall_decided_at = $at",
                      {"s": sid, "st": lot_status, "by": by, "at": at})
         db.query("CHANGE SUBMIT")
     finally:
         db.checkout("main")
-    done = int(one(db, "MATCH (a:AgentAction) WHERE a.reviewed_at = $t AND a.review_status = $st RETURN count(a)", {"t": at, "st": status}) or 0)
+    done = int(one(db, "MATCH (a:AgentAction) WHERE a.reviewed_at = $t AND a.review_status = $st AND a.sid STARTS WITH $r RETURN count(a)",
+                   {"t": at, "st": status, "r": tag}) or 0)
+    n_lots = int(one(db, "MATCH (l:Lot) WHERE l.recall_decided_at = $t AND l.recall_status = $st RETURN count(l)", {"t": at, "st": lot_status}) or 0)
     commit = head(db)
     title = f"{by} {status} the recall plan"
-    print(f"Commit {commit}: {title} ({done} findings pending_review -> {status}).")
+    print(f"Commit {commit}: {title} ({done} findings pending_review -> {status}; {n_lots} lots -> {lot_status}).")
+    check_counts(commit, {"findings": done, "lots": n_lots}, {"findings": len(sids), "lots": len(lots)})
     add_trail({"commit": commit, "step": 2, "title": title,
-               "detail": f"{done} findings pending_review → {status}; {len(run.get('affected_lot_codes', []))} lots → {lot_status}",
+               "detail": f"{done} findings pending_review → {status}; {n_lots} lots → {lot_status}",
                "by": by, "at": at, "run": tag, "source": run_file.name})
 
 
