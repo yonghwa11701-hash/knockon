@@ -1,0 +1,26 @@
+[
+  {
+    "label": "ethylene-1",
+    "incident": "Our ethylene supplier reported a converter upset in May 2026. Which of our products, customers and duties are affected?",
+    "model": "opus",
+    "ok": false,
+    "error": "[Errno 2] No such file or directory: 'git'",
+    "wall_s": 195
+  },
+  {
+    "label": "ethylene-2",
+    "incident": "Our ethylene supplier reported a converter upset in May 2026. Which of our products, customers and duties are affected?",
+    "model": "opus",
+    "ok": false,
+    "error": "[Errno 2] No such file or directory: 'git'",
+    "wall_s": 200
+  },
+  {
+    "label": "ethylene-3",
+    "incident": "Our ethylene supplier reported a converter upset in May 2026. Which of our products, customers and duties are affected?",
+    "model": "opus",
+    "ok": false,
+    "error": "[Errno 2] No such file or directory: 'git'",
+    "wall_s": 186
+  }
+]
