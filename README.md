@@ -1,6 +1,6 @@
 # Knock-on
 
-Live demo: https://ai-work--knockon-web-web.us-east.modal.run (3D plant tour: https://ai-work--knockon-web-web.us-east.modal.run/plant.html)
+Demo: the hosted page is offline. Watch the [video](https://youtu.be/9rU1Oq3e2os), or run `python3 -m http.server 8765 --bind 127.0.0.1 -d web` and open http://localhost:8765 for the recorded run (3D plant tour: http://localhost:8765/plant.html).
 
 **When something goes wrong in a chemical plant, find everything it touched, with the evidence.**
 

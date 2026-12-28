@@ -29,7 +29,7 @@ After an incident, a lab check alone caught 20 of the 116 affected lots in Turin
 
 **Built with:** TuringDB (graph, versioned commits, time travel), Claude (tracer + reviewer), Modal (repeated runs + backup hosting), Vercel.
 
-**Links:**
+**Links** (the hosted pages are now offline; see the README to run them locally):
 - Live demo: https://ai-work--knockon-web-web.us-east.modal.run
 - 3D plant tour: https://ai-work--knockon-web-web.us-east.modal.run/plant.html
 - Pitch deck: https://ai-work--knockon-web-web.us-east.modal.run/pitch.html
