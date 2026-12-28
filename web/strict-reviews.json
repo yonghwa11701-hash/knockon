@@ -1,0 +1,11 @@
+{
+  "export_control": {
+    "rejected": "The row supports decls=57, end-user certificate 'received' and the cited export ids for tea_99, but nothing returned shows these are CWC declarations or that TEA 99 is CWC Schedule 3, so the summary claims more than the rows show.",
+    "rejected_source": "evidence/run-154115-ethylene-strict-review.json",
+    "rejected_at": "2026-12-12T15:41:15",
+    "rereview_supported": true,
+    "rereview": "The single row shows tea_99 (Triethanolamine, CWC Schedule 3) under reg:cwc with certificate 'received' and decls=57, matching the expected count, and all six cites (export:9211, 9205, 9169, 9072, 8992, 9327) are in the returned list with no missing ids; caveats are that the query only matches shipments that have a declaration, so it does not show that every affected shipment is covered, and it does not return lot ids to confirm lot:TEA99-TM-2605-0141.",
+    "rereview_source": "evidence/rereview-export-cwc-1755.json",
+    "note": "Re-review of finding 11 (export_control) from run-154115 only. The agent's evidence query did not return the CWC schedule or regulation; the team added those two columns (graph unchanged, same finding text, same cites, same strict reviewer). This is a team-amended query, not an agent run."
+  }
+}
