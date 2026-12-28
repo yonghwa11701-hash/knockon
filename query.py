@@ -1,11 +1,10 @@
 """Read-only Cypher CLI for the headless agent: python query.py "MATCH ... RETURN ..." """
-import re, sys
+import sys
 from turingdb import TuringDB
-# CALL is blocked too: procedures can reach history, changes and graph management, not just reads.
-WRITE = re.compile(r"\b(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|LOAD|COMMIT|CHANGE|DROP|CALL|SUBMIT)\b", re.I)
+from readonly import refusal
 q = " ".join(sys.argv[1:])
-if WRITE.search(q) or ";" in q:
-    sys.exit("Refused: read-only, one query, no CALL.")
+if (why := refusal(q)):
+    sys.exit(f"Refused: {why}.")
 db = TuringDB(host="localhost", port=6666); db.set_graph("petrochem_ops")
 try:
     df = db.query(q)

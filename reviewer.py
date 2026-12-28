@@ -12,7 +12,7 @@ from functools import cache
 from pathlib import Path
 from turingdb import TuringDB
 
-WRITE = re.compile(r"\b(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|LOAD|COMMIT|CHANGE|DROP)\b", re.I)
+from readonly import refusal
 
 @cache
 def database():
@@ -23,7 +23,7 @@ def database():
 SAMPLE_ROWS = 60  # rows shown to the model; with fewer it can't check totals over the rows (a 17-row result looked short)
 
 def evidence(q: str):
-    if not q or WRITE.search(q):
+    if refusal(q):
         return None, "no read-only evidence query", None
     try:
         df = database().query(q)
